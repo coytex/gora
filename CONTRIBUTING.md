@@ -20,7 +20,7 @@ Requirements: Node.js 22+ with npm, Python 3 (with `setuptools` on 3.12+), git, 
 Xcode Command Line Tools with the licence accepted. Docker is needed only to run the server image.
 
 ```bash
-git clone https://github.com/coytex/gora.git
+git clone https://github.com/coytx/gora.git
 cd gora
 npm install              # also rebuilds native modules for Electron and applies patches (postinstall)
 npm run dev              # Electron with hot reload; uses a separate dev profile and protocol

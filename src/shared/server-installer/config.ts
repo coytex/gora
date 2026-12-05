@@ -26,9 +26,9 @@ export type ConnectedImageSource = Extract<ImageSource, { kind: "connected-serve
  * the connected Gora server > this reference. Release step: publish the image under your organisation's registry
  * namespace and set it here, or (without rebuilding) set `GORA_REGISTRY_REF` at run time; a digest-pinned reference
  * (`ghcr.io/<org>/gora-server@sha256:<digest>`) is preferred. Releases publish the image to
- * `ghcr.io/coytex/gora-server`; set `GORA_SERVER_IMAGE` to use another registry or a locally built image. Empty means "no default registry image".
+ * `ghcr.io/coytx/gora-server`; set `GORA_SERVER_IMAGE` to use another registry or a locally built image. Empty means "no default registry image".
  */
-export const DEFAULT_SERVER_IMAGE = "ghcr.io/coytex/gora-server:latest"
+export const DEFAULT_SERVER_IMAGE = "ghcr.io/coytx/gora-server:latest"
 
 export const PUBLIC_REGISTRY_REF = DEFAULT_SERVER_IMAGE
 

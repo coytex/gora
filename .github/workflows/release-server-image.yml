@@ -1,11 +1,11 @@
 name: Release server image
 
-# Publishes the headless server image to ghcr.io/coytex/gora-server (tags <version> and latest) when a version tag is
+# Publishes the headless server image to ghcr.io/coytx/gora-server (tags <version> and latest) when a version tag is
 # pushed. The desktop installer pulls this image by default (override with GORA_SERVER_IMAGE).
 #
 # The Dockerfile does not compile anything: it copies server-dist/ (the bundled server, the migrations and the web
 # client), so this job builds those first, exactly as deploy/server/Dockerfile describes. The first push creates the
-# package as private: set it to Public once (github.com/orgs/coytex/packages, Package settings, Change visibility),
+# package as private: set it to Public once (github.com/orgs/coytx/packages, Package settings, Change visibility),
 # otherwise `docker pull` and the desktop installer get "unauthorized".
 on:
   push:
@@ -48,14 +48,14 @@ jobs:
       - uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
         id: meta
         with:
-          images: ghcr.io/coytex/gora-server
+          images: ghcr.io/coytx/gora-server
           tags: |
             type=ref,event=tag
             type=semver,pattern={{version}}
             type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') }}
           labels: |
             org.opencontainers.image.licenses=AGPL-3.0-only
-            org.opencontainers.image.source=https://github.com/coytex/gora
+            org.opencontainers.image.source=https://github.com/coytx/gora
       - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: .

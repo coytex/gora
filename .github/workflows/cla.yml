@@ -28,8 +28,8 @@ jobs:
           GH_TOKEN: ${{ secrets.CLA_BOT_TOKEN || secrets.GITHUB_TOKEN }}
           EXTRA: ${{ vars.CLA_ALLOWLIST_EXTRA }}
         run: |
-          members="$(gh api --paginate 'orgs/coytex/members?per_page=100' --jq '.[].login' 2>/dev/null | paste -sd, - || true)"
-          echo "list=coytex${members:+,$members}${EXTRA:+,$EXTRA},dependabot[bot],github-actions[bot],bot*" >> "$GITHUB_OUTPUT"
+          members="$(gh api --paginate 'orgs/coytx/members?per_page=100' --jq '.[].login' 2>/dev/null | paste -sd, - || true)"
+          echo "list=coytx${members:+,$members}${EXTRA:+,$EXTRA},dependabot[bot],github-actions[bot],bot*" >> "$GITHUB_OUTPUT"
       - name: CLA check
         if: (github.event.comment.body == 'recheck' || github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA') || github.event_name == 'pull_request_target'
         uses: contributor-assistant/github-action@ca4a40a7d1004f18d9960b404b97e5f30a505a08 # v2.6.1
@@ -39,7 +39,7 @@ jobs:
           PERSONAL_ACCESS_TOKEN: ${{ secrets.CLA_BOT_TOKEN }}
         with:
           path-to-signatures: signatures/cla.json
-          path-to-document: https://github.com/coytex/gora/blob/main/CLA.md
+          path-to-document: https://github.com/coytx/gora/blob/main/CLA.md
           branch: cla-signatures
           # Members of the Coytx & Dopnex organisation, maintainers and bots do not sign.
           allowlist: ${{ steps.allow.outputs.list }}

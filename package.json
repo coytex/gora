@@ -8,7 +8,7 @@
     "name": "Coytx & Dopnex",
     "email": "partners@dopnex.com"
   },
-  "homepage": "https://github.com/coytex/gora",
+  "homepage": "https://github.com/coytx/gora",
   "license": "AGPL-3.0-only",
   "main": "out/main/index.js",
   "scripts": {

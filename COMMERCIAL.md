@@ -45,7 +45,7 @@ and how many people or customers are involved, and we will answer with a proposa
 ## How to ask
 
 Email **partners@dopnex.com** with: your organisation, what you want to do (embed, hosted service, internal use with
-proprietary changes), and the repositories you need. More in the repository: https://github.com/coytex/gora.
+proprietary changes), and the repositories you need. More in the repository: https://github.com/coytx/gora.
 
 ## Governing law
 

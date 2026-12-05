@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/coytex/gora/security/advisories/new
+    url: https://github.com/coytx/gora/security/advisories/new
     about: Report privately. Do not open a public issue.
   - name: Commercial licence
-    url: https://github.com/coytex/gora/blob/main/COMMERCIAL.md
+    url: https://github.com/coytx/gora/blob/main/COMMERCIAL.md
     about: Proprietary use, embedding, or hosted service without sharing source.

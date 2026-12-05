@@ -41,4 +41,4 @@ jobs:
           tags: gora-server:ci
           labels: |
             org.opencontainers.image.licenses=AGPL-3.0-only
-            org.opencontainers.image.source=https://github.com/coytex/gora
+            org.opencontainers.image.source=https://github.com/coytx/gora

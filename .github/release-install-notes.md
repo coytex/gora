@@ -4,7 +4,7 @@ Verify a download against `SHA256SUMS` (`shasum -a 256 -c SHA256SUMS --ignore-mi
 
 These builds are **not code-signed by a paid certificate** (the project has no Apple Developer ID or Windows
 certificate yet), so your system shows a warning the first time. The source is public and the installers are built by the
-[Release workflow](https://github.com/coytex/gora/actions/workflows/release.yml) from the tagged commit, so you can check or rebuild them yourself.
+[Release workflow](https://github.com/coytx/gora/actions/workflows/release.yml) from the tagged commit, so you can check or rebuild them yourself.
 
 **macOS** (`Gora-<version>-mac-arm64.dmg` for Apple Silicon, `-mac-x64.dmg` for Intel). Open the dmg, drag Gora to
 Applications. The first launch says Gora "cannot be opened because it is from an unidentified developer" or "is damaged".
@@ -21,5 +21,5 @@ is about the missing publisher signature, not about a detected problem.
 
 **Linux** (`.AppImage`, `.deb`). `chmod +x Gora-*.AppImage && ./Gora-*.AppImage`, or `sudo apt install ./Gora-*.deb`.
 
-**Server.** The headless server is the Docker image `ghcr.io/coytex/gora-server` (this tag and `latest`); see the README.
+**Server.** The headless server is the Docker image `ghcr.io/coytx/gora-server` (this tag and `latest`); see the README.
 The Android app is not part of this release yet.

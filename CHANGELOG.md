@@ -12,7 +12,7 @@ Nothing yet.
 
 ### Added
 - First public release: the desktop app (macOS arm64 and Intel, Windows x64, Linux x64 AppImage and deb), the headless
-  server (Docker image `ghcr.io/coytex/gora-server`), the web client, the plugin system, and 12 interface languages.
+  server (Docker image `ghcr.io/coytx/gora-server`), the web client, the plugin system, and 12 interface languages.
   The Android source is in `android/`; no Android build is published yet.
 - Licensed under AGPL-3.0-only, with a commercial licence available ([COMMERCIAL.md](COMMERCIAL.md)).
 - Release automation: a version tag builds the installers on GitHub Actions and attaches them, with SHA256SUMS, to the

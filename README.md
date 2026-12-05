@@ -9,7 +9,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: AGPL-3.0-only" src="https://img.shields.io/badge/license-AGPL--3.0--only-blue"></a>
   <a href="COMMERCIAL.md"><img alt="Commercial licence available" src="https://img.shields.io/badge/commercial%20licence-available-green"></a>
-  <a href="https://github.com/coytex/gora/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/coytex/gora/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/coytx/gora/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/coytx/gora/actions/workflows/ci.yml/badge.svg"></a>
 </p>
 
 Gora is a desktop app (macOS, Windows, Linux), a headless server, a web client and an Android app for working with AI
@@ -77,18 +77,18 @@ Requires Node.js 22 or newer with npm, Python 3 (with `setuptools` on Python 3.1
 native modules. On macOS: Xcode Command Line Tools with the licence accepted (`sudo xcodebuild -license accept`).
 
 ```bash
-git clone https://github.com/coytex/gora.git
+git clone https://github.com/coytx/gora.git
 cd gora
 npm install                # rebuilds better-sqlite3 and node-pty for Electron, applies dependency patches
 npm run claude:download    # optional: Claude Code binary, only for Claude agent mode
 npm run dev
 ```
 
-Prebuilt installers (macOS, Windows, Linux) are on the [releases page](https://github.com/coytex/gora/releases). They are not signed with a paid certificate, so macOS (right-click, Open, or `xattr -dr com.apple.quarantine /Applications/Gora.app`) and Windows SmartScreen (More info, Run anyway) warn on the first launch; each release lists the steps and a `SHA256SUMS` file.
+Prebuilt installers (macOS, Windows, Linux) are on the [releases page](https://github.com/coytx/gora/releases). They are not signed with a paid certificate, so macOS (right-click, Open, or `xattr -dr com.apple.quarantine /Applications/Gora.app`) and Windows SmartScreen (More info, Run anyway) warn on the first launch; each release lists the steps and a `SHA256SUMS` file.
 
 ### Server
 
-The server is a Docker image. Releases publish it to `ghcr.io/coytex/gora-server`; the desktop installer uses this
+The server is a Docker image. Releases publish it to `ghcr.io/coytx/gora-server`; the desktop installer uses this
 image by default, and `GORA_SERVER_IMAGE` overrides it (another registry, or a locally built image). The image is published
 with each tagged release; to use your own build, build it locally (see "With Docker Compose") and point `GORA_SERVER_IMAGE` at it.
 
@@ -99,7 +99,7 @@ installs Docker if needed, pulls the image and starts the server, showing every 
 **With Docker Compose.** On a machine you control (a home server, a VPS, a spare Mac or Linux box):
 
 ```bash
-git clone https://github.com/coytex/gora.git && cd gora
+git clone https://github.com/coytx/gora.git && cd gora
 docker build -f deploy/server/Dockerfile -t gora-server:local .
 # deploy/installer/compose.universal.yml reads GORA_IMAGE, GORA_UID, GORA_GID and GORA_DATA_DIR (default /srv/gora),
 # plus a secrets file at $GORA_DATA_DIR/secrets/gora-server.env (mode 0600) holding GORA_PAIR_INTERNAL_SECRET.
@@ -220,4 +220,4 @@ of OpenAI. All other names belong to their owners and are used only to identify 
 
 ---
 
-<p align="center"><sub>Made in Armenia and Russia &middot; <a href="https://github.com/coytex/gora">github.com/coytex/gora</a> &middot; <a href="mailto:partners@dopnex.com">partners@dopnex.com</a></sub></p>
+<p align="center"><sub>Made in Armenia and Russia &middot; <a href="https://github.com/coytx/gora">github.com/coytx/gora</a> &middot; <a href="mailto:partners@dopnex.com">partners@dopnex.com</a></sub></p>

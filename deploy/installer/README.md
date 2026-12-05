@@ -31,7 +31,7 @@ When the environment gives no image, the check screen picks the first source tha
 
 1. `GORA_SERVER_IMAGE` / `_TAR` of this build (above);
 2. the Gora server this computer is already connected to: it streams its own image (`GET /installer/image`, a gzipped `docker save` of the tag in its `GORA_IMAGE`, owner devices only, through the existing authenticated tunnel); the desktop downloads it to a temporary file, uploads it to the new host and deletes it. A server whose container has no docker CLI answers `available: false` (`GET /installer/image-info`) and is skipped;
-3. the public registry image `ghcr.io/coytex/gora-server:latest` (releases publish it there), or the reference in `GORA_REGISTRY_REF`.
+3. the public registry image `ghcr.io/coytx/gora-server:latest` (releases publish it there), or the reference in `GORA_REGISTRY_REF`.
 
 «Дополнительно» lets the owner override all three with a local image file (`.tar`, `.tar.gz`, `.tgz`; loaded on the host and tagged `gora-server:imported` when its own tag is unknown) or a registry reference. With no source at all the check row says what to do and the install button stays disabled.
 

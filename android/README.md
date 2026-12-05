@@ -9,10 +9,10 @@
 <p align="center">
   <a href="../LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
   <a href="../COMMERCIAL.md"><img alt="Commercial licence available" src="https://img.shields.io/badge/commercial%20licence-available-green"></a>
-  <a href="https://github.com/coytex/gora/actions/workflows/android.yml"><img alt="CI" src="https://github.com/coytex/gora/actions/workflows/android.yml/badge.svg"></a>
+  <a href="https://github.com/coytx/gora/actions/workflows/android.yml"><img alt="CI" src="https://github.com/coytx/gora/actions/workflows/android.yml/badge.svg"></a>
 </p>
 
-Gora Mobile is the Android app for [Gora](https://github.com/coytex/gora). It connects to **your own Gora server**
+Gora Mobile is the Android app for [Gora](https://github.com/coytx/gora). It connects to **your own Gora server**
 and lets you talk to your agents, answer their questions, follow tasks, browse files and manage your personal
 workspace from your phone. Nothing goes through a service run by anyone else.
 
@@ -40,7 +40,7 @@ Requires Android 10 (API 29) or newer and a running Gora server.
 
 ### Install
 
-Once the first release is tagged, download the APK from the [releases page](https://github.com/coytex/gora/releases) and verify its
+Once the first release is tagged, download the APK from the [releases page](https://github.com/coytx/gora/releases) and verify its
 checksum (published next to it). Until then, build the APK yourself (see Build). Open it on the phone and allow installation from your browser or file manager.
 Then in Gora desktop: Settings, Devices, Add phone, and scan the QR code.
 
@@ -53,7 +53,7 @@ use `.toolchain/jdk` and `.toolchain/android-sdk` inside the checkout (symlinks 
 the SDK for you.
 
 ```bash
-git clone https://github.com/coytex/gora.git
+git clone https://github.com/coytx/gora.git
 cd gora/android
 npm ci
 

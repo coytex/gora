@@ -25,6 +25,8 @@ concurrency:
 
 env:
   CI: "true"
+  # the main-process build needs more than the default 2 GB heap (macOS runner hit OOM)
+  NODE_OPTIONS: --max-old-space-size=6144
 
 jobs:
   version:

@@ -84,13 +84,13 @@ npm run claude:download    # optional: Claude Code binary, only for Claude agent
 npm run dev
 ```
 
-Prebuilt installers will be listed on the [releases page](https://github.com/coytex/gora/releases) once the first version is tagged; until then, build from source as above.
+Prebuilt installers (macOS, Windows, Linux) are on the [releases page](https://github.com/coytex/gora/releases). They are not signed with a paid certificate, so macOS (right-click, Open, or `xattr -dr com.apple.quarantine /Applications/Gora.app`) and Windows SmartScreen (More info, Run anyway) warn on the first launch; each release lists the steps and a `SHA256SUMS` file.
 
 ### Server
 
 The server is a Docker image. Releases publish it to `ghcr.io/coytex/gora-server`; the desktop installer uses this
-image by default, and `GORA_SERVER_IMAGE` overrides it (another registry, or a locally built image). The image appears
-with the first tagged release; until then build it locally (see "With Docker Compose") and point `GORA_SERVER_IMAGE` at it.
+image by default, and `GORA_SERVER_IMAGE` overrides it (another registry, or a locally built image). The image is published
+with each tagged release; to use your own build, build it locally (see "With Docker Compose") and point `GORA_SERVER_IMAGE` at it.
 
 **From the desktop app (recommended).** The server installer connects to a Linux machine over SSH, checks it,
 installs Docker if needed, pulls the image and starts the server, showing every step. See
@@ -191,6 +191,13 @@ these are opt-in. Errors stay in local logs.
 Pull requests are welcome. Outside contributions require signing the [CLA](CLA.md) (a bot walks you through it).
 Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). For security
 problems see [SECURITY.md](SECURITY.md).
+
+## Roadmap
+
+- **Android APK — end of next week (by 2026-12-12).** Until then, build the app yourself from [`android/`](android/README.md).
+- Signed and notarised macOS builds and a signed Windows installer.
+
+See [ROADMAP.md](ROADMAP.md).
 
 ## Licence
 

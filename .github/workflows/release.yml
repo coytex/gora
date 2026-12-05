@@ -1,0 +1,205 @@
+name: Release
+
+# Builds the desktop installers for macOS, Windows and Linux when a version tag is pushed, and attaches them to a
+# GitHub Release together with SHA256SUMS and notes taken from CHANGELOG.md. The server image is published by the
+# separate release-server-image.yml on the same tag. Run it by hand (Actions, Run workflow) to build the installers
+# without publishing: they appear as workflow artifacts only.
+#
+# Builds are UNSIGNED unless the signing secrets exist:
+#   macOS    CSC_LINK, CSC_KEY_PASSWORD (Developer ID Application .p12, base64) and APPLE_ID,
+#            APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID (notarisation)
+#   Windows  WIN_CSC_LINK, WIN_CSC_KEY_PASSWORD
+# Without them the macOS build is ad-hoc signed (Apple Silicon refuses an unsigned arm64 app outright) and the
+# release notes explain the one-time "Open anyway" step. Nothing is ever uploaded to a store.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CI: "true"
+
+jobs:
+  version:
+    name: Check the tag
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: v
+        shell: bash
+        run: |
+          pkg="$(node -p "require('./package.json').version")"
+          echo "version=$pkg" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v${pkg}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${pkg}. Installer file names carry the package version, so bump package.json (and CHANGELOG.md) first, or tag v${pkg}."
+            exit 1
+          fi
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: version
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            os: macos-latest
+            artifact: installers-macos
+          - name: Windows
+            os: windows-latest
+            artifact: installers-windows
+          - name: Linux
+            os: ubuntu-latest
+            artifact: installers-linux
+    env:
+      # secrets cannot be tested in a step condition; a job-level flag can
+      HAS_MAC_CERT: ${{ secrets.CSC_LINK != '' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      # Python 3.12 dropped distutils; node-gyp (better-sqlite3, node-pty) needs setuptools.
+      - run: python -m pip install setuptools
+
+      # postinstall rebuilds better-sqlite3 and node-pty for Electron and applies the two dependency patches
+      # (scripts/patch-electron-dev.mjs, scripts/patch-acp-provider.mjs).
+      - name: Install
+        run: npm ci
+
+      # The Claude Code binary is pinned in scripts/download-claude-binary.mjs (sha256-verified). The agent mode of the
+      # app needs it, and package.json bundles resources/bin/<platform>-<arch> into the installer.
+      - name: Download the bundled Claude Code binary
+        run: |
+          case "${{ matrix.os }}" in
+            macos-*)   node scripts/download-claude-binary.mjs --platform darwin-arm64
+                       node scripts/download-claude-binary.mjs --platform darwin-x64 ;;
+            windows-*) node scripts/download-claude-binary.mjs --platform win32-x64 ;;
+            ubuntu-*)  node scripts/download-claude-binary.mjs --platform linux-x64 ;;
+          esac
+
+      - name: Build the app
+        run: npx electron-vite build
+
+      # ---- macOS -----------------------------------------------------------------------------------------------
+      - name: Package macOS (signed and notarised)
+        if: matrix.os == 'macos-latest' && env.HAS_MAC_CERT == 'true'
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: npx electron-builder --mac --arm64 --x64 --publish never --config.npmRebuild=true '-c.mac.artifactName=Gora-${version}-mac-${arch}.${ext}'
+
+      # Unsigned path: build the two .app folders, sign them ad hoc (Apple Silicon will not run a modified unsigned
+      # arm64 app: "is damaged"), then build the dmg and zip from those folders.
+      - name: Package macOS (unsigned, ad-hoc)
+        if: matrix.os == 'macos-latest' && env.HAS_MAC_CERT != 'true'
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npx electron-builder --mac --dir --arm64 --x64 --publish never --config.npmRebuild=true
+          for app in release/mac-arm64/Gora.app release/mac/Gora.app; do
+            test -d "$app"
+            codesign --force --deep --sign - --entitlements build/entitlements.mac.plist "$app"
+            codesign --verify --deep --strict "$app"
+          done
+          npx electron-builder --mac dmg zip --arm64 --prepackaged release/mac-arm64/Gora.app --publish never '-c.mac.artifactName=Gora-${version}-mac-${arch}.${ext}'
+          npx electron-builder --mac dmg zip --x64 --prepackaged release/mac/Gora.app --publish never '-c.mac.artifactName=Gora-${version}-mac-${arch}.${ext}'
+
+      # ---- Windows ---------------------------------------------------------------------------------------------
+      - name: Package Windows
+        if: matrix.os == 'windows-latest'
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: |
+          if [ -z "$WIN_CSC_LINK" ]; then export CSC_IDENTITY_AUTO_DISCOVERY=false; fi
+          npx electron-builder --win --x64 --publish never --config.npmRebuild=true
+
+      # ---- Linux -----------------------------------------------------------------------------------------------
+      - name: Package Linux
+        if: matrix.os == 'ubuntu-latest'
+        run: npx electron-builder --linux --x64 --publish never --config.npmRebuild=true
+
+      - name: Collect installers
+        run: |
+          mkdir -p dist-installers
+          for f in release/*.dmg release/*.zip release/*.exe release/*.AppImage release/*.deb; do
+            [ -f "$f" ] && cp "$f" dist-installers/
+          done
+          ls -lh dist-installers
+          test -n "$(ls dist-installers)" || { echo "::error::no installers were produced"; exit 1; }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist-installers/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: GitHub Release
+    needs: [version, build]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: installers-*
+          path: assets
+          merge-multiple: true
+      - name: Checksums
+        run: |
+          cd assets
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
+      - name: Release notes
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          # The CHANGELOG section of this version, then the install notes (unsigned builds, Gatekeeper, SmartScreen).
+          awk -v v="$VERSION" '
+            /^## \[/ { if (on) exit; if (index($0, "## [" v "]") == 1) { on = 1; next } }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::warning::CHANGELOG.md has no section for ${VERSION}; the release notes will be the install notes only"
+            echo "Gora ${VERSION}. See CHANGELOG.md." > notes.md
+          fi
+          printf '\n' >> notes.md
+          cat .github/release-install-notes.md >> notes.md
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          flags=()
+          case "$TAG" in *-*) flags+=(--prerelease);; esac
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "Gora ${TAG#v}" --notes-file notes.md
+            gh release upload "$TAG" assets/* --clobber
+          else
+            gh release create "$TAG" assets/* --title "Gora ${TAG#v}" --notes-file notes.md --verify-tag "${flags[@]}"
+          fi

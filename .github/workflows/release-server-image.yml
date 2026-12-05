@@ -1,10 +1,16 @@
 name: Release server image
 
-# Publishes the headless server image to ghcr.io/coytex/gora-server when a version tag is pushed.
-# The desktop installer pulls this image by default (override with GORA_SERVER_IMAGE).
+# Publishes the headless server image to ghcr.io/coytex/gora-server (tags <version> and latest) when a version tag is
+# pushed. The desktop installer pulls this image by default (override with GORA_SERVER_IMAGE).
+#
+# The Dockerfile does not compile anything: it copies server-dist/ (the bundled server, the migrations and the web
+# client), so this job builds those first, exactly as deploy/server/Dockerfile describes. The first push creates the
+# package as private: set it to Public once (github.com/orgs/coytex/packages, Package settings, Change visibility),
+# otherwise `docker pull` and the desktop installer get "unauthorized".
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,28 +19,47 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install setuptools
+      - name: Install
+        run: npm ci
+      - name: Bundle the server and the web client
+        run: |
+          npm run build:server
+          # build:web runs the route-table check on Electron's Node (see ci.yml); the output replaces server-dist/web
+          GORA_WEB_BASE=/app/ npm run --silent build:web
+          rm -rf server-dist/web && cp -r out/web server-dist/web
+          ls server-dist
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/metadata-action@v5
+      - uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
         id: meta
         with:
           images: ghcr.io/coytex/gora-server
           tags: |
             type=ref,event=tag
-            type=raw,value=latest
+            type=semver,pattern={{version}}
+            type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') }}
           labels: |
             org.opencontainers.image.licenses=AGPL-3.0-only
             org.opencontainers.image.source=https://github.com/coytex/gora
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: .
           file: deploy/server/Dockerfile
-          push: true
+          push: ${{ startsWith(github.ref, 'refs/tags/v') }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

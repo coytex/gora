@@ -1,0 +1,1527 @@
+@import "./agents-styles.css";
+
+@source "../../../node_modules/streamdown/dist/*.js";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    /* Floating surfaces lie on the window frame: white panel in light, the raised surface in dark */
+    --popover: var(--panel);
+    --popover-foreground: var(--foreground);
+    --popover-border: 0 0% 88%;
+    --primary: 228 100% 50%;
+    /* #0034FF - same for all themes */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    /* Text roles: --foreground (primary), --text-secondary, --muted-foreground (meta and captions only) */
+    --text-secondary: 240 5.2% 33.9%;
+    /* #52525b */
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    /* Semantic colours carry meaning only: a good change, an error, something waiting */
+    --positive: 142.1 76.2% 36.3%;
+    /* #16a34a */
+    --negative: 0 72.2% 50.6%;
+    /* #dc2626 */
+    --warning: 26 90.5% 37.1%;
+    /* #b45309 */
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --input-background: 240 4.8% 95.9%;
+    --ring: 228 100% 50%;
+    /* Same as primary on light themes */
+    --selection: 228 100% 50% / 0.25;
+    /* Text selection background - primary at 25% */
+    /* Radii: 6 small controls, chips, inputs / 8 buttons, menus, rows / 12 cards, popovers, panels / 18 dialogs, sheets */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 18px;
+    /* Panels of the window frame (sidebar, content, dock) */
+    --radius-panel: 24px;
+    --radius: var(--radius-md);
+    /* Motion: one curve, 150ms by default */
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --duration: 150ms;
+    /* The serif of the mastheads and page titles (Today, Growth, Analytics, Calendar): font-serif in Tailwind */
+    --font-serif: "New York", ui-serif, Georgia, "Times New Roman", serif;
+    /* Depth: shadow-soft for small things, shadow-float for floating ones */
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.06);
+    /* Plan Mode Colors */
+    --plan-mode: 33 83% 67%;
+    --plan-mode-foreground: 0 0% 8%;
+    /* Timeline/Content background */
+    --tl-background: 0 0% 98%;
+    /* Shell tint over native vibrancy / acrylic */
+    --glass-shell: 0.72;
+    --glass-sidebar: 0.55;
+    /* Flat shell: one window surface under every layout region, and the main section rail one step lighter (white) on it */
+    /* Window frame: the stage is the window, panels (sidebar, content, dock) are islands on it, raised things lie on a panel */
+    --stage: 60 5% 92.2%;
+    --panel: 0 0% 100%;
+    --raised: 60 9% 95.7%;
+    /* Something waits for the owner (the sidebar dot) */
+    --wait: 31 90% 40%;
+    --window-background: var(--stage);
+    --rail-background: var(--panel);
+  }
+
+  .dark {
+    --background: 220.0 8.6% 13.7%;
+    --foreground: 228.0 11.1% 91.2%;
+    --card: 220.0 7.5% 15.7%;
+    --card-foreground: 228.0 11.1% 91.2%;
+    --popover: var(--raised);
+    --popover-foreground: var(--foreground);
+    --popover-border: 0 0% 22%;
+    --primary: 228 100% 50%;
+    /* #0034FF - same for all themes */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 218.2 10.3% 21.0%;
+    --secondary-foreground: 228.0 11.1% 91.2%;
+    --muted: 217.5 8.9% 17.6%;
+    --muted-foreground: 222 5% 54%;
+    /* ~#85878d, about 4.6:1 on the work surface: meta and captions, quieter than names */
+    --text-secondary: 222 6% 68%;
+    /* ~#a5a8af: between --foreground and --muted-foreground, so secondary text reads stronger than meta */
+    --accent: 218.2 9.9% 21.8%;
+    --accent-foreground: 228.0 11.1% 91.2%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --positive: 151.3 49.8% 53.1%;
+    /* #4cc38a */
+    --negative: 358.1 75.1% 59%;
+    /* #e5484d */
+    --warning: 38.3 72.8% 55.3%;
+    /* #e0a43a */
+    --border: 220.0 9.1% 25.9%;
+    --input: 220.0 9.1% 25.9%;
+    --input-background: 217.5 8.5% 18.4%;
+    --ring: 228 100% 72%;
+    /* ~#6f89ff: a lighter blue than primary so the focus ring reads on graphite (about 4.6:1) */
+    --selection: 228 100% 50% / 0.3;
+    /* Text selection background - primary at 30% */
+    /* Plan Mode Colors */
+    --plan-mode: 33 83% 67%;
+    --plan-mode-foreground: 0 0% 8%;
+    /* Sidebar and panel surface */
+    --tl-background: 220.0 7.5% 15.7%;
+    --glass-shell: 0.94;
+    --glass-sidebar: 0.92;
+    --stage: 0 0% 0%;
+    --panel: 0 0% 9%;
+    --raised: 0 0% 14.9%;
+    --wait: 37 100% 52%;
+    --window-background: var(--stage);
+    --rail-background: var(--panel);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    background: transparent !important;
+  }
+  /* One focus style for everything: 2px ring, 1px offset (--ring is lighter than primary on dark) */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 1px;
+  }
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
+  body {
+    @apply text-foreground;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+}
+
+/* App chrome — lets native vibrancy show through a light tint */
+@layer utilities {
+  .bg-glass-shell {
+    background-color: hsl(var(--background) / var(--glass-shell));
+  }
+  .bg-glass-sidebar {
+    background-color: hsl(var(--background) / var(--glass-sidebar));
+  }
+}
+
+/* Search highlight styles */
+.search-highlight {
+  background-color: rgb(250 204 21 / 0.35) !important;
+  color: inherit !important;
+  border-radius: 2px;
+}
+
+.search-highlight-current {
+  background-color: rgb(250 204 21 / 0.85) !important;
+  color: hsl(0 0% 5%) !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Disable text selection on UI elements */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Drag region for window */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Indeterminate progress bar of the local preview */
+@keyframes preview-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(150%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/* Sonner Toast Styling - Google-style layout */
+/* Use !important to override Sonner's internal [data-theme] selectors (higher specificity) */
+[data-sonner-toaster] {
+  --normal-bg: hsl(var(--popover)) !important;
+  --normal-text: hsl(var(--popover-foreground)) !important;
+  --normal-border: hsl(var(--popover-border)) !important;
+  --border-radius: var(--radius-lg) !important;
+  /* Override rich colors - all toasts should be neutral */
+  --success-bg: hsl(var(--popover)) !important;
+  --success-border: hsl(var(--popover-border)) !important;
+  --success-text: hsl(var(--popover-foreground)) !important;
+  --info-bg: hsl(var(--popover)) !important;
+  --info-border: hsl(var(--popover-border)) !important;
+  --info-text: hsl(var(--popover-foreground)) !important;
+  --warning-bg: hsl(var(--popover)) !important;
+  --warning-border: hsl(var(--popover-border)) !important;
+  --warning-text: hsl(var(--popover-foreground)) !important;
+  --error-bg: hsl(var(--popover)) !important;
+  --error-border: hsl(var(--popover-border)) !important;
+  --error-text: hsl(var(--popover-foreground)) !important;
+}
+
+[data-sonner-toast][data-styled="true"] {
+  padding: 12px 16px;
+  padding-right: 32px;
+  gap: 8px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-float);
+}
+
+/* Icon on the left */
+[data-sonner-toast] [data-icon] {
+  margin-top: 1px;
+  color: hsl(var(--muted-foreground));
+  width: 16px;
+  height: 16px;
+}
+
+[data-sonner-toast] [data-icon] svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Loading spinner - match icon size */
+[data-sonner-toast] .sonner-loading-wrapper {
+  --size: 16px;
+}
+
+[data-sonner-toast] .sonner-loading-bar {
+  background: hsl(var(--muted-foreground));
+}
+
+/* Content wrapper - take remaining space */
+[data-sonner-toast] [data-content] {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Title styling */
+[data-sonner-toast] [data-title] {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Description styling */
+[data-sonner-toast] [data-description] {
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Action button - on its own row at the bottom right */
+[data-sonner-toast][data-styled="true"] [data-button] {
+  position: absolute;
+  bottom: 12px;
+  right: 8px;
+  background: transparent !important;
+  color: hsl(var(--foreground)) !important;
+  font-weight: 500;
+  font-size: 13px;
+  padding: 4px 12px;
+  height: auto;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: var(--radius-sm);
+  margin: 0 !important;
+  transition: background-color var(--duration) var(--ease-out);
+}
+
+[data-sonner-toast][data-styled="true"] [data-button]:hover {
+  background: hsl(var(--foreground) / 0.1) !important;
+}
+
+/* Add bottom padding when button exists */
+[data-sonner-toast][data-styled="true"]:has([data-button]) {
+  padding-bottom: 44px;
+}
+
+/* Close button - inside toast, top right corner */
+[data-sonner-toast] [data-close-button] {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  left: unset !important;
+  transform: none !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  color: hsl(var(--muted-foreground));
+  width: 20px;
+  height: 20px;
+}
+
+[data-sonner-toast] [data-close-button]:hover {
+  color: hsl(var(--foreground));
+  background: hsl(var(--accent)) !important;
+}
+
+/* Terminal link popup */
+.xterm-link-popup {
+  font-family: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 16px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: hsl(var(--popover));
+  border: 1px solid hsl(var(--popover-border));
+  color: hsl(var(--popover-foreground));
+  position: absolute;
+  z-index: 1000;
+  box-shadow: var(--shadow-float);
+  pointer-events: auto;
+}
+
+/* ── Shared Dashboard header (all Life sections) ────────────────────── */
+/* One height on every page, with or without actions; 20px side edge. */
+.dash-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 20px;
+  border-bottom: 1px solid hsl(var(--foreground) / 0.08);
+  background: transparent;
+}
+
+.dash-header-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.dash-header-nav {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.dash-header-nav button {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: hsl(var(--text-secondary));
+  transition: color var(--duration) var(--ease-out);
+}
+
+.dash-header-nav button:hover {
+  color: hsl(var(--foreground));
+}
+
+.dash-header-nav button.is-active {
+  color: hsl(var(--foreground));
+  font-weight: 500;
+}
+
+.dash-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dash-header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: hsl(var(--text-secondary));
+  transition: background-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
+}
+
+.dash-header-btn:hover:not(:disabled) {
+  background: hsl(var(--foreground) / 0.05);
+  color: hsl(var(--foreground));
+}
+
+.dash-header-btn:disabled {
+  opacity: 0.4;
+}
+
+.dash-header-btn.is-active {
+  background: hsl(var(--foreground) / 0.07);
+  color: hsl(var(--foreground));
+}
+
+.dash-header-btn.is-danger {
+  color: hsl(var(--negative));
+}
+
+.dash-header-btn.is-primary {
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-weight: 500;
+  transition: background-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out), transform var(--duration) var(--ease-out);
+}
+
+/* Hover is a solid shade, not opacity: lighter on graphite, deeper on white */
+.dash-header-btn.is-primary:hover:not(:disabled) {
+  background: hsl(228 100% 44%);
+  color: hsl(var(--primary-foreground));
+}
+
+.dark .dash-header-btn.is-primary:hover:not(:disabled) {
+  background: hsl(228 100% 58%);
+}
+
+/* Press is one step deeper, no scale */
+.dash-header-btn.is-primary:active:not(:disabled) {
+  background: hsl(228 100% 38%);
+}
+
+.dark .dash-header-btn.is-primary:active:not(:disabled) {
+  background: hsl(228 100% 50%);
+}
+
+/* An unavailable primary action is neutral: the accent only appears once it can be used */
+.dash-header-btn.is-primary:disabled {
+  opacity: 1;
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.08);
+}
+
+.dash-header-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.dash-header-search-icon {
+  position: absolute;
+  left: 8px;
+  width: 16px;
+  height: 16px;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+}
+
+.dash-header-search input {
+  height: 28px;
+  width: 176px;
+  padding: 0 8px 0 28px;
+  border: 1px solid hsl(var(--foreground) / 0.08);
+  border-radius: var(--radius-sm);
+  background: hsl(var(--foreground) / 0.03);
+  font-size: 12px;
+  color: hsl(var(--foreground));
+}
+
+.dash-header-search input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+/* ── People ───────────────────────────────────────────────────────
+   No strokes, no shadows: surfaces are told apart by fills (fill-1/2/3) and spacing.
+   `.people-scope` wraps the page and its dialogs, so the shared inputs, selects and date
+   fields lose their borders here and nowhere else. */
+.people-scope .dash-header {
+  border-bottom: 0;
+}
+
+.people-scope :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    textarea,
+    [role="combobox"],
+    .gora-native-field
+  ) {
+  border: 0;
+  border-radius: 12px;
+  background: hsl(var(--foreground) / 0.05);
+  box-shadow: none;
+}
+
+.people-scope :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    textarea,
+    [role="combobox"]
+  ):hover:not(:disabled) {
+  background: hsl(var(--foreground) / 0.07);
+}
+
+.people-aside {
+  display: flex;
+  width: 300px;
+  flex-shrink: 0;
+  flex-direction: column;
+  padding: 4px 6px 12px 12px;
+}
+
+.people-chip {
+  display: inline-flex;
+  height: 26px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: hsl(var(--text-secondary));
+  transition: background-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
+}
+
+.people-chip:hover {
+  color: hsl(var(--foreground));
+}
+
+.people-chip.is-active {
+  background: hsl(var(--foreground) / 0.09);
+  color: hsl(var(--foreground));
+}
+
+.people-chip-count {
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--muted-foreground));
+}
+
+.people-list-item {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 0 8px;
+  border-radius: 12px;
+  text-align: left;
+  transition: background-color var(--duration) var(--ease-out);
+}
+
+.people-list-item:hover {
+  background: hsl(var(--foreground) / 0.05);
+}
+
+.people-list-item.is-selected {
+  background: hsl(var(--foreground) / 0.09);
+}
+
+.people-list-avatar {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9px;
+  background: hsl(var(--foreground) / 0.09);
+  font-size: 11px;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.people-list-item.is-selected .people-list-avatar {
+  background: hsl(var(--foreground) / 0.14);
+}
+
+.people-list-avatar.is-due {
+  background: hsl(var(--warning) / 0.18);
+  color: hsl(var(--warning));
+}
+
+.people-list-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.people-list-name > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people-list-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  color: hsl(var(--muted-foreground));
+}
+
+.people-list-meta .is-due {
+  color: hsl(var(--warning));
+}
+
+.people-dossier {
+  margin: 0 auto;
+  display: flex;
+  max-width: 880px;
+  flex-direction: column;
+  gap: 28px;
+  padding: 4px 28px 40px;
+}
+
+.people-dossier-header {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.people-dossier-mono {
+  display: flex;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: hsl(var(--foreground) / 0.05);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.people-dossier-kicker {
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+.people-dossier-name {
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+/* The numbers of the dossier: one fill-1 block, label over value, spacing instead of rules */
+.people-dossier-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.people-dossier-stat {
+  display: flex;
+  min-width: 112px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: hsl(var(--foreground) / 0.05);
+}
+
+.people-dossier-stat-label {
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+.people-dossier-stat-value {
+  font-size: 13px;
+  color: hsl(var(--foreground));
+}
+
+.people-dossier-stat-value.is-due {
+  color: hsl(var(--warning));
+}
+
+.people-dossier-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: hsl(var(--text-secondary));
+}
+
+.people-dossier-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.people-dossier-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: hsl(var(--foreground) / 0.05);
+  font-size: 12px;
+  color: hsl(var(--text-secondary));
+}
+
+.people-dossier-notes {
+  margin-top: 16px;
+  max-width: 672px;
+  font-size: 13px;
+  line-height: 20px;
+  color: hsl(var(--text-secondary));
+  white-space: pre-wrap;
+}
+
+/* One fact of the dossier: a quiet label, the value beside it */
+.people-fact-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 16px;
+}
+.people-fact-label {
+  padding-top: 9px;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+.people-dossier-section-title {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+
+/* A block that lies on the page: fill-1, radius 14, no edge */
+.people-block {
+  border-radius: 14px;
+  background: hsl(var(--foreground) / 0.05);
+}
+
+.people-board-surface {
+  position: relative;
+  overflow: hidden;
+  min-height: 352px;
+  border-radius: 14px;
+  background: hsl(var(--foreground) / 0.04);
+}
+
+.people-board-card {
+  position: absolute;
+  z-index: 1;
+  border-radius: 14px;
+  background: hsl(var(--foreground) / 0.07);
+  padding: 10px 12px;
+  transition: background-color var(--duration) var(--ease-out);
+}
+
+.people-board-card:hover {
+  background: hsl(var(--foreground) / 0.09);
+}
+
+.people-board-card.is-dragging {
+  z-index: 10;
+  background: hsl(var(--foreground) / 0.12);
+}
+
+.people-board-empty {
+  display: flex;
+  min-height: 256px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 14px;
+  background: hsl(var(--foreground) / 0.05);
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.people-timeline {
+  position: relative;
+}
+
+.people-timeline-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: hsl(var(--foreground) / 0.05);
+}
+
+.people-timeline-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.people-timeline-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+  transition: background-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
+}
+
+.people-timeline-type:hover {
+  color: hsl(var(--foreground));
+}
+
+.people-timeline-type.is-active {
+  background: hsl(var(--foreground) / 0.09);
+  color: hsl(var(--foreground));
+}
+
+.people-timeline-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.people-timeline-day-label {
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+.people-timeline-feed {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people-timeline-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.people-timeline-rail {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.people-timeline-icon {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: hsl(var(--foreground) / 0.07);
+  color: hsl(var(--muted-foreground));
+}
+
+.people-timeline-card {
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: hsl(var(--foreground) / 0.05);
+}
+
+.people-timeline-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 14px;
+  background: hsl(var(--foreground) / 0.05);
+}
+
+/* Memory: curated list first; graph is opt-in below — never stacked over the list */
+.people-memory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.people-memory-group-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+.people-memory-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people-memory-row {
+  display: grid;
+  /* wide enough for the longest kind in sentence case («Воспоминание») */
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  text-align: left;
+  transition: background-color var(--duration) var(--ease-out);
+}
+
+.people-memory-row:hover {
+  background: hsl(var(--foreground) / 0.05);
+}
+
+.people-memory-kind {
+  padding-top: 3px;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+.people-memory-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.people-memory-title {
+  font-size: 13px;
+  line-height: 20px;
+  color: hsl(var(--foreground));
+  overflow-wrap: anywhere;
+}
+
+.people-memory-snippet {
+  font-size: 12px;
+  line-height: 16px;
+  color: hsl(var(--text-secondary));
+  overflow-wrap: anywhere;
+}
+
+.people-memory-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 14px;
+  background: hsl(var(--foreground) / 0.05);
+}
+
+.people-memory-graph {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.people-memory-graph-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+.people-memory-graph-canvas {
+  height: 200px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: hsl(var(--foreground) / 0.04);
+}
+
+/* Date / time fields — Gora chrome */
+.gora-native-field {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid hsl(var(--foreground) / 0.12);
+  border-radius: var(--radius-sm);
+  background: hsl(var(--foreground) / 0.03);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: hsl(var(--foreground));
+  transition:
+    border-color var(--duration) var(--ease-out),
+    background-color var(--duration) var(--ease-out);
+  color-scheme: inherit;
+}
+
+.gora-native-field:hover:not(:disabled) {
+  border-color: hsl(var(--foreground) / 0.16);
+  background: hsl(var(--foreground) / 0.045);
+}
+
+.gora-native-field:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gora-native-field::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.55;
+  margin-left: 4px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  transition: opacity var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out);
+}
+
+.gora-native-field:hover::-webkit-calendar-picker-indicator,
+.gora-native-field:focus::-webkit-calendar-picker-indicator {
+  opacity: 0.85;
+  background: hsl(var(--foreground) / 0.06);
+}
+
+.gora-time-field {
+  width: 120px;
+}
+
+.gora-time-field--custom {
+  gap: 4px;
+  padding-right: 4px;
+  cursor: text;
+}
+
+.gora-time-field--custom:hover:not(:disabled) {
+  border-color: hsl(var(--foreground) / 0.18);
+}
+
+.gora-time-field--custom:focus-within,
+.gora-time-field--open {
+  outline: 2px solid hsl(var(--primary) / 0.4);
+  outline-offset: 0;
+}
+
+.gora-time-field-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0 0;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: inherit;
+  outline: none;
+}
+
+.gora-time-field-input::placeholder {
+  color: hsl(var(--muted-foreground));
+  letter-spacing: 0.08em;
+}
+
+.gora-time-field-affix {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  transition:
+    background-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+.gora-time-field-affix:hover:not(:disabled) {
+  background: hsl(var(--foreground) / 0.07);
+  color: hsl(var(--foreground));
+}
+
+.gora-time-field-affix:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.gora-time-field--disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.gora-date-field {
+  width: 100%;
+  min-width: 136px;
+}
+
+.gora-datetime-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.gora-datetime-field .gora-date-field {
+  flex: 1 1 auto;
+}
+
+.gora-datetime-field .gora-time-field {
+  flex: 0 0 auto;
+}
+
+/* Larger variant matching standard Input height */
+.gora-native-field.gora-native-field--md {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border-color: hsl(var(--input));
+  background: hsl(var(--background));
+  font-size: 14px;
+}
+
+.gora-native-field.gora-native-field--md.gora-time-field--custom {
+  padding-right: 4px;
+}
+
+/* Custom time picker popover — scroll wheels */
+.gora-time-picker-popover {
+  border-color: hsl(var(--foreground) / 0.08) !important;
+  background: hsl(var(--popover) / 0.96) !important;
+  box-shadow: var(--shadow-float) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.gora-time-picker {
+  width: 184px;
+  padding: 12px 12px 8px;
+  user-select: none;
+}
+
+.gora-time-picker-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 4px 8px;
+}
+
+.gora-time-picker-live {
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: hsl(var(--foreground));
+}
+
+.gora-time-picker-hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+
+.gora-time-picker-wheels {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 4px;
+  height: 160px; /* 5 × 32px */
+  border-radius: var(--radius-md);
+  background: hsl(var(--foreground) / 0.03);
+  border: 1px solid hsl(var(--foreground) / 0.08);
+  overflow: hidden;
+}
+
+.gora-time-picker-selection {
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  right: 4px;
+  height: 32px;
+  transform: translateY(-50%);
+  border-radius: var(--radius-md);
+  background: hsl(var(--foreground) / 0.08);
+  border: 1px solid hsl(var(--foreground) / 0.12);
+  box-shadow: inset 0 1px 0 hsl(var(--foreground) / 0.04);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gora-time-picker-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gora-time-picker-fade--top {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--popover) / 0.92),
+    hsl(var(--popover) / 0)
+  );
+}
+
+.gora-time-picker-fade--bottom {
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    hsl(var(--popover) / 0.92),
+    hsl(var(--popover) / 0)
+  );
+}
+
+.gora-time-picker-colon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  z-index: 3;
+  pointer-events: none;
+}
+
+.gora-time-wheel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  z-index: 3;
+}
+
+.gora-time-wheel-scroller {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.gora-time-wheel-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.gora-time-wheel-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: color var(--duration) var(--ease-out);
+}
+
+.gora-time-wheel-item:hover {
+  color: hsl(var(--text-secondary));
+}
+
+.gora-time-wheel-item--selected {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+
+.gora-time-picker-labels {
+  display: grid;
+  grid-template-columns: 1fr 12px 1fr;
+  gap: 4px;
+  padding: 8px 4px 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  text-align: center;
+}
+
+.cal-quick-add {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid hsl(var(--foreground) / 0.08);
+}
+
+.cal-quick-add-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+
+.cal-quick-add-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cal-quick-add-field > span {
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+.cal-quick-add-title {
+  height: 32px;
+  width: 100%;
+  padding: 0 12px;
+  border: 1px solid hsl(var(--foreground) / 0.12);
+  border-radius: var(--radius-sm);
+  background: hsl(var(--foreground) / 0.03);
+  font-size: 13px;
+  color: hsl(var(--foreground));
+  transition: border-color var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out);
+}
+
+.cal-quick-add-title::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+.cal-quick-add-title:hover {
+  border-color: hsl(var(--foreground) / 0.16);
+}
+
+.cal-quick-add-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.cal-quick-add-row .cal-quick-add-field {
+  flex: 1;
+}
+
+/* TextShimmer (components/ui/text-shimmer.tsx): the sweep of the "working" labels, pure CSS. */
+@keyframes gora-text-shimmer {
+  from { background-position: 100% center; }
+  to { background-position: 0% center; }
+}
+
+/* Skeleton shimmer (loading placeholders) */
+@keyframes gora-skeleton-shimmer {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+.gora-skeleton {
+  background-color: hsl(var(--muted));
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--foreground) / 0.06) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: gora-skeleton-shimmer 1.6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gora-skeleton { animation: none; }
+}
+
+/* ── Memory ───────────────────────────────────────────────────────
+   Same rules as People: no strokes, no shadows, fills tell surfaces apart.
+   `.memory-scope` wraps the page and its dialogs and popovers. */
+.memory-scope .dash-header {
+  border-bottom: 0;
+}
+
+.memory-scope :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    textarea,
+    [role="combobox"],
+    .gora-native-field
+  ) {
+  border: 0;
+  border-radius: 12px;
+  background: hsl(var(--foreground) / 0.05);
+  box-shadow: none;
+}
+
+.memory-scope :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    textarea,
+    [role="combobox"]
+  ):hover:not(:disabled) {
+  background: hsl(var(--foreground) / 0.07);
+}
+
+.memory-scope [role="combobox"].memory-pill {
+  border-radius: 999px;
+}
+
+.memory-chip {
+  display: inline-flex;
+  height: 26px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: hsl(var(--text-secondary));
+  transition: background-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
+}
+
+.memory-chip:hover {
+  color: hsl(var(--foreground));
+}
+
+.memory-chip.is-active {
+  background: hsl(var(--foreground) / 0.09);
+  color: hsl(var(--foreground));
+}
+
+.memory-chip-count {
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--muted-foreground));
+}
+
+.memory-aside {
+  display: flex;
+  width: 340px;
+  flex-shrink: 0;
+  flex-direction: column;
+  margin: 4px 12px 12px 0;
+  border-radius: 14px;
+  background: hsl(var(--foreground) / 0.05);
+  overflow: hidden;
+}
+
+/* A dock tab that is not on screen stays mounted and is hidden with visibility. Some content sets its own
+   visibility: visible inline (the map library does, on every node and edge), which would show through the tab on
+   top, so everything inside a hidden dock host is forced hidden. */
+[data-shown="false"][aria-hidden="true"] * { visibility: hidden !important; }
+
+/* Guided flows (first-run wizard, server installer): the same eased colour/opacity transitions on every button and choice card inside them; a press dims. */
+[data-gora-motion] button:not(:disabled),
+[data-gora-motion] [role="radio"] {
+  transition: background-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out), opacity var(--duration) var(--ease-out);
+}
+[data-gora-motion] button:active:not(:disabled),
+[data-gora-motion] [role="radio"]:active {
+  opacity: 0.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-gora-motion] button,
+  [data-gora-motion] [role="radio"] {
+    transition: none;
+  }
+  [data-gora-motion] .gora-skeleton {
+    animation: none;
+  }
+}

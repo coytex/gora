@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- YouTube IFrame API needs script + frame hosts; without these Electron refuses
+         iframe_api / embed (see diary YouTubePlayer). Referrer helps avoid YT Error 153. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://fonts.googleapis.com https://www.youtube.com https://s.ytimg.com; connect-src 'self' gora-asset: ws://localhost:* http://localhost:* https://unpkg.com https://openrouter.ai https://www.youtube.com https://*.youtube.com https://*.ytimg.com https://*.googlevideo.com https://*.google.com https://*.googleapis.com; img-src 'self' data: blob: https: gora-asset:; font-src 'self' data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://fonts.gstatic.com; media-src 'self' blob: https: gora-asset:; frame-src 'self' gora-asset: https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com; object-src 'self' gora-asset:;" />
+    <title>Gora</title>
+    <!-- Prevent theme flash: detect system/stored theme before render -->
+    <script>
+      (function() {
+        var stored = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored === 'light' ? 'light' : stored === 'dark' ? 'dark' : (prefersDark ? 'dark' : 'light');
+        document.documentElement.classList.add(theme);
+      })();
+    </script>
+    <style>
+      /* Loading state before React loads - respects system theme */
+      :root {
+        --loading-logo-mask: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAiUlEQVR4nO2WzRKAIAiEd3d6/1e2UxfHmYIoMPtu/jDAIipxToMPXtkkJMMHMrf4QEkFmsPmij0/o0CoTyGZLbqvrUoKyfDF2g99CxOdgbv3wBBhQgVaZABCMjRk1Ne+GddrKqDlA2DCDVhLATlVo2E+PIAyryG7sctemPAtOAjpHiEZYvVf8c8OUs8RPAPAnrAAAAAASUVORK5CYII=);
+        --loading-bg: rgba(255, 255, 255, 0.72);
+        --loading-text: #09090b;
+        --loading-logo: #a1a1aa;
+      }
+      .dark {
+        --loading-bg: rgba(32, 34, 38, 0.96);
+        --loading-text: #fafafa;
+        --loading-logo: #71717a;
+      }
+      html, body {
+        background: transparent !important;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        margin: 0;
+        color: var(--loading-text);
+      }
+      /* Loading container - hidden when React renders */
+      .loading-container {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--loading-bg);
+        z-index: 9999;
+        transition: opacity 150ms cubic-bezier(0.2, 0, 0, 1);
+      }
+      /* Hide loading when root has content */
+      #root:not(:empty) + .loading-container,
+      #root:not(:empty) ~ .loading-container {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .loading-logo {
+        width: 32px;
+        height: 32px;
+        image-rendering: pixelated;
+        background-color: var(--loading-logo);
+        -webkit-mask: var(--loading-logo-mask) center / contain no-repeat;
+        mask: var(--loading-logo-mask) center / contain no-repeat;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 0.6; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Loading indicator - separate from root so :empty works -->
+    <div class="loading-container">
+      <div class="loading-logo" role="img"></div>
+    </div>
+    <script>
+      window.onerror = function(msg, url, line) {
+        console.error("[HTML] Global error:", msg, "at", url, "line", line);
+        document.getElementById("root").innerHTML = "<pre style='color:red;padding:20px'>Error: " + msg + "</pre>";
+      };
+    </script>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

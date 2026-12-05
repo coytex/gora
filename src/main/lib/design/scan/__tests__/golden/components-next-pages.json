@@ -1,0 +1,19 @@
+[
+  {
+    "id": "component-l2s9m",
+    "name": "Card",
+    "file": "components/Card.tsx",
+    "line": 5,
+    "usedBy": 1,
+    "variants": [
+      "tone:plain",
+      "tone:brand",
+      "tone:danger"
+    ],
+    "props": [
+      "title",
+      "tone",
+      "compact"
+    ]
+  }
+]

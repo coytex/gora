@@ -1,0 +1,66 @@
+/*
+ * Area «sheets-theme» (features/mobile-shell/phone/areas/sheets-theme). Three parts, all under the phone gate
+ * html[data-viewport="phone"] so tablet and desktop are untouched:
+ *   1. the «Агенты в работе» sheet (mockup 14)
+ *   2. the dark «Чернила» pass over what the shell's variable remap cannot reach (hard-coded light colours, mockups 17-20)
+ *   3. the density / 44px target sweep over legacy desktop content that is shown on a phone
+ */
+
+/* ---------------------------------------------------------------- 1. agents sheet */
+.gora-ag { display: flex; flex-direction: column; padding: 0 0 8px; }
+.gora-ag-head { display: flex; align-items: center; min-height: 52px; padding: 0 4px 0 20px; }
+.gora-ag-title { flex: 1; min-width: 0; margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
+.gora-ag-n { color: hsl(var(--muted-foreground)); font-weight: 500; }
+.gora-ag-list { list-style: none; margin: 0; padding: 0; }
+.gora-ag-item { display: flex; align-items: center; min-height: 64px; position: relative; }
+.gora-ag-item + .gora-ag-item::before { content: ""; position: absolute; top: 0; left: 52px; right: 0; height: 1px; background: hsl(var(--border)); }
+.gora-ag-row { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 20px 8px 20px; text-align: left; -webkit-tap-highlight-color: transparent; }
+.gora-ag-row:active { background: hsl(var(--foreground) / .05); }
+.gora-ag-mark { flex: none; width: 18px; display: grid; place-items: center; color: hsl(142 70% 36%); }
+.gora-ag-dot { width: 9px; height: 9px; border-radius: 9999px; background: hsl(24 90% 40%); }
+.gora-ag-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gora-ag-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; line-height: 1.25; font-weight: 500; }
+.gora-ag-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; line-height: 1.3; color: hsl(var(--muted-foreground)); }
+.gora-ag-reply { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 9999px; background: hsl(28 100% 94%); color: hsl(24 90% 34%); font-size: 15px; font-weight: 600; }
+.gora-ag-stop { flex: none; display: grid; place-items: center; width: 52px; height: 64px; margin-right: 4px; color: hsl(var(--foreground)); }
+.gora-ag-stop::before { content: ""; position: absolute; width: 36px; height: 36px; border-radius: 9999px; box-shadow: inset 0 0 0 1px hsl(var(--border)); }
+.gora-ag-stop svg { position: relative; }
+.gora-ag-stop:disabled { opacity: .45; }
+.gora-ag-sub-title { margin: 12px 0 2px; padding: 0 20px; font-size: 14px; font-weight: 500; color: hsl(var(--muted-foreground)); }
+.gora-ag-all { display: flex; align-items: center; gap: 14px; min-height: var(--phone-row, 52px); margin: 6px 0 0; padding: 0 16px 0 20px; border-top: 1px solid hsl(var(--border)); font-size: 17px; font-weight: 500; text-align: left; }
+.gora-ag-all > svg:first-child { color: hsl(var(--muted-foreground)); }
+.gora-ag-all > svg:last-child { color: hsl(var(--muted-foreground)); }
+.gora-ag-all:active { background: hsl(var(--foreground) / .05); }
+html.dark .gora-ag-reply { background: hsl(24 90% 55% / .16); color: hsl(28 95% 70%); }
+html.dark .gora-ag-dot { background: hsl(28 95% 60%); }
+html.dark .gora-ag-mark { color: hsl(142 60% 55%); }
+
+/* ---------------------------------------------------------------- 2. dark «Чернила» pass */
+/* The shell remaps the app's colour variables; this covers what variables cannot: native controls, scrollbars, selection, the browser chrome */
+html[data-viewport="phone"] { color-scheme: light; -webkit-tap-highlight-color: transparent; }
+html.dark[data-viewport="phone"] { color-scheme: dark; }
+html.dark[data-viewport="phone"] ::selection { background: hsl(228 100% 69% / .35); }
+html.dark[data-viewport="phone"] :is(input, textarea, select)::placeholder { color: hsl(240 4% 56%); }
+html.dark[data-viewport="phone"] :is(input, textarea, select):-webkit-autofill { -webkit-text-fill-color: hsl(40 27% 98%); box-shadow: inset 0 0 0 1000px hsl(240 7% 11%); }
+/* scrims and shadows must read on #0E0E10: a darker veil, no light halos */
+html.dark[data-viewport="phone"] .gora-ps-scrim { background: hsl(0 0% 0% / .6); }
+html.dark[data-viewport="phone"] .gora-ps, html.dark[data-viewport="phone"] [data-phone-menu].gora-pm { background: hsl(var(--card)); box-shadow: 0 -1px 0 hsl(var(--border)), 0 -12px 48px hsl(0 0% 0% / .55); }
+html.dark[data-viewport="phone"] .gora-ps-grab { background: hsl(var(--foreground) / .22); }
+html.dark[data-viewport="phone"] :is(.bg-white, .bg-neutral-50, .bg-neutral-100, .bg-zinc-50, .bg-zinc-100, .bg-gray-50, .bg-gray-100):not(.gora-keep-light) { background-color: hsl(var(--card)); }
+html.dark[data-viewport="phone"] :is(.text-black, .text-neutral-900, .text-zinc-900, .text-gray-900):not(.gora-keep-light) { color: hsl(var(--foreground)); }
+
+/* ---------------------------------------------------------------- 3. density and 44px targets */
+/* Legacy desktop content is shown on a phone inside the new shell. Small icon buttons keep their look and get a 44px hit area
+   (a pseudo-element, so the layout does not move); text controls and fields reach 44px of height. Only elements that are already
+   positioned get the pseudo-element, and none that use ::after themselves. */
+html[data-viewport="phone"] :is(button, a[href], [role="button"], [role="tab"], [role="menuitem"], summary):is(.relative, .absolute, .sticky, .fixed):not([class*="after:"], .gora-pb-tab, .gora-pjf-sub-btn, .gora-ps-row, .gora-ag-row, .gora-ag-stop)::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--phone-target, 44px)); height: max(100%, var(--phone-target, 44px)); transform: translate(-50%, -50%); }
+/* icon-only buttons that are not positioned yet (size-7, a lone svg): make them positioned, then they get the same hit area */
+html[data-viewport="phone"] :is(button, [role="button"]):is([class*="size-"], :has(> svg:only-child)):not(.relative, .absolute, .sticky, .fixed, [class*="after:"], .gora-pb-tab, .gora-ps-close, .gora-pill, .gora-pjf-sub-btn, .gora-ag-stop) { position: relative; }
+html[data-viewport="phone"] :is(button, [role="button"]):is([class*="size-"], :has(> svg:only-child)):not(.absolute, .sticky, .fixed, [class*="after:"], .gora-pb-tab, .gora-ps-close, .gora-pill, .gora-ag-stop)::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--phone-target, 44px)); height: max(100%, var(--phone-target, 44px)); transform: translate(-50%, -50%); }
+html[data-viewport="phone"] :is([role="switch"], [role="checkbox"], [role="radio"]) { position: relative; }
+html[data-viewport="phone"] :is([role="switch"], [role="checkbox"], [role="radio"])::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--phone-target, 44px)); height: max(100%, var(--phone-target, 44px)); transform: translate(-50%, -50%); }
+/* text buttons and fields */
+html[data-viewport="phone"] :is(button, [role="button"], [role="tab"]):not(.relative, .absolute, .sticky, .fixed, [role="switch"], [role="checkbox"], [role="radio"], .underline, [class*="underline"], .gora-pb-tab, .gora-ps-row, .gora-ag-row, .gora-ag-all, .gora-pill, .gora-pjf-sub-btn, [class*="size-"], [class*="w-6"], [class*="w-7"]) { min-height: var(--phone-target, 44px); min-width: var(--phone-target, 44px); }
+html[data-viewport="phone"] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="hidden"]), select, textarea, .settings-search) { min-height: var(--phone-target, 44px); }
+/* small type: nothing under 13px */
+html[data-viewport="phone"] :is(.text-meta, .text-caption, .text-micro, .text-xs) { font-size: max(1em, var(--phone-meta-text, 13px)); }

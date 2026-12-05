@@ -1,0 +1,566 @@
+/* Рост — goals and habits on one editorial sheet, in the Today page's voice.
+   Serif for the masthead, goal titles and large figures, the app sans for everything else.
+   No cards: hairline rules between groups and rows. One accent (the app
+   primary) and it only ever means state: done, streak, progress, drop target.
+
+   Spacing: one scale, --sp-8 / --sp-16 / --sp-24 / --sp-40 / --sp-64. Every
+   margin, padding and gap in this file is one of these tokens, 0 or 1px
+   (enforced by growth-css-spacing.test.ts). */
+
+.growth-root {
+  --sp-8: 8px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-40: 40px;
+  --sp-64: 64px;
+  --g-serif: "New York", ui-serif, Georgia, "Times New Roman", serif;
+  /* the app's hairlines (border-hairline-strong / border-hairline) and its three text roles */
+  --g-rule: hsl(var(--foreground) / 0.12);
+  --g-rule-soft: hsl(var(--foreground) / 0.08);
+  --g-ink: hsl(var(--foreground));
+  --g-ink-2: hsl(var(--text-secondary));
+  --g-ink-3: hsl(var(--muted-foreground));
+  --g-accent: hsl(var(--primary));
+  --g-accent-ink: hsl(var(--primary-foreground));
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.growth-page {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-y: auto;
+  container-type: inline-size;
+}
+
+.growth-sheet {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: var(--sp-40) var(--sp-64) var(--sp-64);
+}
+
+/* ── masthead ─────────────────────────────────────────────────────────── */
+
+.growth-masthead {
+  padding-bottom: var(--sp-24);
+  border-bottom: 1px solid var(--g-rule);
+}
+
+.growth-title {
+  margin: 0;
+  font-family: var(--g-serif);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--g-ink);
+}
+
+.growth-metarow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-24);
+  margin-top: var(--sp-16);
+  min-height: 20px;
+}
+
+.growth-dateline {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--g-ink-3);
+}
+
+.growth-progress {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-16);
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--g-ink-3);
+  white-space: nowrap;
+}
+.growth-line {
+  position: relative;
+  top: -0.2em;
+  width: 96px;
+  height: 2px;
+  background: var(--g-rule);
+  overflow: hidden;
+}
+.growth-line > span {
+  display: block;
+  height: 100%;
+  background: var(--g-accent);
+  transform-origin: left;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+/* ── toolbar: the filter and «+ цель» on one baseline ─────────────────── */
+
+.growth-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+  padding: var(--sp-16) 0;
+  border-bottom: 1px solid var(--g-rule-soft);
+}
+
+/* a plain text link in the page's voice */
+.growth-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--g-ink-3);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: hsl(var(--foreground) / 0.25);
+  cursor: pointer;
+  transition: color var(--duration) var(--ease-out);
+}
+.growth-link:hover { color: var(--g-ink); }
+.growth-link:disabled { opacity: 0.5; pointer-events: none; }
+/* Repeated per-row actions: quiet, no underline; a soft ghost fill on hover. */
+.growth-link--ghost {
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 24px;
+  text-decoration: none;
+  color: var(--g-ink-3);
+  transition: color var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out), box-shadow var(--duration) var(--ease-out);
+}
+.growth-link--ghost:hover { color: var(--g-ink); background: hsl(var(--foreground) / 0.06); box-shadow: 0 0 0 6px hsl(var(--foreground) / 0.06); }
+
+/* «+ привычка», «добавить шаг»: out of sight until the pointer or the keyboard is in the group */
+.growth-quiet { opacity: 0; transition: opacity var(--duration) var(--ease-out), color var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out), box-shadow var(--duration) var(--ease-out); }
+.growth-group:hover .growth-quiet, .growth-group:focus-within .growth-quiet, .growth-quiet:focus-visible, .growth-quiet[aria-expanded="true"] { opacity: 1; }
+
+/* the bare inline input on a hairline (new goal, new habit) */
+.growth-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  padding: var(--sp-8) 0;
+  border-bottom: 1px solid var(--g-rule-soft);
+}
+.growth-inline-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: var(--g-ink);
+  outline: none;
+}
+.growth-inline-input::placeholder { color: var(--g-ink-3); }
+.growth-inline-hint { font-size: 12px; line-height: 16px; color: var(--g-ink-3); white-space: nowrap; }
+
+/* ── a goal group ─────────────────────────────────────────────────────── */
+
+.growth-groups { position: relative; }
+
+.growth-group {
+  position: relative;
+  padding: var(--sp-24) 0;
+  border-bottom: 1px solid var(--g-rule-soft);
+}
+.growth-group--dragging { opacity: 0.35; }
+
+/* The habit rows' grid (check column, name, …, ⋯): the goal's title, its step
+   and «добавить шаг» sit in the name column, on one left edge with the habit
+   names and «+ привычка». The 28px column stays empty; the goal's emoji is
+   kept in the data but not drawn. */
+.growth-goalhead {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto 24px;
+  align-items: baseline;
+  column-gap: var(--sp-16);
+}
+.growth-goalhead > h2 { grid-column: 2; }
+.growth-goal-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-family: var(--g-serif);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--g-ink);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.growth-goal-title:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: hsl(var(--foreground) / 0.3); }
+.growth-group--done .growth-goal-title { color: var(--g-ink-3); text-decoration: line-through; text-decoration-color: hsl(var(--foreground) / 0.3); }
+.growth-group--done .growth-goal-title:hover { text-decoration: line-through underline; }
+.growth-group--paused .growth-goal-title { color: var(--g-ink-2); }
+
+.growth-goal-sub { grid-column: 2; min-width: 0; }
+.growth-goal-step { margin: 0; font-size: 14px; line-height: 20px; color: var(--g-ink-2); }
+.growth-goal-step::before { content: "→ "; color: var(--g-ink-3); }
+.growth-goal-note { display: block; font-size: 12px; line-height: 16px; color: var(--g-ink-3); }
+
+.growth-goal-pct {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-16);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--g-ink);
+  white-space: nowrap;
+}
+
+/* the hover-revealed ⋯ (goal and habit rows share it) */
+.growth-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--g-ink-3);
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out);
+}
+.growth-goalhead:hover .growth-more,
+.growth-row:hover .growth-more,
+.growth-more:focus-visible,
+.growth-more[data-state="open"] { opacity: 1; }
+.growth-more:hover { background: hsl(var(--foreground) / 0.06); color: var(--g-ink); }
+.growth-more > svg { width: 16px; height: 16px; }
+.growth-goalhead .growth-more { position: relative; top: 4px; }
+
+/* the drag grip lives in the left gutter and appears on hover */
+.growth-grip {
+  position: absolute;
+  left: calc(-1 * var(--sp-24));
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--sp-16);
+  height: var(--sp-24);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--g-ink-3);
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity var(--duration) var(--ease-out);
+}
+.growth-grip > svg { width: 16px; height: 16px; }
+.growth-row:hover .growth-grip, .growth-goalhead:hover .growth-grip, .growth-grip:focus-visible { opacity: 1; }
+.growth-grip:hover { color: var(--g-ink); }
+.growth-goalhead .growth-grip { top: 12px; transform: none; }
+
+/* ── habit rows ───────────────────────────────────────────────────────── */
+
+.growth-rows { margin: var(--sp-16) 0 0; padding: 0; list-style: none; }
+.growth-loose .growth-rows { margin-top: 0; }
+
+.growth-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto 24px;
+  grid-template-areas: "check name strip sched more";
+  align-items: center;
+  column-gap: var(--sp-16);
+  padding: var(--sp-8) 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.growth-row + .growth-row { border-top: 1px solid var(--g-rule-soft); }
+.growth-row--dragging { opacity: 0.35; }
+.growth-row--paused .growth-name, .growth-row--paused .growth-sched { color: var(--g-ink-3); }
+
+/* the big tap-to-check circle */
+.growth-check {
+  grid-area: check;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--foreground) / 0.22);
+  background: transparent;
+  color: var(--g-accent-ink);
+  cursor: pointer;
+  transition: border-color var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out);
+}
+.growth-check:hover { border-color: hsl(var(--foreground) / 0.5); }
+.growth-check--done { border-color: var(--g-accent); background: var(--g-accent); }
+.growth-check--done:hover { border-color: var(--g-accent); filter: brightness(1.05); }
+.growth-check--off { border-style: dashed; }
+.growth-check > svg { width: 16px; height: 16px; }
+.growth-check > svg path { stroke-dasharray: 24; stroke-dashoffset: 0; }
+.growth-check--just-done > svg path { animation: growth-draw 200ms var(--ease-out) both; }
+@keyframes growth-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.growth-check:disabled { opacity: 0.5; pointer-events: none; }
+
+.growth-namecell {
+  grid-area: name;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-8);
+  min-width: 0;
+}
+.growth-name {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--g-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.growth-name:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: hsl(var(--foreground) / 0.3); }
+.growth-row--done .growth-name { color: var(--g-ink-2); }
+.growth-streak {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--g-accent);
+  white-space: nowrap;
+}
+
+/* five calendar weeks, a wider gap between weeks; filled cells, no outlines */
+.growth-strip { grid-area: strip; display: flex; gap: var(--sp-8); }
+.growth-week { display: flex; gap: 1px; }
+/* Same cell as Today's strip (12 px, 1 px inside a week, 8 px between weeks). */
+.growth-cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: hsl(var(--foreground) / 0.08);
+}
+.growth-cell--done { background: var(--g-accent); }
+.growth-cell--today { box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.45); }
+.growth-cell--done.growth-cell--today { box-shadow: 0 0 0 1px var(--g-accent); }
+
+.growth-sched {
+  grid-area: sched;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--g-ink-3);
+  white-space: nowrap;
+}
+.growth-row .growth-more { grid-area: more; }
+
+/* «+ привычка» sits where the next row's name would be */
+.growth-addrow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: var(--sp-16);
+  align-items: center;
+  padding: var(--sp-8) 0;
+}
+.growth-rows:not(:empty) + .growth-addrow { border-top: 1px solid var(--g-rule-soft); }
+/* A goal without habits: the add row sits right under the header, no extra gap. */
+.growth-rows:empty { display: none; }
+.growth-rows:empty + .growth-addrow { padding-top: 0; }
+.growth-addrow .growth-inline { grid-column: 2; padding: 0; border: 0; }
+.growth-addrow .growth-link--ghost { grid-column: 2; justify-self: start; }
+
+/* ── «Просто привычки» ────────────────────────────────────────────────── */
+
+.growth-runhead {
+  margin: 0 0 var(--sp-16);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--g-ink-3);
+}
+
+/* ── drag feedback ────────────────────────────────────────────────────── */
+
+.growth-dropline {
+  position: relative;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.growth-dropline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--g-accent);
+}
+.growth-group--target::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--sp-16));
+  width: 2px;
+  background: var(--g-accent);
+}
+.growth-ghost {
+  position: fixed;
+  z-index: 70;
+  max-width: 320px;
+  padding: var(--sp-8) var(--sp-16);
+  border: 1px solid var(--g-rule-soft);
+  border-radius: var(--radius-md);
+  background: hsl(var(--background));
+  box-shadow: var(--shadow-float);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--g-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.growth-root--dragging, .growth-root--dragging * { cursor: grabbing !important; user-select: none; }
+
+/* ── empty / loading / errors ─────────────────────────────────────────── */
+
+.growth-empty { padding: var(--sp-40) 0; }
+.growth-empty-line { margin: 0; font-size: 14px; line-height: 20px; color: var(--g-ink-2); }
+.growth-empty-actions { display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-24); margin-top: var(--sp-16); }
+
+.growth-skeleton {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, hsl(var(--foreground) / 0.05), hsl(var(--foreground) / 0.09), hsl(var(--foreground) / 0.05));
+  background-size: 200% 100%;
+  animation: growth-shimmer 1.6s linear infinite;
+}
+.growth-skeleton--title { height: 24px; width: 240px; margin: var(--sp-24) 0 var(--sp-16); }
+.growth-skeleton--row { height: 20px; width: 360px; max-width: 100%; margin: var(--sp-16) 0; }
+@keyframes growth-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: -200% 50%; }
+}
+
+/* ── the sheet (habit dialog) day toggles ─────────────────────────────── */
+
+.growth-days { display: flex; gap: var(--sp-8); }
+.growth-day {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--foreground) / 0.16);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  color: var(--g-ink-2);
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
+}
+.growth-day:hover { border-color: hsl(var(--foreground) / 0.35); }
+.growth-day[aria-pressed="true"] { background: var(--g-accent); border-color: var(--g-accent); color: var(--g-accent-ink); }
+.growth-field { margin-top: var(--sp-16); }
+.growth-field-label { display: block; margin-bottom: var(--sp-8); font-size: 12px; line-height: 16px; color: var(--g-ink-3); }
+
+/* ── confetti ─────────────────────────────────────────────────────────── */
+
+.today-confetti { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+
+/* ── narrow ───────────────────────────────────────────────────────────── */
+
+@container (max-width: 820px) {
+  .growth-sheet { padding: var(--sp-24) var(--sp-40) var(--sp-64); }
+  .growth-row {
+    grid-template-columns: 28px minmax(0, 1fr) 24px;
+    grid-template-areas:
+      "check name more"
+      ". strip strip"
+      ". sched sched";
+    row-gap: var(--sp-8);
+  }
+  .growth-sched { white-space: normal; }
+}
+@container (max-width: 560px) {
+  .growth-sheet { padding: var(--sp-24) var(--sp-24) var(--sp-64); }
+  .growth-metarow { flex-wrap: wrap; }
+  .growth-title { font-size: 28px; line-height: 34px; }
+  .growth-grip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growth-skeleton { animation: none; }
+  .growth-line > span, .growth-check, .growth-day { transition: none; }
+  .growth-check--just-done > svg path { animation: none; }
+}
+
+/* ── «Отказ»: habits being quit ───────────────────────────────────────── */
+
+.growth-quit { border-bottom: 0; }
+.growth-quit-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: var(--sp-16);
+  padding: var(--sp-8) 0;
+}
+.growth-quit-row + .growth-quit-row { border-top: 1px solid var(--g-rule-soft); }
+.growth-quit-days {
+  font-family: "New York", ui-serif, Georgia, serif;
+  font-size: 20px;
+  line-height: 28px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--g-ink);
+}
+.growth-quit-text { display: flex; min-width: 0; flex-direction: column; }
+.growth-quit-name { font-size: 14px; line-height: 20px; color: var(--g-ink); }
+.growth-quit-meta { font-size: 12px; line-height: 16px; color: var(--g-ink-3); }
+.growth-quit-more {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--g-ink-3);
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease-out);
+}
+.growth-quit-row:hover .growth-quit-more, .growth-quit-more[data-state="open"], .growth-quit-more:focus-visible { opacity: 1; }
+.growth-quit-more > svg { width: 16px; height: 16px; }
+.growth-quit-input {
+  width: 100%;
+  padding: 0 0 var(--sp-8);
+  border: 0;
+  border-bottom: 1px solid var(--g-rule-soft);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: var(--g-ink);
+  outline: none;
+}

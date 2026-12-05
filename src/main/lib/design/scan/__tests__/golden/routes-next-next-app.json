@@ -1,0 +1,82 @@
+{
+  "routes": [
+    {
+      "id": "route-lzqoar",
+      "app": "shop-web",
+      "route": "/",
+      "file": "app/page.tsx",
+      "kind": "next-app",
+      "confidence": "high",
+      "name": "Home"
+    },
+    {
+      "id": "route-w5hmfu",
+      "app": "shop-web",
+      "route": "/dashboard",
+      "file": "app/dashboard/page.tsx",
+      "kind": "next-app",
+      "confidence": "high",
+      "name": "Dashboard"
+    },
+    {
+      "id": "route-17ie1yf",
+      "app": "shop-web",
+      "route": "/docs/:slug+",
+      "file": "app/docs/[...slug]/page.tsx",
+      "kind": "next-app",
+      "confidence": "high",
+      "name": "Docs :slug+"
+    },
+    {
+      "id": "route-wnpso1",
+      "app": "shop-web",
+      "route": "/orders",
+      "file": "app/orders/page.tsx",
+      "kind": "next-app",
+      "confidence": "high",
+      "name": "Orders"
+    },
+    {
+      "id": "route-11mxz3p",
+      "app": "shop-web",
+      "route": "/orders/:id",
+      "file": "app/orders/[id]/page.tsx",
+      "kind": "next-app",
+      "confidence": "high",
+      "name": "Orders :id"
+    },
+    {
+      "id": "route-11if816",
+      "app": "shop-web",
+      "route": "/orders/:id/edit",
+      "file": "app/orders/[id]/edit/page.tsx",
+      "kind": "next-app",
+      "confidence": "high",
+      "name": "Edit"
+    },
+    {
+      "id": "route-1f065cw",
+      "app": "shop-web",
+      "route": "/pricing",
+      "file": "app/(marketing)/pricing/page.tsx",
+      "kind": "next-app",
+      "confidence": "high",
+      "name": "Pricing"
+    },
+    {
+      "id": "route-7fmitv",
+      "app": "shop-web",
+      "route": "/shop/:category*",
+      "file": "app/shop/[[...category]]/page.tsx",
+      "kind": "next-app",
+      "confidence": "high",
+      "name": "Shop :category*"
+    }
+  ],
+  "ignored": {
+    "parallel": 1,
+    "intercepting": 2,
+    "layouts": 3,
+    "handlers": 1
+  }
+}

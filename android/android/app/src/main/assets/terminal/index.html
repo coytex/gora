@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Терминал</title>
+<link rel="stylesheet" href="xterm.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #ffffff; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+  #t { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+  .xterm { height: 100%; padding: 4px 6px 0 6px; box-sizing: border-box; }
+  .xterm-viewport { background: transparent !important; }
+  .xterm, .xterm * { -webkit-user-select: none; user-select: none; }
+  .xterm .xterm-helper-textarea { -webkit-user-select: text; user-select: text; }
+</style>
+</head>
+<body>
+<div id="t"></div>
+<script src="xterm.js"></script>
+<script src="addon-fit.js"></script>
+<script src="term.js"></script>
+</body>
+</html>

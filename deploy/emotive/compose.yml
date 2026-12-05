@@ -1,0 +1,32 @@
+# Internal only: reachable from gora-server as http://gora-emotive:8000.
+name: gora-emotive
+services:
+  emotive:
+    build: .
+    image: gora-emotive:local
+    container_name: gora-emotive
+    restart: unless-stopped
+    environment:
+      EMOTIVE_THREADS: "16"
+      # Non-root user needs writable cache dirs (numba/librosa JIT, matplotlib, HF/xdg).
+      HOME: "/tmp"
+      NUMBA_CACHE_DIR: "/tmp/numba"
+      XDG_CACHE_HOME: "/tmp/.cache"
+      MPLCONFIGDIR: "/tmp/mpl"
+    volumes:
+      - /srv/gora/emotive/models:/models
+      # User voice clones live under the profile data dir; the sidecar owns the reference files.
+      - /srv/gora/profile/data/voice-clones:/clones
+    cpus: 16
+    mem_limit: 8g
+    pids_limit: 256
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [gora]
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+networks:
+  gora:
+    name: gora_gora
+    external: true

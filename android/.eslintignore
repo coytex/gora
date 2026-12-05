@@ -1,0 +1,9 @@
+reference/
+android/
+.toolchain/
+.preview-dist/
+node_modules/
+coverage/
+docs/
+src/contracts/
+src/shared/

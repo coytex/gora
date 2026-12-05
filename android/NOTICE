@@ -1,0 +1,26 @@
+Gora Mobile
+Copyright (C) 2026 Coytx & Dopnex
+
+Gora Mobile is licensed under the GNU Affero General Public License, version 3 only (SPDX: AGPL-3.0-only).
+The full text is in ../LICENSE. A commercial licence is available, see ../COMMERCIAL.md.
+
+Corresponding source: https://github.com/coytex/gora/tree/main/android (the tag of the release you received).
+
+Third-party components (each keeps its own licence; complete generated lists are shipped with each release and can be
+regenerated from package-lock.json and the Gradle dependency report):
+
+- React Native, React, Hermes, @react-native/*, react-native-svg: MIT
+- AndroidX and Android support libraries: Apache-2.0
+- zxing-android-embedded 4.3.0 and ZXing: Apache-2.0
+- JSch (SSH client, Ed25519 via Bouncy Castle): BSD-style licences, see the library notices
+- Bouncy Castle: MIT-style licence
+- Gradle wrapper: Apache-2.0
+- caniuse-lite (build-time data): Creative Commons Attribution 4.0
+- All other npm dependencies: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0 (build tooling only)
+
+This app is the client of Gora (https://github.com/coytex/gora), which is licensed under the same terms. Portions of
+Gora derive from 1Code (21st.dev, Apache-2.0); see ../NOTICE.
+
+Trademarks: Android is a trademark of Google LLC. Claude, Anthropic, OpenAI, Codex and other names belong to their
+owners and are used only to identify compatible products. Gora Mobile is not affiliated with them.
+

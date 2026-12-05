@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gora device</title>
+<style>html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden}#s{position:absolute;inset:0}#m{position:absolute;left:0;right:0;top:46%;text-align:center;font:13px system-ui,sans-serif;color:#8b93a1}</style></head>
+<body><div id="s"></div><div id="m">connecting…</div>
+<script type="module">
+import RFB from './core/rfb.js'
+const msg = document.getElementById('m')
+const token = new URLSearchParams(location.search).get('token') || ''
+const url = (location.protocol === 'https:' ? 'wss' : 'ws') + '://' + location.host + '/websockify?token=' + encodeURIComponent(token)
+function connect() {
+  if (!token) { msg.textContent = 'no access token'; return }
+  const rfb = new RFB(document.getElementById('s'), url, { shared: true })
+  rfb.scaleViewport = true
+  rfb.background = '#0b0d10'
+  rfb.viewOnly = new URLSearchParams(location.search).get('view') === '1'
+  rfb.addEventListener('connect', () => { msg.hidden = true; window.__gmConnected = true })
+  rfb.addEventListener('disconnect', () => { window.__gmConnected = false; msg.hidden = false; msg.textContent = 'reconnecting…'; setTimeout(connect, 1500) })
+  window.__gmRfb = rfb
+}
+connect()
+</script></body></html>

@@ -1,0 +1,132 @@
+/*
+ * Area «spaces-services-settings»: Пространства (09, 15), Сервисы (10, 20), Настройки (12), and the compact section header.
+ * Colours come from the phone tokens (phone-tokens.css), so the «Чернила» dark palette applies without a dark copy here;
+ * only the amber request badge has one. Every rule is under the phone gate except the area's own class names.
+ */
+
+/* ---------------------------------------------------------------- shared bits */
+.gora-sv-icon { display: grid; place-items: center; flex: none; width: var(--phone-target, 44px); height: var(--phone-target, 44px); border-radius: 12px; color: hsl(var(--foreground)); -webkit-tap-highlight-color: transparent; }
+.gora-sv-icon:active { background: hsl(var(--foreground) / .06); }
+.gora-sv-chev { flex: none; margin-left: auto; color: hsl(var(--muted-foreground)); }
+.gora-sv-caption { margin: 0; padding: 16px 16px 6px; font-size: 14px; line-height: 20px; font-weight: 500; color: hsl(var(--muted-foreground)); }
+.gora-sv-caption span { font-weight: 400; }
+.gora-sv-icon:focus-visible, .gora-sv-tile:focus-visible, .gora-sv-row:focus-visible, .gora-sp-card:focus-visible, .gora-sp-page:focus-visible, .gora-sp-toggle:focus-visible, .gora-sp-add:focus-visible, .gora-st-row:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
+
+/* ---------------------------------------------------------------- Сервисы */
+.gora-sv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 4px 16px 8px; }
+.gora-sv-tile { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 52px; padding: 0 12px; border-radius: 14px; background: hsl(var(--phone-soft, var(--muted))); color: hsl(var(--foreground)); font-size: 15px; line-height: 20px; font-weight: 500; text-align: left; -webkit-tap-highlight-color: transparent; }
+.gora-sv-tile > svg { flex: none; color: hsl(var(--foreground) / .72); }
+.gora-sv-tile > span { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gora-sv-tile:active { background: hsl(var(--foreground) / .1); }
+.gora-sv-count { display: grid; place-items: center; flex: none; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 9999px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-size: 12.5px; line-height: 1; font-weight: 700; }
+.gora-sv-rows { padding-top: 0; }
+.gora-sv-row { position: relative; min-height: 54px; font-size: 17px; font-weight: 500; }
+.gora-sv-row + .gora-sv-row::before { content: ""; position: absolute; top: 0; right: 0; left: 54px; height: 1px; background: hsl(var(--phone-line, var(--border))); }
+html.dark .gora-sv-tile { box-shadow: inset 0 0 0 1px hsl(var(--phone-line, var(--border))); }
+.gora-sv-row > svg:first-child { color: hsl(var(--foreground) / .72); }
+.gora-sv-row > span { flex: 1 1 auto; }
+.gora-sv-badge { flex: none; margin-left: auto; padding: 4px 12px; border-radius: 9999px; background: #fcefdd; color: #b25b00; font-size: 14px; line-height: 20px; font-style: normal; font-weight: 600; }
+.gora-sv-row .gora-sv-badge + .gora-sv-chev { margin-left: 0; }
+html.dark .gora-sv-badge, html.dark .gora-st-copy small.is-warn { background: hsl(32 90% 55% / .16); color: #f0a04b; }
+
+/* ---------------------------------------------------------------- Настройки: the list and a page */
+.gora-st-head { padding-left: 4px; }
+.gora-st-search { display: flex; align-items: center; gap: 8px; flex: none; min-width: 0; height: 44px; margin: 0 16px 8px; padding: 0 12px; border-radius: 14px; background: hsl(var(--phone-soft, var(--muted))); color: hsl(var(--muted-foreground)); }
+.gora-st-search > svg { flex: none; }
+.gora-st-search input { flex: 1; min-width: 0; height: 100%; background: transparent; outline: none; border: 0; color: hsl(var(--foreground)); font-size: 16px; -webkit-appearance: none; appearance: none; }
+.gora-st-search input::placeholder { color: hsl(var(--muted-foreground)); }
+.gora-st-search input::-webkit-search-cancel-button { display: none; }
+.gora-st-search button { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 9999px; }
+.gora-st-list { display: flex; flex-direction: column; }
+.gora-st-row { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 60px; padding: 8px 16px; text-align: left; color: hsl(var(--foreground)); -webkit-tap-highlight-color: transparent; }
+.gora-st-row > svg:first-child { flex: none; color: hsl(var(--foreground) / .72); }
+.gora-st-row:not(:last-child)::after { content: ""; position: absolute; left: 54px; right: 0; bottom: 0; height: 1px; background: hsl(var(--phone-line, var(--border))); }
+.gora-st-row:active { background: hsl(var(--foreground) / .05); }
+.gora-st-copy { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 1px; }
+.gora-st-copy b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; line-height: 22px; font-weight: 500; }
+.gora-st-copy small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; font-size: 14px; line-height: 20px; color: hsl(var(--muted-foreground)); }
+.gora-st-copy small.is-warn { background: transparent; color: #b25b00; }
+.gora-st-empty { margin: 0; padding: 24px 16px; text-align: center; font-size: 14px; color: hsl(var(--muted-foreground)); }
+.gora-st-page { padding-bottom: 0; overflow: hidden; }
+.gora-st-tabs { display: flex; flex: none; gap: 4px; padding: 0 12px 8px; overflow-x: auto; scrollbar-width: none; }
+.gora-st-tabs button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 9999px; background: hsl(var(--phone-soft, var(--muted))); color: hsl(var(--muted-foreground)); font-size: 14.5px; font-weight: 550; }
+.gora-st-tabs button[aria-selected="true"] { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.gora-st-body { flex: 1; min-height: 0; background: transparent; }
+.gora-st-body .gora-settings { --settings-gutter: 16px; font-size: 14.5px; }
+.gora-st-body .settings-pane { padding-bottom: calc(var(--phone-pill-h, 36px) + 28px); }
+.gora-st-body .settings-form-body { padding-top: 8px; padding-bottom: 24px; }
+.gora-st-body .settings-page-heading { display: none; }
+
+/* ---------------------------------------------------------------- Пространства */
+.gora-sp-searchbar { padding-right: 4px; }
+.gora-sp-searchbar .gora-st-search { flex: 1; margin: 0 0 0 16px; }
+.gora-sp-recent { display: flex; gap: 12px; padding: 4px 16px 8px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.gora-sp-recent::-webkit-scrollbar { display: none; }
+.gora-sp-card { display: flex; flex-direction: column; justify-content: space-between; flex: none; width: 150px; height: 96px; padding: 12px 14px; border-radius: 16px; border: 1px solid hsl(var(--phone-line, var(--border))); background: hsl(var(--phone-card, var(--card))); text-align: left; -webkit-tap-highlight-color: transparent; }
+.gora-sp-card b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: var(--font-serif); font-size: 17px; line-height: 21px; font-weight: 600; letter-spacing: -.005em; }
+.gora-sp-card small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: hsl(var(--muted-foreground)); }
+.gora-sp-card:active { background: hsl(var(--foreground) / .05); }
+.gora-sp-tree { display: flex; flex-direction: column; }
+.gora-sp-space { position: relative; }
+.gora-sp-space + .gora-sp-space::before { content: ""; position: absolute; top: 0; left: 56px; right: 0; height: 1px; background: hsl(var(--phone-line, var(--border))); }
+.gora-sp-head { display: flex; align-items: center; }
+.gora-sp-toggle { display: flex; align-items: center; flex: 1; min-width: 0; min-height: 56px; gap: 10px; padding: 0 8px 0 14px; text-align: left; -webkit-tap-highlight-color: transparent; }
+.gora-sp-toggle > svg { flex: none; color: hsl(var(--muted-foreground)); }
+.gora-sp-glyph { background: transparent !important; width: 24px !important; height: 24px !important; }
+.gora-sp-glyph svg { width: 22px; height: 22px; }
+.gora-sp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 18px; line-height: 24px; font-weight: 600; }
+.gora-sp-count { flex: none; font-size: 15px; color: hsl(var(--muted-foreground)); }
+.gora-sp-add { display: grid; place-items: center; flex: none; width: var(--phone-target, 44px); height: var(--phone-target, 44px); margin-right: 8px; color: hsl(var(--muted-foreground)); border-radius: 12px; }
+.gora-sp-add:disabled { opacity: .4; }
+.gora-sp-add:active { background: hsl(var(--foreground) / .06); }
+.gora-sp-pages { display: flex; flex-direction: column; padding-bottom: 4px; }
+.gora-sp-space .gora-sp-pages { padding-left: 28px; }
+.gora-sp-found { padding: 4px 0 0; }
+.gora-sp-page { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 0 16px 0 14px; text-align: left; font-size: 17px; line-height: 22px; -webkit-tap-highlight-color: transparent; }
+.gora-sp-page > svg { flex: none; color: hsl(var(--muted-foreground)); }
+.gora-sp-found .gora-sp-page { padding-left: 16px; }
+.gora-sp-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gora-sp-page small { flex: none; font-size: 14px; color: hsl(var(--muted-foreground)); }
+.gora-sp-page:active, .gora-sp-more:active { background: hsl(var(--foreground) / .05); }
+.gora-sp-more { min-height: 48px; padding: 0 16px 0 14px; text-align: left; font-size: 16px; color: hsl(var(--muted-foreground)); }
+.gora-sp-note { margin: 0; padding: 12px 16px; font-size: 14px; color: hsl(var(--muted-foreground)); }
+
+/* ---------------------------------------------------------------- a space page (screen «space-page»): the diary workspace, page only */
+.gora-sp-pagehost { display: flex; flex: 1; min-height: 0; height: 100%; }
+html[data-viewport="phone"] .diary-workspace { width: 100%; }
+html[data-viewport="phone"] .diary-topbar { gap: 2px; height: 52px; padding: 0 4px 0 2px; }
+.diary-phone-btn { display: grid !important; place-items: center; flex: none; width: var(--phone-target, 44px) !important; height: var(--phone-target, 44px) !important; border-radius: 12px; color: hsl(var(--foreground)); position: relative; }
+.diary-phone-btn:active { background: hsl(var(--foreground) / .06); }
+.diary-phone-btn[aria-pressed="true"] { background: hsl(var(--primary) / .12); color: hsl(var(--primary)); }
+.diary-phone-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 22px; color: hsl(var(--muted-foreground)); }
+html[data-viewport="phone"] .diary-document-title { font-size: 28px !important; line-height: 1.25 !important; font-weight: 650 !important; margin-bottom: 16px; }
+/* the phone header above already names the space and holds «…»: the desktop breadcrumb row keeps only its actions, the status bar only shows trouble */
+html[data-viewport="phone"] .diary-document-bar { height: 44px; min-height: 44px; justify-content: flex-end; border-bottom: 0; padding: 0 4px; }
+html[data-viewport="phone"] .diary-document-bar .diary-breadcrumb { display: none; }
+html[data-viewport="phone"] .diary-document-status { display: none; }
+html[data-viewport="phone"] .diary-document-status:has(.has-error) { display: flex; }
+html[data-viewport="phone"] .diary-document-content section.mt-10 button { min-width: var(--phone-target, 44px); min-height: var(--phone-target, 44px); }
+
+/* ---------------------------------------------------------------- the shared section header (calendar, people, finance, boards, growth, memory...) on a phone */
+html[data-viewport="phone"] .dash-header { min-height: 52px; height: auto; gap: 2px; padding: 0 4px 0 2px; }
+html[data-viewport="phone"] .dash-header-title { flex: 1 1 auto; min-width: 0; font-family: var(--font-serif); font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; padding-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-viewport="phone"] .dash-header-nav { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+html[data-viewport="phone"] .dash-header-nav button { min-height: 40px; font-size: 15px; white-space: nowrap; }
+html[data-viewport="phone"] .dash-header-meta { display: none; }
+html[data-viewport="phone"] .dash-header-actions { margin-left: auto; gap: 2px; }
+html[data-viewport="phone"] .dash-header-btn { min-width: var(--phone-target, 44px); min-height: var(--phone-target, 44px); padding: 0 10px; justify-content: center; border-radius: 12px; }
+html[data-viewport="phone"] .dash-header-btn.is-icon-only { padding: 0; }
+html[data-viewport="phone"] .dash-header-btn.is-primary.is-icon-only { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+html[data-viewport="phone"] .dash-header-search { flex: 0 1 140px; min-width: 0; height: 40px; }
+html[data-viewport="phone"] .dash-header-search input { font-size: 16px; }
+.gora-dh-back { display: grid; place-items: center; flex: none; width: var(--phone-target, 44px); height: var(--phone-target, 44px); border-radius: 12px; color: hsl(var(--foreground)); }
+.gora-dh-back:active { background: hsl(var(--foreground) / .06); }
+
+/* 360px: «Автоматизации» must fit a tile */
+@media (max-width: 380px) {
+  .gora-sv-grid { gap: 10px; padding-left: 12px; padding-right: 12px; }
+  .gora-sv-tile { gap: 8px; padding: 0 10px; font-size: 14px; }
+  .gora-sv-tile > svg { width: 18px; height: 18px; }
+}
+
+html[data-viewport="phone"] .diary-document-bar { display: none; }

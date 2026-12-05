@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widgets, dark. Mirrors src/theme.ts (dark palette). -->
+<resources>
+    <color name="widget_surface">#171A1F</color>
+    <color name="widget_surface_alt">#1D2127</color>
+    <color name="widget_ink">#EBEEF2</color>
+    <color name="widget_muted">#9AA3AF</color>
+    <color name="widget_subtle">#6E7782</color>
+    <color name="widget_accent">#8C86FF</color>
+    <color name="widget_on_accent">#101317</color>
+    <color name="widget_accent_soft">#25234A</color>
+    <color name="widget_accent_ink">#C9C6FF</color>
+    <color name="widget_pressed">#1FFFFFFF</color>
+    <color name="widget_danger">#FF6B6E</color>
+    <color name="widget_success">#34D399</color>
+    <color name="widget_warning">#F5A524</color>
+</resources>

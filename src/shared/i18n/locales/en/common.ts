@@ -1,0 +1,33 @@
+import type { Messages } from "../../index"
+import type { common as source } from "../ru/common"
+
+export const common: Messages<typeof source> = {
+  cancel: "Cancel",
+  save: "Save",
+  delete: "Delete",
+  close: "Close",
+  open: "Open",
+  edit: "Edit",
+  rename: "Rename",
+  create: "Create",
+  add: "Add",
+  done: "Done",
+  retry: "Retry",
+  back: "Back",
+  next: "Next",
+  loading: "Loading…",
+  search: "Search",
+  settings: "Settings",
+  copy: "Copy",
+  copied: "Copied",
+  more: "More",
+  yes: "Yes",
+  no: "No",
+  ok: "OK",
+  today: "Today",
+  yesterday: "Yesterday",
+  tomorrow: "Tomorrow",
+  error: "Error",
+  unknownError: "Something went wrong",
+  noConnection: "No connection to the server",
+}

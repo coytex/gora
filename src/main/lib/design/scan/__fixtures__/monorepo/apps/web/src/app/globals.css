@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@theme {
+  --color-brand: #0034ff;
+}
+:root {
+  --surface: #ffffff;
+}
+.dark {
+  --surface: #111113;
+}

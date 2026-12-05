@@ -1,0 +1,28 @@
+name: Server image
+
+# Builds the server image on pull requests that touch it (no push). Release publishing is a separate, tag-driven workflow.
+on:
+  pull_request:
+    paths:
+      - "deploy/server/**"
+      - "src/server/**"
+      - "package*.json"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/server/Dockerfile
+          push: false
+          tags: gora-server:ci
+          labels: |
+            org.opencontainers.image.licenses=AGPL-3.0-only
+            org.opencontainers.image.source=https://github.com/coytex/gora

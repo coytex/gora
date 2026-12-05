@@ -1,0 +1,131 @@
+{
+ "available": {
+  "channel": "beta",
+  "serverVersion": "0.0.114",
+  "status": "available",
+  "release": {
+   "manifest": {
+    "product": "android-arm64",
+    "channel": "beta",
+    "version": "2.0.0-beta.39",
+    "build": 2000041,
+    "minServerVersion": "0.0.114",
+    "maxServerVersion": "0.9.0",
+    "artifact": "gora-mobile-2.0.0-beta.39.apk",
+    "sha256": "c9ac7b0624824f844f6c7f3d50fab9741a8914e878467e8daaedca143a34d90b",
+    "size": 4096,
+    "notes": {
+     "ru": "Автообновление",
+     "en": "Auto-update"
+    },
+    "publishedAt": "2026-11-11T01:52:54.624Z"
+   },
+   "manifestText": "{\n  \"product\": \"android-arm64\",\n  \"channel\": \"beta\",\n  \"version\": \"2.0.0-beta.39\",\n  \"build\": 2000041,\n  \"minServerVersion\": \"0.0.114\",\n  \"maxServerVersion\": \"0.9.0\",\n  \"artifact\": \"gora-mobile-2.0.0-beta.39.apk\",\n  \"sha256\": \"c9ac7b0624824f844f6c7f3d50fab9741a8914e878467e8daaedca143a34d90b\",\n  \"size\": 4096,\n  \"notes\": {\n    \"ru\": \"Автообновление\",\n    \"en\": \"Auto-update\"\n  },\n  \"publishedAt\": \"2026-11-11T01:52:54.624Z\"\n}\n",
+   "signature": "EsVJMiFneUqCpIRdHhNVSXiyfzjgYdJogoqxM88J4TSm+oZ8Lii8sUoMgWD6QQP1gXyXsr7hIn59BDy14gFZBQ==",
+   "artifactPath": "/updates/android-arm64/beta/2.0.0-beta.39-2000041/gora-mobile-2.0.0-beta.39.apk",
+   "manifestPath": "/updates/android-arm64/beta/2.0.0-beta.39-2000041/manifest.json",
+   "signaturePath": "/updates/android-arm64/beta/2.0.0-beta.39-2000041/manifest.sig"
+  }
+ },
+ "newerBuildOfTheInstalledVersion": {
+  "channel": "beta",
+  "serverVersion": "0.0.114",
+  "status": "available",
+  "release": {
+   "manifest": {
+    "product": "android-arm64",
+    "channel": "beta",
+    "version": "2.0.0-beta.39",
+    "build": 2000041,
+    "minServerVersion": "0.0.114",
+    "maxServerVersion": "0.9.0",
+    "artifact": "gora-mobile-2.0.0-beta.39.apk",
+    "sha256": "c9ac7b0624824f844f6c7f3d50fab9741a8914e878467e8daaedca143a34d90b",
+    "size": 4096,
+    "notes": {
+     "ru": "Автообновление",
+     "en": "Auto-update"
+    },
+    "publishedAt": "2026-11-11T01:52:54.624Z"
+   },
+   "manifestText": "{\n  \"product\": \"android-arm64\",\n  \"channel\": \"beta\",\n  \"version\": \"2.0.0-beta.39\",\n  \"build\": 2000041,\n  \"minServerVersion\": \"0.0.114\",\n  \"maxServerVersion\": \"0.9.0\",\n  \"artifact\": \"gora-mobile-2.0.0-beta.39.apk\",\n  \"sha256\": \"c9ac7b0624824f844f6c7f3d50fab9741a8914e878467e8daaedca143a34d90b\",\n  \"size\": 4096,\n  \"notes\": {\n    \"ru\": \"Автообновление\",\n    \"en\": \"Auto-update\"\n  },\n  \"publishedAt\": \"2026-11-11T01:52:54.624Z\"\n}\n",
+   "signature": "EsVJMiFneUqCpIRdHhNVSXiyfzjgYdJogoqxM88J4TSm+oZ8Lii8sUoMgWD6QQP1gXyXsr7hIn59BDy14gFZBQ==",
+   "artifactPath": "/updates/android-arm64/beta/2.0.0-beta.39-2000041/gora-mobile-2.0.0-beta.39.apk",
+   "manifestPath": "/updates/android-arm64/beta/2.0.0-beta.39-2000041/manifest.json",
+   "signaturePath": "/updates/android-arm64/beta/2.0.0-beta.39-2000041/manifest.sig"
+  }
+ },
+ "upToDate": {
+  "channel": "beta",
+  "serverVersion": "0.0.114",
+  "status": "up-to-date",
+  "release": {
+   "manifest": {
+    "product": "android-arm64",
+    "channel": "beta",
+    "version": "2.0.0-beta.39",
+    "build": 2000041,
+    "minServerVersion": "0.0.114",
+    "maxServerVersion": "0.9.0",
+    "artifact": "gora-mobile-2.0.0-beta.39.apk",
+    "sha256": "c9ac7b0624824f844f6c7f3d50fab9741a8914e878467e8daaedca143a34d90b",
+    "size": 4096,
+    "notes": {
+     "ru": "Автообновление",
+     "en": "Auto-update"
+    },
+    "publishedAt": "2026-11-11T01:52:54.624Z"
+   },
+   "manifestText": "{\n  \"product\": \"android-arm64\",\n  \"channel\": \"beta\",\n  \"version\": \"2.0.0-beta.39\",\n  \"build\": 2000041,\n  \"minServerVersion\": \"0.0.114\",\n  \"maxServerVersion\": \"0.9.0\",\n  \"artifact\": \"gora-mobile-2.0.0-beta.39.apk\",\n  \"sha256\": \"c9ac7b0624824f844f6c7f3d50fab9741a8914e878467e8daaedca143a34d90b\",\n  \"size\": 4096,\n  \"notes\": {\n    \"ru\": \"Автообновление\",\n    \"en\": \"Auto-update\"\n  },\n  \"publishedAt\": \"2026-11-11T01:52:54.624Z\"\n}\n",
+   "signature": "EsVJMiFneUqCpIRdHhNVSXiyfzjgYdJogoqxM88J4TSm+oZ8Lii8sUoMgWD6QQP1gXyXsr7hIn59BDy14gFZBQ==",
+   "artifactPath": "/updates/android-arm64/beta/2.0.0-beta.39-2000041/gora-mobile-2.0.0-beta.39.apk",
+   "manifestPath": "/updates/android-arm64/beta/2.0.0-beta.39-2000041/manifest.json",
+   "signaturePath": "/updates/android-arm64/beta/2.0.0-beta.39-2000041/manifest.sig"
+  }
+ },
+ "noRelease": {
+  "channel": "stable",
+  "serverVersion": "0.0.114",
+  "status": "none"
+ },
+ "blocked": {
+  "channel": "beta",
+  "serverVersion": "1.0.0",
+  "status": "blocked",
+  "release": {
+   "manifest": {
+    "product": "android-arm64",
+    "channel": "beta",
+    "version": "2.0.0-beta.39",
+    "build": 2000041,
+    "minServerVersion": "0.0.114",
+    "maxServerVersion": "0.9.0",
+    "artifact": "gora-mobile-2.0.0-beta.39.apk",
+    "sha256": "c9ac7b0624824f844f6c7f3d50fab9741a8914e878467e8daaedca143a34d90b",
+    "size": 4096,
+    "notes": {
+     "ru": "Автообновление",
+     "en": "Auto-update"
+    },
+    "publishedAt": "2026-11-11T01:52:54.624Z"
+   },
+   "manifestText": "{\n  \"product\": \"android-arm64\",\n  \"channel\": \"beta\",\n  \"version\": \"2.0.0-beta.39\",\n  \"build\": 2000041,\n  \"minServerVersion\": \"0.0.114\",\n  \"maxServerVersion\": \"0.9.0\",\n  \"artifact\": \"gora-mobile-2.0.0-beta.39.apk\",\n  \"sha256\": \"c9ac7b0624824f844f6c7f3d50fab9741a8914e878467e8daaedca143a34d90b\",\n  \"size\": 4096,\n  \"notes\": {\n    \"ru\": \"Автообновление\",\n    \"en\": \"Auto-update\"\n  },\n  \"publishedAt\": \"2026-11-11T01:52:54.624Z\"\n}\n",
+   "signature": "EsVJMiFneUqCpIRdHhNVSXiyfzjgYdJogoqxM88J4TSm+oZ8Lii8sUoMgWD6QQP1gXyXsr7hIn59BDy14gFZBQ==",
+   "artifactPath": "/updates/android-arm64/beta/2.0.0-beta.39-2000041/gora-mobile-2.0.0-beta.39.apk",
+   "manifestPath": "/updates/android-arm64/beta/2.0.0-beta.39-2000041/manifest.json",
+   "signaturePath": "/updates/android-arm64/beta/2.0.0-beta.39-2000041/manifest.sig"
+  },
+  "blockedBy": {
+   "version": "2.0.0-beta.39",
+   "minServerVersion": "0.0.114",
+   "maxServerVersion": "0.9.0"
+  }
+ },
+ "unavailable": {
+  "channel": "beta",
+  "serverVersion": "0.0.114",
+  "status": "unavailable",
+  "reason": "no-store"
+ },
+ "pubkey": "XL3PTuFZVXoFhX3F4ItHGEFTzDEKiRWvit12XSWCevA="
+}

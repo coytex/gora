@@ -1,0 +1,15 @@
+{
+  "name": "shop-web",
+  "private": true,
+  "dependencies": {
+    "next": "15.1.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "class-variance-authority": "0.7.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "typescript": "5.6.0"
+  }
+}

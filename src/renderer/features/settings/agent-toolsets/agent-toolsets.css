@@ -1,0 +1,60 @@
+/*
+ * Settings → «Инструменты агентов». Frame tokens only: rows lie in the settings group (a fill), the opened part is one more
+ * fill inside it, fields are fills. No lines or shadows; the switch is the only accent, red only for a wrong value.
+ */
+.agent-tools-set { display: flex; flex-direction: column; min-width: 0; }
+.agent-tools-row { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; }
+.agent-tools-icon { flex: none; width: 16px; height: 16px; color: hsl(var(--muted-foreground)); }
+.agent-tools-copy { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.agent-tools-name { color: hsl(var(--foreground)); font-size: 13px; line-height: 18px; font-weight: 500; }
+.agent-tools-text { color: hsl(var(--muted-foreground)); font-size: 12px; line-height: 16px; }
+/* Not broken, just not set up: the line reads in full colour so it is not taken for the description */
+.agent-tools-unavailable { color: hsl(var(--foreground)); }
+.agent-tools-set[data-enabled="false"] .agent-tools-name { color: hsl(var(--text-secondary)); }
+
+/* «Где работает»: says the answer in a few words and opens the details */
+.agent-tools-where { display: inline-flex; flex: none; align-items: center; gap: 4px; max-width: 40%; height: 28px; padding: 0 6px 0 10px; border-radius: 999px; color: hsl(var(--text-secondary)); font-size: 12px; line-height: 16px; white-space: nowrap; transition: background-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out); }
+.agent-tools-where > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.agent-tools-where:hover, .agent-tools-where[aria-expanded="true"] { background: var(--set-fill-2, hsl(var(--foreground) / 0.09)); color: hsl(var(--foreground)); }
+.agent-tools-where[data-off] { color: hsl(var(--muted-foreground)); }
+.agent-tools-where[data-nowhere] { color: hsl(var(--foreground)); }
+.agent-tools-where svg { flex: none; width: 14px; height: 14px; transition: transform var(--duration) var(--ease-out); }
+.agent-tools-where[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.agent-tools-panel { display: flex; flex-direction: column; gap: 14px; margin: 0 12px 10px 44px; padding: 12px 14px; border-radius: 12px; background: var(--set-fill-1, hsl(var(--foreground) / 0.05)); font-size: 13px; line-height: 18px; }
+.agent-tools-check { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 20px; color: hsl(var(--foreground)); cursor: pointer; }
+.agent-tools-projects { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: -6px; }
+.agent-tools-project { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; height: 26px; padding: 0 4px 0 10px; border-radius: 999px; background: var(--set-fill-2, hsl(var(--foreground) / 0.09)); color: hsl(var(--foreground)); font-size: 13px; }
+.agent-tools-project > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-tools-project > button { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 999px; color: hsl(var(--muted-foreground)); }
+.agent-tools-project > button:hover { background: var(--set-fill-3, hsl(var(--foreground) / 0.14)); color: hsl(var(--foreground)); }
+.agent-tools-project > button svg { width: 12px; height: 12px; }
+.agent-tools-projects .settings-project-picker { height: 26px; }
+
+.agent-tools-model { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; max-width: 100%; height: 28px; padding: 0 8px 0 12px; border-radius: 999px; background: var(--set-fill-2, hsl(var(--foreground) / 0.09)); color: hsl(var(--foreground)); font-size: 13px; transition: background-color var(--duration) var(--ease-out); }
+.agent-tools-model > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-tools-model:hover:not(:disabled), .agent-tools-model[data-state="open"] { background: var(--set-fill-3, hsl(var(--foreground) / 0.14)); }
+.agent-tools-model:disabled { opacity: 0.5; }
+.agent-tools-model svg { flex: none; width: 14px; height: 14px; color: hsl(var(--muted-foreground)); }
+.agent-tools-model-clear { display: block; width: calc(100% - 12px); margin: 6px 6px 0; padding: 0 8px; height: 32px; border-radius: 10px; text-align: left; font-size: 13px; color: hsl(var(--popover-foreground)); }
+.agent-tools-model-clear:hover { background: hsl(var(--popover-foreground) / 0.1); }
+
+/* Money: a fill field with its own «$», digits in one width */
+.agent-tools-money { display: inline-flex; align-items: center; gap: 4px; width: 104px; height: 32px; padding: 0 12px; border-radius: 12px; background: var(--set-fill-2, hsl(var(--foreground) / 0.09)); color: hsl(var(--muted-foreground)); font-size: 13px; font-variant-numeric: tabular-nums; }
+.agent-tools-money input { flex: 1; min-width: 0; width: 100%; height: 100%; padding: 0; border: 0; box-shadow: none; border-radius: 0; background: transparent !important; outline: none; color: hsl(var(--foreground)); font: inherit; font-variant-numeric: tabular-nums; }
+.agent-tools-money:focus-within { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.agent-tools-money[data-invalid] { outline: 2px solid hsl(var(--negative)); outline-offset: 2px; }
+.agent-tools-error { color: hsl(var(--negative)); }
+.agent-tools-spent { color: hsl(var(--foreground)); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.agent-tools-spent[data-reached] { color: hsl(var(--negative)); }
+.agent-tools-note { display: flex; align-items: center; gap: 12px; color: hsl(var(--foreground)); font-size: 13px; line-height: 18px; }
+
+@media (max-width: 640px) {
+  .agent-tools-row { flex-wrap: wrap; }
+  .agent-tools-copy { flex-basis: calc(100% - 28px); }
+  .agent-tools-where { max-width: none; margin-left: 28px; }
+  .agent-tools-panel { margin-left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-tools-where svg { transition: none; }
+}

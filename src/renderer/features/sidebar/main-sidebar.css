@@ -1,0 +1,133 @@
+/*
+ * The main sidebar: one panel island on the left with the window buttons, compact text rows under plain group names and the
+ * open project's chats. Folds to a 72px icon rail. JS drives only the width, `--r` (fold progress 0..1) and the mark;
+ * everything else follows from those two variables and `--icons` (the «Иконки в меню» setting, 1 or 0).
+ */
+.gora-main-sidebar { --r: 0; --pad: calc(16px - 6px * var(--r)); position: relative; flex: none; display: flex; flex-direction: column; overflow: clip; padding: 12px 0; border-radius: var(--radius-panel); background: hsl(var(--panel)); color: hsl(var(--muted-foreground)); font-size: 13px; line-height: 18px; user-select: none; }
+.gora-main-sidebar button { text-align: left; -webkit-app-region: no-drag; }
+.gora-main-sidebar button:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; border-radius: 6px; }
+
+/* head: the window buttons (macOS), then the logo and name with the fold toggle */
+.gora-sb-head { position: relative; flex: none; -webkit-app-region: drag; }
+.gora-sb-top { position: relative; display: flex; align-items: center; height: 34px; margin-bottom: 18px; padding: 0 var(--pad); }
+/* the logo stays when folded, centred in the 52px between the paddings; the name and the small switch beside it fade out */
+.gora-main-sidebar .gora-rail-brand { display: flex; flex: none; padding: 0; border: 0; transform: translateX(calc(11px * var(--r))); }
+.gora-main-sidebar .gora-rail-brand button { display: flex; align-items: center; height: 30px; color: hsl(var(--foreground)); }
+.gora-main-sidebar .gora-rail-brand button[aria-expanded="true"] { background: none; }
+.gora-main-sidebar .gora-rail-brand-mark { flex: none; }
+/* beside the logo, a column: the name on top, the small Space / Code switch 2px under it */
+.gora-sb-brandbox { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; margin-left: 9px; opacity: max(0, calc(1 - 2 * var(--r))); white-space: nowrap; }
+.gora-sb-brandbox[data-hidden] { pointer-events: none; }
+.gora-sb-brand { font-weight: 600; font-size: 13px; line-height: 15px; color: hsl(var(--foreground)); }
+.gora-sb-mode { display: inline-flex; padding: 1px; border-radius: 7px; background: hsl(var(--foreground) / .05); }
+.gora-sb-mode button { height: 17px; padding: 0 7px; border-radius: 6px; font-size: 11px; line-height: 17px; font-weight: 500; color: hsl(var(--text-secondary)); white-space: nowrap; transition: color 200ms var(--ease-out), background-color 200ms var(--ease-out); }
+.gora-sb-mode button:hover { color: hsl(var(--foreground)); }
+.gora-sb-mode button[aria-pressed="true"] { background: hsl(var(--foreground) / .09); color: hsl(var(--foreground)); }
+/* folded: two 24px icon buttons side by side under the logo row; they fade in with the fold */
+.gora-sb-mini { display: flex; justify-content: center; gap: 2px; flex: none; overflow: hidden; height: calc(24px * var(--r)); margin-bottom: calc(12px * var(--r)); opacity: var(--r); pointer-events: none; }
+[data-folded] .gora-sb-mini { pointer-events: auto; }
+.gora-sb-mini button { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; color: hsl(var(--text-secondary)); transition: color 200ms var(--ease-out), background-color 200ms var(--ease-out); }
+.gora-sb-mini button:hover { color: hsl(var(--foreground)); }
+.gora-sb-mini button[aria-pressed="true"] { background: hsl(var(--foreground) / .09); color: hsl(var(--foreground)); }
+/* Code: one 28px row, the projects filter (a quiet fill) and the «Новый проект» button of the same height 6px beside it.
+   Folded, the field closes to nothing and the button stands alone, centred like the glyphs under it. */
+.gora-sb-find { display: flex; align-items: center; gap: calc(6px * (1 - var(--r))); flex: none; height: 28px; margin: 0 var(--pad) 14px; -webkit-app-region: no-drag; }
+.gora-sb-field { display: flex; align-items: center; gap: 6px; flex: 1 1 0; min-width: 0; max-width: calc((100% - 34px) * (1 - var(--r))); height: 28px; padding: 0 calc(8px * (1 - var(--r))); border-radius: 9px; overflow: hidden; background: hsl(var(--foreground) / .05); color: hsl(var(--muted-foreground)); opacity: calc(1 - var(--r)); }
+[data-folded] .gora-sb-field { pointer-events: none; }
+.gora-main-sidebar .gora-sb-add { display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin-left: calc(12px * var(--r)); border-radius: 9px; background: hsl(var(--foreground) / .05); color: hsl(var(--text-secondary)); transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out); }
+.gora-main-sidebar .gora-sb-add:hover { background: hsl(var(--foreground) / .09); color: hsl(var(--foreground)); }
+.gora-main-sidebar .gora-sb-add:focus-visible { border-radius: 9px; }
+.gora-sb-field svg { flex: none; width: 14px; height: 14px; }
+.gora-sb-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; color: hsl(var(--foreground)); user-select: text; }
+.gora-sb-field input::placeholder { color: hsl(var(--muted-foreground)); }
+.gora-sb-field input::-webkit-search-cancel-button { display: none; }
+.gora-sb-field:focus-within { background: hsl(var(--foreground) / .08); }
+/* Toggle and search are 24px quiet buttons on the head. Windows / Linux: both in the logo row, search just left of the toggle.
+   macOS: the toggle rides in the window buttons' row (centred on them) and moves down with the fold progress to the logo row,
+   where it stands centred; search takes the toggle's old place. Folded, search fades out. */
+.gora-sb-fold, .gora-sb-search { position: absolute; top: 0; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; color: hsl(var(--text-secondary)); transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out); }
+.gora-sb-fold, .gora-sb-search { top: 5px; }
+.gora-sb-fold { right: calc(var(--pad) - 4px * (1 - var(--r))); opacity: max(0, calc(1 - 2 * var(--r))); }
+.gora-sb-search { right: calc(var(--pad) + 24px - 4px * (1 - var(--r))); opacity: max(0, calc(1 - 3 * var(--r))); }
+[data-folded] .gora-sb-search, [data-folded] .gora-sb-fold { pointer-events: none; }
+.gora-main-sidebar[data-lights] .gora-sb-fold { top: -2px; }
+.gora-main-sidebar[data-lights] .gora-sb-search { right: calc(var(--pad) - 4px * (1 - var(--r))); top: 33px; }
+.gora-sb-fold:hover, .gora-sb-search:hover { background: hsl(var(--foreground) / .09); color: hsl(var(--foreground)); }
+
+/* the list scrolls when the window is short; the settings row stays at its bottom */
+.gora-sb-list { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 2px; padding: 0 var(--pad); overflow: hidden; }
+/* the sections or the projects scroll inside; the bottom rows («Все проекты», the board, the settings) stay put */
+.gora-sb-body { display: flex; flex-direction: column; gap: 2px; flex: 0 1 auto; min-height: 0; }
+/* top padding: the first group label sits fully below the search row at scroll 0 (nothing pulls it under the edge) */
+.gora-sb-scroll { display: flex; flex-direction: column; gap: 2px; flex: 0 1 auto; min-height: 0; padding-top: 8px; scroll-padding-top: 8px; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; }
+.gora-sb-scroll::-webkit-scrollbar { display: none; }
+.gora-sb-endrows { display: flex; flex-direction: column; gap: 2px; flex: none; }
+.gora-sb-none { display: block; height: 24px; color: hsl(var(--muted-foreground)); }
+[data-folded] .gora-sb-none { display: none; }
+.gora-sb-group { display: flex; flex-direction: column; gap: 2px; flex: none; }
+.gora-sb-gh { display: block; height: calc(18px * (1 - var(--r))); line-height: 18px; margin: 20px 0 calc(4px * (1 - var(--r))); overflow: hidden; color: hsl(var(--muted-foreground)); white-space: nowrap; }
+.gora-sb-group:first-of-type .gora-sb-gh { margin-top: 0; }
+.gora-sb-gap { display: block; height: calc(20px - 6px * var(--r)); flex: none; }
+.gora-sb-end { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: 12px; flex: none; }
+
+/* labels: they leave together and come back one after another (18ms apart) */
+.gora-sb-lb { display: inline-block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 1; transform: none; transition: opacity 180ms var(--ease-out) calc(50ms + var(--i, 0) * 18ms), transform 260ms cubic-bezier(.2, .9, .3, 1.15) calc(50ms + var(--i, 0) * 18ms); }
+[data-folded] .gora-sb-lb { opacity: 0; transform: translateX(-8px); transition-delay: 0ms; }
+.gora-main-sidebar .gora-rail-brand .gora-sb-lb { transition: none; }
+
+/* rows: 24px, muted; the picked one is plain text colour, the mark in the gutter slides to it */
+.gora-sb-row { position: relative; display: flex; align-items: center; width: 100%; height: calc(24px + 6px * var(--r)); padding: 0 0 0 calc(17px * var(--r)); color: hsl(var(--text-secondary)); white-space: nowrap; flex: none; transition: color 200ms var(--ease-out); }
+.gora-sb-row:hover, .gora-sb-row[aria-current] { color: hsl(var(--foreground)); }
+.gora-sb-ic { display: block; flex: none; overflow: hidden; width: calc(var(--icons) * (16px + 2px * var(--r)) + (1 - var(--icons)) * 18px * var(--r)); height: calc(var(--icons) * (16px + 2px * var(--r)) + (1 - var(--icons)) * 18px * var(--r)); margin-right: calc(8px * (var(--icons) + (1 - var(--icons)) * var(--r))); opacity: calc(var(--icons) + (1 - var(--icons)) * var(--r)); }
+.gora-sb-ic > svg, .gora-sb-ic > img, .gora-sb-ic > span { width: 100%; height: 100%; }
+.gora-sb-glyph { border-radius: 5px; }
+.gora-sb-mark { position: absolute; left: calc(var(--pad) - 9px); top: 0; width: 2px; height: 12px; border-radius: 1px; background: hsl(var(--foreground)); opacity: 0; pointer-events: none; }
+
+/* a project row: the row itself and, laid over its right end, the «…» button (20px, kept free in the row so nothing
+   moves). It shows on hover, on keyboard focus and while its menu is open; folded, the right click is the way in. */
+.gora-sb-prow { position: relative; display: flex; flex: none; }
+.gora-sb-prow > .gora-sb-row { padding-right: calc(20px * (1 - var(--r))); }
+.gora-main-sidebar .gora-sb-pmenu { position: absolute; right: 0; top: 2px; width: 20px; height: 20px; border-radius: 6px; opacity: 0; color: hsl(var(--text-secondary)); transition: opacity 120ms var(--ease-out), background-color 120ms var(--ease-out), color 120ms var(--ease-out); }
+.gora-sb-prow:hover > .gora-sb-pmenu, .gora-main-sidebar .gora-sb-pmenu:focus-visible, .gora-main-sidebar .gora-sb-pmenu[data-state="open"] { opacity: 1; }
+.gora-main-sidebar .gora-sb-pmenu:hover, .gora-main-sidebar .gora-sb-pmenu[data-state="open"] { background: hsl(var(--foreground) / .09); color: hsl(var(--foreground)); }
+/* while either menu of the row is open (the button's or the right click's) the row reads picked */
+.gora-sb-prow[data-state="open"] > .gora-sb-row, .gora-sb-prow:has(> .gora-sb-pmenu[data-state="open"]) > .gora-sb-row { color: hsl(var(--foreground)); }
+[data-folded] .gora-sb-pmenu { display: none; }
+
+/* «Архив» at the end of the projects: quiet, one line, the count at the right end; archived projects are muted */
+.gora-sb-arch, .gora-sb-archived { color: hsl(var(--muted-foreground)); }
+.gora-sb-arch { margin-top: 6px; }
+.gora-sb-count { margin-left: auto; padding-left: 8px; font-variant-numeric: tabular-nums; }
+.gora-sb-archived:hover, .gora-sb-archived[aria-current] { color: hsl(var(--text-secondary)); }
+
+/* something waits for the owner: a 5px dot after the name; folded, at the corner of the glyph */
+.gora-sb-dot { display: inline-block; flex: none; width: 5px; height: 5px; border-radius: 50%; background: hsl(var(--wait)); }
+.gora-sb-row > .gora-sb-dot:not(.gora-sb-dot-corner) { margin: 0 0 2px 7px; }
+/* a pinned project: a small quiet pin right after its name (the folded rail shows icons only) */
+.gora-sb-row > .gora-sb-pin { flex: none; width: 11px; height: 11px; margin: 0 0 1px 6px; color: hsl(var(--muted-foreground)); opacity: calc(1 - var(--r)); }
+[data-folded] .gora-sb-row > .gora-sb-pin { display: none; }
+.gora-sb-dot-corner { position: absolute; left: 32px; top: 4px; display: none; }
+[data-folded] .gora-sb-row > .gora-sb-dot:not(.gora-sb-dot-corner) { display: none; }
+[data-folded] .gora-sb-row > .gora-sb-dot-corner { display: inline-block; }
+
+/* the open project's chats: thin rows under it; folded they go */
+.gora-sb-sub { display: flex; flex-direction: column; flex: none; overflow: hidden; margin-bottom: 4px; max-height: calc((1 - var(--r)) * 160px); opacity: calc(1 - var(--r)); }
+[data-folded] .gora-sb-sub { visibility: hidden; transition: visibility 0s 350ms; }
+.gora-sb-chat { display: flex; align-items: center; gap: 6px; width: 100%; height: 22px; padding-left: calc(var(--icons) * 24px + (1 - var(--icons)) * 12px); color: hsl(var(--muted-foreground)); font-size: 12.5px; white-space: nowrap; flex: none; transition: color 200ms var(--ease-out); }
+.gora-sb-chat:hover, .gora-sb-chat[aria-current] { color: hsl(var(--foreground)); }
+.gora-sb-chat-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* a change of mode: the new list's names come in one after another, like unfolding */
+@keyframes gora-sb-in { from { opacity: 0; transform: translateX(-8px); } }
+.gora-sb-body[data-enter] .gora-sb-lb, .gora-sb-endrows[data-enter] .gora-sb-lb { animation: gora-sb-in 260ms var(--ease-out) calc(30ms + var(--i, 0) * 18ms) backwards; }
+[data-folded] .gora-sb-lb { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gora-sb-lb, .gora-sb-row, .gora-sb-chat, .gora-sb-fold, .gora-sb-mode button, .gora-sb-mini button, .gora-sb-add, .gora-sb-pmenu { transition: none !important; animation: none !important; }
+}
+.gora-sb-new svg { flex: none; }
+
+/* «Развернуть меню» at the start of a content top row: 32px when the sidebar is folded, nothing when it is open */
+.gora-unfold-sidebar { display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden; height: 32px; border-radius: var(--radius-md); color: hsl(var(--muted-foreground)); -webkit-app-region: no-drag; transition: width 260ms var(--ease-out), opacity 200ms var(--ease-out), background-color 120ms var(--ease-out), color 120ms var(--ease-out); }
+.gora-unfold-sidebar:hover { color: hsl(var(--foreground)); background: hsl(var(--foreground) / .05); }
+@media (prefers-reduced-motion: reduce) { .gora-unfold-sidebar { transition: none; } }

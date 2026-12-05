@@ -1,0 +1,1 @@
+ALTER TABLE `project_tasks` ADD `depends_on` text DEFAULT '[]' NOT NULL;

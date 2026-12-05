@@ -1,0 +1,9 @@
+/* The «Подключить провайдера» card in the chat: the paid-request tile (studio.css) with a small facts list */
+.studio-provider-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; margin: 6px 0 0; font-size: 12px; line-height: 16px; }
+.studio-provider-facts dt { color: hsl(var(--muted-foreground)); }
+.studio-provider-facts dd { margin: 0; min-width: 0; color: hsl(var(--foreground)); overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.studio-provider-models { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.studio-provider .studio-request-month { margin-top: 4px; }
+.studio-provider-model { display: flex; flex-direction: column; }
+.studio-provider-model-meta { font-size: 12px; line-height: 16px; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+.studio-request-month .studio-link { display: inline; }

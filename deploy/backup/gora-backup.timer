@@ -1,0 +1,11 @@
+[Unit]
+Description=Gora data backup every 3 days
+
+[Timer]
+# 03:30 on the 1st, 4th, 7th … of the month; catch up if the box was down then.
+OnCalendar=*-*-01/3 03:30:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

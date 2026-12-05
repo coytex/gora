@@ -1,0 +1,101 @@
+[
+  {
+    "id": "route-elz9sn",
+    "app": "admin-spa",
+    "route": "/",
+    "file": "src/pages/dashboard.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Home"
+  },
+  {
+    "id": "route-l588mr",
+    "app": "admin-spa",
+    "route": "/*",
+    "file": "src/pages/not-found.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Page"
+  },
+  {
+    "id": "route-18a2xll",
+    "app": "admin-spa",
+    "route": "/help",
+    "file": "src/pages/help/home.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Help"
+  },
+  {
+    "id": "route-2b4ytr",
+    "app": "admin-spa",
+    "route": "/help/faq",
+    "file": "src/pages/help/faq.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Faq"
+  },
+  {
+    "id": "route-1ebyxrt",
+    "app": "admin-spa",
+    "route": "/legacy",
+    "file": "src/pages/legacy.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Legacy"
+  },
+  {
+    "id": "route-ez9hhd",
+    "app": "admin-spa",
+    "route": "/login",
+    "file": "src/pages/login.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Login"
+  },
+  {
+    "id": "route-12hv79z",
+    "app": "admin-spa",
+    "route": "/products",
+    "file": "src/pages/products.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Products"
+  },
+  {
+    "id": "route-1y1zo0r",
+    "app": "admin-spa",
+    "route": "/products/:productId",
+    "file": "src/pages/product-detail.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Products"
+  },
+  {
+    "id": "route-1hciuul",
+    "app": "admin-spa",
+    "route": "/reports",
+    "file": "src/pages/reports.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Reports"
+  },
+  {
+    "id": "route-lxyktl",
+    "app": "admin-spa",
+    "route": "/settings",
+    "file": "src/pages/settings/home.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Settings"
+  },
+  {
+    "id": "route-1gfdz8x",
+    "app": "admin-spa",
+    "route": "/settings/profile",
+    "file": "src/pages/settings/profile.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Profile"
+  }
+]

@@ -1,0 +1,72 @@
+import React from 'react';
+import type {PageId} from '../../gora/settings/index-data';
+import {MacScreen} from './MacScreen';
+import {UpdateScreen} from './UpdateScreen';
+import {ClonesScreen} from './voice/ClonesScreen';
+import {SpeechScreen} from './voice/SpeechScreen';
+import {VocabularyScreen} from './voice/VocabularyScreen';
+import {VoiceServerScreen} from './voice/VoiceServerScreen';
+import {WakeScreen} from './voice/WakeScreen';
+import {AboutScreen} from './pages/AboutScreen';
+import {BehaviorScreen} from './pages/BehaviorScreen';
+import {ExtensionsScreen} from './pages/ExtensionsScreen';
+import {AppearanceScreen, CalendarSyncScreen, NotificationsScreen, SecurityScreen, VoiceGroupScreen} from './pages/GroupScreens';
+import {McpListScreen} from './pages/McpListScreen';
+import {AcpListScreen} from './pages/AcpScreens';
+import {AgentsScreen} from './pages/AgentScreens';
+import {LimitsScreen} from './pages/LimitsScreen';
+import {PluginsScreen} from './pages/PluginScreens';
+import {PluginCatalogScreen} from './pages/PluginCatalogScreen';
+import {LocalModelsScreen} from './pages/LocalModelsScreen';
+import {SkillsScreen} from './pages/SkillsScreen';
+import {ModelsAccountsScreen} from './pages/ModelsAccountsScreen';
+import {ProvidersScreen} from './pages/ProvidersScreen';
+import {ServerGroupScreen, ServerScreen} from './pages/ServerScreens';
+import {AccessLogScreen} from './pages/AccessLogScreen';
+import {DeviceScreen} from './pages/DeviceScreen';
+import {DevicesScreen} from './pages/DevicesScreen';
+import {ServerUpdatesScreen} from './pages/ServerUpdatesScreen';
+import {TokensScreen} from './pages/TokensScreen';
+import {StatusScreen} from './pages/StatusScreen';
+import {SecretsScreen} from './pages/SecretsScreen';
+
+/** A page by its id: the search of C00 builds the synthetic stack (group, then page) out of these, so Back leads to the group. */
+export function pageElement(id: PageId): React.ReactElement {
+  switch (id) {
+    case 'group:server': return <ServerGroupScreen/>;
+    case 'group:models': return <ModelsAccountsScreen/>;
+    case 'group:behavior': return <BehaviorScreen/>;
+    case 'group:extensions': return <ExtensionsScreen/>;
+    case 'group:voice': return <VoiceGroupScreen/>;
+    case 'group:notifications': return <NotificationsScreen/>;
+    case 'group:appearance': return <AppearanceScreen/>;
+    case 'group:security': return <SecurityScreen/>;
+    case 'server': return <ServerScreen/>;
+    case 'status': return <StatusScreen/>;
+    case 'devices': return <DevicesScreen/>;
+    case 'access-log': return <AccessLogScreen/>;
+    case 'tokens': return <TokensScreen/>;
+    case 'secrets': return <SecretsScreen/>;
+    case 'server-updates': return <ServerUpdatesScreen/>;
+    case 'thisphone': return <DeviceScreen self/>;
+    case 'providers': return <ProvidersScreen/>;
+    case 'mcp': return <McpListScreen/>;
+    case 'limits': return <LimitsScreen/>;
+    case 'acp': return <AcpListScreen/>;
+    case 'skills': return <SkillsScreen/>;
+    case 'agents': return <AgentsScreen/>;
+    case 'plugins': return <PluginsScreen/>;
+    case 'plugin-catalog': return <PluginCatalogScreen/>;
+    case 'local-models': return <LocalModelsScreen/>;
+    case 'voice-tts': return <SpeechScreen/>;
+    case 'voice-server': return <VoiceServerScreen/>;
+    case 'voice-clones': return <ClonesScreen/>;
+    case 'vocabulary': return <VocabularyScreen/>;
+    case 'wake': return <WakeScreen/>;
+    case 'calendar-sync': return <CalendarSyncScreen/>;
+    case 'mac': return <MacScreen/>;
+    case 'updates': return <UpdateScreen/>;
+    case 'about': return <AboutScreen/>;
+    case 'support': return <AboutScreen openSupport/>;
+  }
+}

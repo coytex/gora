@@ -1,0 +1,102 @@
+{
+  "bindings": [
+    {
+      "id": "binding-pddn8p",
+      "screen": "screen:extra/cycle",
+      "endpoint": "endpoint:GET /api/items",
+      "file": "src/pages/cycle-b.tsx",
+      "line": 3,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "id": "binding-kreci9",
+      "screen": "screen:extra/deep",
+      "endpoint": "endpoint:GET /api/deep",
+      "file": "src/lib/level6.ts",
+      "line": 3,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "id": "binding-9iy1pf",
+      "screen": "screen:extra/one",
+      "endpoint": "endpoint:GET /api/shared",
+      "file": "src/pages/shared-panel.tsx",
+      "line": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "id": "binding-1gg5gb",
+      "screen": "screen:extra/two",
+      "endpoint": "endpoint:GET /api/shared",
+      "file": "src/pages/shared-panel.tsx",
+      "line": 1,
+      "matched": 1,
+      "unmatched": 0
+    }
+  ],
+  "calls": [
+    {
+      "file": "src/pages/cycle-b.tsx",
+      "line": 3,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/items",
+      "endpoint": "endpoint:GET /api/items",
+      "screen": "screen:extra/cycle"
+    },
+    {
+      "file": "src/lib/level6.ts",
+      "line": 3,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/deep",
+      "endpoint": "endpoint:GET /api/deep",
+      "screen": "screen:extra/deep"
+    },
+    {
+      "file": "src/pages/shared-panel.tsx",
+      "line": 1,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/shared",
+      "endpoint": "endpoint:GET /api/shared",
+      "screen": "screen:extra/one"
+    },
+    {
+      "file": "src/pages/shared-panel.tsx",
+      "line": 1,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/shared",
+      "endpoint": "endpoint:GET /api/shared",
+      "screen": "screen:extra/two"
+    }
+  ],
+  "totals": {
+    "total": 3,
+    "matched": 3,
+    "unmatched": 0
+  },
+  "files": {
+    "extra:/one": [
+      "src/pages/one.tsx",
+      "src/pages/only-one.tsx"
+    ],
+    "extra:/two": [
+      "src/pages/two.tsx"
+    ],
+    "extra:/cycle": [
+      "src/pages/cycle-a.tsx",
+      "src/pages/cycle-b.tsx"
+    ],
+    "extra:/deep": [
+      "src/pages/deep.tsx",
+      "src/lib/level1.ts",
+      "src/lib/level2.ts",
+      "src/lib/level3.ts",
+      "src/lib/level4.ts",
+      "src/lib/level5.ts",
+      "src/lib/level6.ts"
+    ]
+  },
+  "truncated": false
+}

@@ -1,0 +1,217 @@
+/* Аналитика — one day per sheet, in the Today page's voice.
+   Serif for the date and the large figures, the app sans for everything else.
+   No cards: hairline rules. One accent (the app primary): the index lines,
+   the current day and the «has analysis» dot.
+
+   Spacing: one scale, --sp-8 / --sp-16 / --sp-24 / --sp-40 / --sp-64. Every
+   margin, padding and gap in this file is one of these tokens, 0 or 1px
+   (enforced by analytics-css-spacing.test.ts). */
+
+.an-page {
+  --sp-8: 8px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-40: 40px;
+  --sp-64: 64px;
+  --an-serif: "New York", ui-serif, Georgia, "Times New Roman", serif;
+  /* the app's hairlines (border-hairline-strong / border-hairline) and its three text roles */
+  --an-rule: hsl(var(--foreground) / 0.12);
+  --an-rule-soft: hsl(var(--foreground) / 0.08);
+  --an-ink: hsl(var(--foreground));
+  --an-ink-2: hsl(var(--text-secondary));
+  --an-ink-3: hsl(var(--muted-foreground));
+  --an-accent: hsl(var(--primary));
+  container-type: inline-size;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.an-sheet {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--sp-40) var(--sp-64) var(--sp-64);
+}
+
+/* ── masthead ─────────────────────────────────────────────────────────── */
+
+.an-masthead { border-bottom: 1px solid var(--an-rule); padding-bottom: var(--sp-24); }
+
+.an-titlerow { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-24); }
+
+.an-kicker {
+  margin: 0 0 var(--sp-8);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--an-ink-3);
+}
+
+.an-title {
+  margin: 0;
+  font-family: var(--an-serif);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--an-ink);
+}
+
+.an-nav { display: flex; gap: var(--sp-8); flex: none; }
+
+.an-navbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  color: var(--an-ink-2);
+  transition: background-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
+}
+.an-navbtn > svg { width: 16px; height: 16px; }
+.an-navbtn:hover { background: hsl(var(--foreground) / 0.06); color: var(--an-ink); }
+.an-navbtn:disabled { opacity: 0.35; pointer-events: none; }
+
+/* the two-week strip: weekday + number, a dot under days that have an analysis */
+.an-strip {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 0;
+  margin: var(--sp-24) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.an-day {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: var(--sp-8) 0;
+  border-radius: var(--radius-md);
+  color: var(--an-ink-3);
+  transition: background-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
+}
+.an-day:hover { background: hsl(var(--foreground) / 0.05); color: var(--an-ink); }
+.an-day-wd { font-size: 12px; line-height: 16px; text-transform: lowercase; }
+.an-day-n { font-size: 14px; line-height: 20px; color: var(--an-ink-2); }
+.an-day--has::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--an-accent);
+  transform: translateX(-50%);
+}
+.an-day--current { background: hsl(var(--foreground) / 0.07); color: var(--an-ink); }
+.an-day--current .an-day-n { color: var(--an-ink); font-weight: 500; }
+
+/* ── the report ───────────────────────────────────────────────────────── */
+
+.an-body { padding: var(--sp-40) 0 0; }
+
+.an-indices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-24);
+  margin: 0 0 var(--sp-40);
+}
+
+.an-index { display: flex; flex-direction: column; gap: var(--sp-8); min-width: 0; }
+.an-index-label {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--an-ink-3);
+}
+.an-index-value {
+  margin: 0;
+  font-family: var(--an-serif);
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--an-ink);
+}
+.an-index-of { margin-left: 1px; font-size: 16px; color: var(--an-ink-3); }
+.an-index-line { position: relative; display: block; height: 2px; overflow: hidden; background: var(--an-rule-soft); border-radius: 9999px; }
+.an-index-line > span { position: absolute; inset: 0; background: var(--an-accent); transform-origin: left; }
+
+.an-summary {
+  margin: 0;
+  max-width: 62ch;
+  font-family: var(--an-serif);
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--an-ink);
+  text-wrap: pretty;
+}
+
+.an-recs { margin: var(--sp-40) 0 0; padding: var(--sp-24) 0 0; border-top: 1px solid var(--an-rule-soft); }
+
+.an-runhead {
+  margin: 0 0 var(--sp-16);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--an-ink-3);
+}
+
+/* no markers (Tailwind's preflight drops them): the items sit on the heading's left edge */
+.an-reclist { display: flex; flex-direction: column; gap: var(--sp-16); margin: 0; padding: 0; list-style: none; }
+.an-reclist > li { max-width: 62ch; font-size: 16px; line-height: 24px; color: var(--an-ink); }
+
+.an-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--sp-8) var(--sp-24);
+  margin: var(--sp-40) 0 0;
+  padding: var(--sp-16) 0 0;
+  border-top: 1px solid var(--an-rule-soft);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--an-ink-3);
+}
+
+.an-link {
+  font-size: 13px;
+  color: var(--an-ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--an-rule);
+  text-underline-offset: 3px;
+}
+.an-link:hover { color: var(--an-ink); }
+.an-link:disabled { opacity: 0.5; pointer-events: none; }
+
+/* ── states ───────────────────────────────────────────────────────────── */
+
+.an-state { margin: 0; max-width: 60ch; padding: var(--sp-40) 0 0; font-size: 16px; line-height: 24px; color: var(--an-ink-2); }
+.an-body > .an-state { padding: 0; }
+.an-state--error { margin: var(--sp-16) 0 0; color: hsl(var(--negative)); }
+
+.an-action {
+  margin: var(--sp-24) 0 0;
+  padding: var(--sp-8) var(--sp-16);
+  border: 1px solid var(--an-rule);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--an-ink);
+  transition: background-color var(--duration) var(--ease-out);
+}
+.an-action:hover { background: hsl(var(--foreground) / 0.05); }
+.an-action:disabled { opacity: 0.6; pointer-events: none; }
+
+.an-skeleton { border-radius: var(--radius-sm); background: hsl(var(--foreground) / 0.06); }
+.an-skeleton--row { height: 64px; margin: 0 0 var(--sp-24); }
+.an-skeleton--text { height: 96px; }
+
+@container (max-width: 640px) {
+  .an-sheet { padding: var(--sp-24) var(--sp-16) var(--sp-40); }
+  .an-indices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .an-title { font-size: 28px; line-height: 34px; }
+  .an-strip { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}

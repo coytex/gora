@@ -1,0 +1,40 @@
+[
+  {
+    "file": "app/globals.css",
+    "colors": 1,
+    "sizes": 1,
+    "spacing": 2,
+    "lines": [
+      35,
+      36,
+      37
+    ]
+  },
+  {
+    "file": "app/orders/[id]/page.tsx",
+    "colors": 0,
+    "sizes": 0,
+    "spacing": 1,
+    "lines": [
+      9
+    ]
+  },
+  {
+    "file": "app/page.tsx",
+    "colors": 1,
+    "sizes": 1,
+    "spacing": 1,
+    "lines": [
+      4
+    ]
+  },
+  {
+    "file": "components/orders/order-table.tsx",
+    "colors": 1,
+    "sizes": 0,
+    "spacing": 0,
+    "lines": [
+      10
+    ]
+  }
+]

@@ -1,0 +1,70 @@
+/*
+ * Phone design tokens. EVERYTHING here hangs on html[data-viewport="phone"] (viewport.ts: under 768px and not the Electron
+ * app), so tablet and desktop render exactly as before. The phone remaps the app's own colour variables to the approved
+ * mockup palette (Gora blue; dark = «Чернила») and adds --phone-* sizes the phone components read.
+ */
+html[data-viewport="phone"] {
+  /* sizes */
+  --phone-chat-text: 17px;   /* chat messages and the composer: 17px, no iOS zoom on focus */
+  --phone-body-text: 16px;   /* inputs, rows, sheet text */
+  --phone-meta-text: 13px;   /* captions and secondary lines: never below 13px */
+  --phone-target: 44px;      /* minimum touch target */
+  --phone-row: 52px;         /* list and sheet rows */
+  --phone-header-h: 48px;    /* compact page header */
+  --phone-bar-h: 56px;       /* bottom bar, without the safe area */
+  --phone-pill-h: 36px;
+  --phone-radius-card: 16px;
+  --phone-radius-sheet: 20px;
+  --phone-gap: 12px;
+  --phone-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --phone-safe-top: env(safe-area-inset-top, 0px);
+
+  /* colour (light): the app's variables, remapped. !important because the VS Code theme provider writes the same variables inline on <html>. */
+  --foreground: 240 10% 4% !important;           /* #09090B */
+  --text-secondary: 240 5% 26% !important;       /* #3F3F46 */
+  --muted-foreground: 240 4% 46% !important;     /* #71717A */
+  --border: 240 6% 90% !important;               /* #E4E4E7 */
+  --input: 240 6% 90% !important;
+  --muted: 240 5% 96% !important;                /* #F4F4F5 */
+  --secondary: 240 5% 96% !important;
+  --stage: 0 0% 100% !important;
+  --panel: 0 0% 100% !important;
+  --raised: 240 5% 96% !important;
+  --primary: 228 100% 50% !important;            /* Gora blue #0034FF */
+  --phone-soft: 240 5% 96%;
+  --phone-card: 0 0% 100%;
+  --phone-line: 240 6% 90%;
+}
+
+/* «Чернила» (dark): #0E0E10 / #FBFAF8 with the lighter accent #5F7FFF */
+html.dark[data-viewport="phone"] {
+  --background: 240 7% 6% !important;            /* #0E0E10 */
+  --foreground: 40 27% 98% !important;           /* #FBFAF8 */
+  --card: 240 6% 9% !important;                  /* #161619 */
+  --card-foreground: 40 27% 98% !important;
+  --popover: 240 6% 9% !important;
+  --popover-foreground: 40 27% 98% !important;
+  --popover-border: 240 6% 16% !important;
+  --text-secondary: 240 5% 82% !important;       /* #D0D0D4 */
+  --muted-foreground: 240 4% 56% !important;     /* #8C8C94 */
+  --muted: 240 7% 11% !important;                /* #1A1A1E */
+  --secondary: 240 7% 11% !important;
+  --accent: 240 7% 13% !important;
+  --accent-foreground: 40 27% 98% !important;
+  --border: 240 6% 16% !important;               /* #25252A */
+  --input: 240 6% 16% !important;
+  --input-background: 240 7% 11% !important;
+  --stage: 240 7% 6% !important;
+  --panel: 240 7% 6% !important;
+  --raised: 240 7% 11% !important;
+  --tl-background: 240 7% 6% !important;
+  --primary: 228 100% 69% !important;            /* #5F7FFF */
+  --primary-foreground: 0 0% 100% !important;
+  --ring: 228 100% 78% !important;
+  --phone-soft: 240 7% 11%;
+  --phone-card: 240 6% 9%;
+  --phone-line: 240 6% 16%;
+}
+
+/* inputs are 16px so iOS does not zoom the page on focus */
+html[data-viewport="phone"] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), textarea, select) { font-size: max(16px, 1em); }

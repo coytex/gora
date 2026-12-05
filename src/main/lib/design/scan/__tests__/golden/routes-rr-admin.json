@@ -1,0 +1,65 @@
+[
+  {
+    "id": "route-19rsxcd",
+    "app": "admin",
+    "route": "/",
+    "file": "apps/admin/app/routes/home.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Home"
+  },
+  {
+    "id": "route-io9pxl",
+    "app": "admin",
+    "route": "/reports",
+    "file": "apps/admin/app/routes/reports/index.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Reports"
+  },
+  {
+    "id": "route-1qly2nq",
+    "app": "admin",
+    "route": "/reports/:reportId",
+    "file": "apps/admin/app/routes/reports/detail.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Reports"
+  },
+  {
+    "id": "route-iheova",
+    "app": "admin",
+    "route": "/settings/billing",
+    "file": "apps/admin/app/routes/settings/billing.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Billing"
+  },
+  {
+    "id": "route-1u1y1ty",
+    "app": "admin",
+    "route": "/settings/profile",
+    "file": "apps/admin/app/routes/settings/profile.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Profile"
+  },
+  {
+    "id": "route-o3mtzc",
+    "app": "admin",
+    "route": "/users",
+    "file": "apps/admin/app/routes/users.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Users"
+  },
+  {
+    "id": "route-qew4qy",
+    "app": "admin",
+    "route": "/users/:userId",
+    "file": "apps/admin/app/routes/user-detail.tsx",
+    "kind": "react-router",
+    "confidence": "high",
+    "name": "Users"
+  }
+]

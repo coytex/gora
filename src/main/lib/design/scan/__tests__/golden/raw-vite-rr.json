@@ -1,0 +1,21 @@
+[
+  {
+    "file": "src/components/layout/sidebar.tsx",
+    "colors": 1,
+    "sizes": 1,
+    "spacing": 0,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "file": "src/index.css",
+    "colors": 1,
+    "sizes": 0,
+    "spacing": 1,
+    "lines": [
+      22,
+      23
+    ]
+  }
+]

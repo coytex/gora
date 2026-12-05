@@ -1,0 +1,48 @@
+/*
+ * «Студия» → sound and transcript forms, and the local-model rows of the model list. Same frame tokens as studio.css:
+ * fields are fills of the text colour, no lines, colour only for meaning.
+ */
+.studio-select { width: 100%; height: 32px; padding: 0 28px 0 12px; border-radius: 12px; background-color: hsl(var(--foreground) / 0.05); font-size: 13px; color: hsl(var(--foreground)); appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; transition: background-color var(--duration) var(--ease-out); }
+.studio-select:hover { background-color: hsl(var(--foreground) / 0.09); }
+.studio-select:focus-visible, .studio-textarea:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 1px; }
+.studio-select option, .studio-select optgroup { background: hsl(var(--popover)); color: hsl(var(--popover-foreground)); }
+
+.studio-textarea { display: block; width: 100%; padding: 8px 12px; border-radius: 12px; background: hsl(var(--foreground) / 0.05); font-size: 13px; line-height: 18px; color: hsl(var(--foreground)); resize: vertical; min-height: 52px; max-height: 240px; }
+.studio-textarea.is-tall { min-height: 108px; }
+.studio-textarea::placeholder { color: hsl(var(--muted-foreground)); }
+
+.studio-counter { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 16px; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+.studio-counter.is-over { color: hsl(var(--negative)); }
+
+/* The recording: a drop zone, then a card with a player */
+.studio-audio-drop { display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 12px; background: hsl(var(--foreground) / 0.05); transition: background-color var(--duration) var(--ease-out); }
+.studio-audio-drop.is-over { background: hsl(var(--foreground) / 0.14); }
+.studio-audio-drop.is-busy { flex-direction: row; align-items: center; gap: 10px; padding: 10px 8px 10px 12px; color: hsl(var(--muted-foreground)); }
+.studio-audio-drop-pick { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; padding: 0 12px; border-radius: 8px; font-size: 12px; line-height: 16px; text-align: left; color: hsl(var(--muted-foreground)); transition: background-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out); }
+.studio-audio-drop-pick:hover { background: hsl(var(--foreground) / 0.09); color: hsl(var(--foreground)); }
+.studio-audio-drop-main { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.studio-audio-drop-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: hsl(var(--foreground)); font-variant-numeric: tabular-nums; }
+.studio-audio-drop-note { font-size: 12px; line-height: 16px; color: hsl(var(--muted-foreground)); }
+.studio-audio-error { padding: 0 12px 6px; font-size: 12px; line-height: 16px; color: hsl(var(--negative)); overflow-wrap: anywhere; }
+.studio-progress.is-indeterminate span { width: 35%; animation: studio-slide 1.2s var(--ease-out) infinite; }
+@keyframes studio-slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+
+.studio-audio-file { display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 8px 12px; border-radius: 12px; background: hsl(var(--foreground) / 0.05); }
+.studio-audio-file-head { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.studio-audio-preview { width: 100%; height: 32px; }
+
+/* Local models in the list: a quiet line of badges under the name; a model whose engine is not set up is dimmed */
+.studio-model-row-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.studio-badge { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 999px; background: hsl(var(--popover-foreground) / 0.09); font-size: 11px; line-height: 16px; color: hsl(var(--text-secondary)); white-space: nowrap; }
+.studio-model-row.is-blocked { opacity: 0.5; cursor: default; }
+.studio-models-engine { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 8px 6px; font-size: 12px; line-height: 16px; color: hsl(var(--muted-foreground)); }
+.studio-models-engine .studio-link { flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-progress.is-indeterminate span { animation: none; width: 100%; }
+}
+
+.studio-select-trigger { height: 32px; border-radius: 12px; border: 0; background-color: hsl(var(--foreground) / 0.05); font-size: 13px; box-shadow: none; padding: 0 12px; }
+.studio-select-trigger:hover { background-color: hsl(var(--foreground) / 0.09); }
+
+.studio-format-hint { font-size: 12px; line-height: 16px; color: hsl(var(--muted-foreground)); }

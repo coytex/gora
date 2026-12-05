@@ -1,0 +1,1 @@
+ALTER TABLE `studio_generations` ADD `transcript_json` text;

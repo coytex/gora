@@ -1,0 +1,7 @@
+:root {
+  --ui-radius: 6px;
+  --ui-ink: #101010;
+}
+.dark {
+  --ui-ink: #f5f5f5;
+}

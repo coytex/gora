@@ -1,0 +1,33 @@
+# Wires the services of the fixture monorepo.
+services:
+  api:
+    build: ./services/api
+    ports:
+      - "3000:3000"
+    environment:
+      BILLING_URL: http://billing:3001
+      DATABASE_URL: postgres://app@postgres:5432/app
+    depends_on: [billing, postgres]
+  billing:
+    build:
+      context: ./services/billing
+    ports: ["3001:3001"]
+    environment:
+      - DATABASE_URL=postgres://app@postgres:5432/app
+    depends_on:
+      - postgres
+  worker:
+    build: ./services/worker
+    environment:
+      REDIS_URL: redis://redis:6379
+    depends_on: [redis]
+  reports:
+    build: ./services/reports
+    ports: ["8000:8000"]
+  ledger:
+    build: ./services/ledger
+    ports: ["8080:8080"]
+  postgres:
+    image: postgres:16
+  redis:
+    image: redis:7

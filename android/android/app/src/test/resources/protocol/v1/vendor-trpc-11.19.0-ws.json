@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "result": {
+      "type": "started"
+    }
+  },
+  {
+    "id": 1,
+    "result": {
+      "type": "data",
+      "data": {
+        "json": {
+          "type": "snapshot",
+          "run": {
+            "id": "run-a",
+            "clientMessageId": "message-a",
+            "subChatId": "sub-a",
+            "chatId": "chat-a",
+            "provider": "codex",
+            "status": "completed",
+            "lastSeq": 4,
+            "ownerEpoch": 7,
+            "target": "workspace",
+            "requestHash": "fixture-hash"
+          },
+          "messageRevision": 8
+        }
+      }
+    }
+  },
+  {
+    "id": 1,
+    "result": {
+      "type": "data",
+      "data": {
+        "json": {
+          "type": "event",
+          "seq": 1,
+          "event": {
+            "type": "text-start",
+            "id": "part-a"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 1,
+    "result": {
+      "type": "data",
+      "data": {
+        "json": {
+          "type": "event",
+          "seq": 2,
+          "event": {
+            "type": "text-delta",
+            "id": "part-a",
+            "delta": "Hello"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 1,
+    "result": {
+      "type": "data",
+      "data": {
+        "json": {
+          "type": "event",
+          "seq": 3,
+          "event": {
+            "type": "text-end",
+            "id": "part-a"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 1,
+    "result": {
+      "type": "data",
+      "data": {
+        "json": {
+          "type": "event",
+          "seq": 4,
+          "event": {
+            "type": "finish"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 1,
+    "result": {
+      "type": "stopped"
+    }
+  }
+]

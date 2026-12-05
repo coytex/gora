@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widgets, light. Mirrors src/theme.ts (light palette); Android 12+ uses the dynamic Material You colours (values-v31). -->
+<resources>
+    <color name="widget_surface">#FFFFFF</color>
+    <color name="widget_surface_alt">#F2F4F7</color>
+    <color name="widget_ink">#1B1D22</color>
+    <color name="widget_muted">#656D77</color>
+    <color name="widget_subtle">#8D97A5</color>
+    <color name="widget_accent">#4F46E5</color>
+    <color name="widget_on_accent">#FFFFFF</color>
+    <color name="widget_accent_soft">#EEF0FF</color>
+    <color name="widget_accent_ink">#3730A3</color>
+    <color name="widget_pressed">#14000000</color>
+    <color name="widget_danger">#D51928</color>
+    <color name="widget_success">#0B8A5F</color>
+    <color name="widget_warning">#B86E00</color>
+</resources>

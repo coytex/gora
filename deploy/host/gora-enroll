@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""gora-enroll: the forced command behind the gora-enroll SSH user.
+
+Installed at /usr/local/bin/gora-enroll and pinned as the forced command in
+gora-enroll's authorized_keys (see install-pair-helper.sh). The phone SSHes in
+with the app-embedded enrollment key, which can run NOTHING but this script. It
+reads ONE JSON request line from stdin, forwards it verbatim to the
+gora-pair-helper unix socket, prints the one JSON response line, and exits.
+
+No shell, no arguments, no environment are honored: SSH_ORIGINAL_COMMAND is
+ignored, so the enrollment key cannot be turned into a general shell even if
+the client passes a command. The privileged work (validating the one-time code
+with gora-server and writing gora-tunnel's authorized_keys) happens only in the
+root helper on the other side of the socket.
+
+Design: openspec/changes/add-phone-pairing/design.md section 3.
+"""
+import json
+import os
+import socket
+import sys
+
+SOCKET_PATH = os.environ.get("GORA_PAIR_HELPER_SOCKET", "/run/gora-pair-helper/sock")
+MAX_BODY = 16 * 1024
+
+
+def _fail(reason):
+    sys.stdout.write(json.dumps({"ok": False, "reason": reason}) + "\n")
+    sys.stdout.flush()
+    sys.exit(0)
+
+
+def main():
+    # SSH_ORIGINAL_COMMAND is deliberately never consulted; argv is ignored.
+    raw = sys.stdin.buffer.readline(MAX_BODY + 1)
+    if not raw:
+        _fail("empty request")
+    if len(raw) > MAX_BODY:
+        _fail("request too large")
+    try:
+        # Validate it is a single JSON object before forwarding.
+        parsed = json.loads(raw.decode("utf-8"))
+        if not isinstance(parsed, dict):
+            _fail("request must be a JSON object")
+    except (ValueError, UnicodeDecodeError):
+        _fail("invalid JSON")
+
+    try:
+        s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        s.settimeout(30)
+        s.connect(SOCKET_PATH)
+    except OSError:
+        _fail("pair helper unavailable")
+    try:
+        s.sendall(raw if raw.endswith(b"\n") else raw + b"\n")
+        s.shutdown(socket.SHUT_WR)
+        chunks = []
+        total = 0
+        while True:
+            chunk = s.recv(4096)
+            if not chunk:
+                break
+            chunks.append(chunk)
+            total += len(chunk)
+            if total > MAX_BODY:
+                break
+    except OSError:
+        _fail("pair helper error")
+    finally:
+        try:
+            s.close()
+        except OSError:
+            pass
+    response = b"".join(chunks)
+    sys.stdout.buffer.write(response if response.endswith(b"\n") else response + b"\n")
+    sys.stdout.flush()
+
+
+if __name__ == "__main__":
+    main()

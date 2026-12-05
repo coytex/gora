@@ -1,0 +1,16 @@
+{
+  "name": "@gora/figma-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gora Export: a Figma Design plugin that writes a file the way the Figma REST API would, plus what REST cannot give (variables, images, renders)",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "1.143.0",
+    "@figma/rest-api-spec": "0.47.0"
+  }
+}

@@ -1,0 +1,255 @@
+{
+ "id": "black-forest-labs/FLUX.1-dev",
+ "private": false,
+ "pipeline_tag": "text-to-image",
+ "library_name": "diffusers",
+ "tags": [
+  "diffusers",
+  "safetensors",
+  "text-to-image",
+  "image-generation",
+  "flux",
+  "en",
+  "license:other",
+  "endpoints_compatible",
+  "diffusers:FluxPipeline",
+  "region:us"
+ ],
+ "modelId": "black-forest-labs/FLUX.1-dev",
+ "author": "black-forest-labs",
+ "sha": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+ "lastModified": "2026-11-19T14:41:01.000Z",
+ "gated": "auto",
+ "disabled": false,
+ "model-index": null,
+ "config": {
+  "diffusers": {
+   "_class_name": "FluxPipeline"
+  }
+ },
+ "cardData": {
+  "language": [
+   "en"
+  ],
+  "license": "other",
+  "license_name": "flux-1-dev-non-commercial-license",
+  "license_link": "LICENSE.md",
+  "extra_gated_prompt": "By clicking \"Agree\", you agree to the [FluxDev Non-Commercial License Agreement](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md) and acknowledge the [Acceptable Use Policy](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/POLICY.md).",
+  "extra_gated_description": "We'd like to know who is building with FLUX. If you are affiliated with a company, we may email you about our models, products and commercial licensing. You can unsubscribe at any time. See our <a href=\"https://bfl.ai/legal/privacy-policy\">Privacy Policy</a>.",
+  "tags": [
+   "text-to-image",
+   "image-generation",
+   "flux"
+  ]
+ },
+ "siblings": [
+  {
+   "rfilename": ".gitattributes",
+   "blobId": "147b590320fca0e30b07fce9b0aff6a9a5c3d6da",
+   "size": 1655
+  },
+  {
+   "rfilename": "LICENSE.md",
+   "blobId": "763a44c31c02064a8388981040487ce8731ddc86",
+   "size": 18621
+  },
+  {
+   "rfilename": "README.md",
+   "blobId": "c0941472c6debba9870934fdf797b59fa470e651",
+   "size": 4690
+  },
+  {
+   "rfilename": "ae.safetensors",
+   "blobId": "71f11a92800c4a93cead7cebc556531926ecfc33",
+   "size": 335304388,
+   "lfs": {
+    "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+    "size": 335304388,
+    "pointerSize": 134
+   }
+  },
+  {
+   "rfilename": "dev_grid.jpg",
+   "blobId": "7c49a4319ae606e6f58dd15991b6f4b7c38a1990",
+   "size": 1301528,
+   "lfs": {
+    "sha256": "37a587d0ff3d9dda0d8ab59d65342c0242ffb909573d8d998d599e3401d3d7e9",
+    "size": 1301528,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "flux1-dev.safetensors",
+   "blobId": "19debd50d8f431809f22ec7c20cafdda4a861e78",
+   "size": 23802932552,
+   "lfs": {
+    "sha256": "4610115bb0c89560703c892c59ac2742fa821e60ef5871b33493ba544683abd7",
+    "size": 23802932552,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "model_index.json",
+   "blobId": "f2dcd899e03be059304cc980a87bb9389008ba2f",
+   "size": 536
+  },
+  {
+   "rfilename": "scheduler/scheduler_config.json",
+   "blobId": "a64d1e8763bef5828984682680673fb97829734b",
+   "size": 273
+  },
+  {
+   "rfilename": "text_encoder/config.json",
+   "blobId": "5ebd923ce51522c605f64ab3d26ea024672777b6",
+   "size": 613
+  },
+  {
+   "rfilename": "text_encoder/model.safetensors",
+   "blobId": "40a62c5746d88a2483eb10db5ef38d12c5b6b893",
+   "size": 246144352,
+   "lfs": {
+    "sha256": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+    "size": 246144352,
+    "pointerSize": 134
+   }
+  },
+  {
+   "rfilename": "text_encoder_2/config.json",
+   "blobId": "b00a8a6908682a2091f1194b81f220fd2b67c41c",
+   "size": 782
+  },
+  {
+   "rfilename": "text_encoder_2/model-00001-of-00002.safetensors",
+   "blobId": "fb543745ed2f4aa1105e3a8f97ff89a6ff7b5662",
+   "size": 4994582224,
+   "lfs": {
+    "sha256": "ec87bffd1923e8b2774a6d240c922a41f6143081d52cf83b8fe39e9d838c893e",
+    "size": 4994582224,
+    "pointerSize": 135
+   }
+  },
+  {
+   "rfilename": "text_encoder_2/model-00002-of-00002.safetensors",
+   "blobId": "c1596ab4886c9962503f01891b16715d1469fbe5",
+   "size": 4530066360,
+   "lfs": {
+    "sha256": "a5640855b301fcdbceddfa90ae8066cd9414aff020552a201a255ecf2059da00",
+    "size": 4530066360,
+    "pointerSize": 135
+   }
+  },
+  {
+   "rfilename": "text_encoder_2/model.safetensors.index.json",
+   "blobId": "c8728bc3dca59d2616a2a594cbac3ddb9eb77d5b",
+   "size": 19885
+  },
+  {
+   "rfilename": "tokenizer/merges.txt",
+   "blobId": "76e821f1b6f0a9709293c3b6b51ed90980b3166b",
+   "size": 524619
+  },
+  {
+   "rfilename": "tokenizer/special_tokens_map.json",
+   "blobId": "cf0682d6de72c1547f41b4f6d7c59f62deffef94",
+   "size": 588
+  },
+  {
+   "rfilename": "tokenizer/tokenizer_config.json",
+   "blobId": "180a4e1be2a7d0b38a44108d6f24f585f35147b1",
+   "size": 705
+  },
+  {
+   "rfilename": "tokenizer/vocab.json",
+   "blobId": "469be27c5c010538f845f518c4f5e8574c78f7c8",
+   "size": 1059962
+  },
+  {
+   "rfilename": "tokenizer_2/special_tokens_map.json",
+   "blobId": "17ade346a1042cbe0c1436f5bedcbd85c099d582",
+   "size": 2543
+  },
+  {
+   "rfilename": "tokenizer_2/spiece.model",
+   "blobId": "317a5ccbde45300f5d1d970d4d449af2108b147e",
+   "size": 791656,
+   "lfs": {
+    "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+    "size": 791656,
+    "pointerSize": 131
+   }
+  },
+  {
+   "rfilename": "tokenizer_2/tokenizer.json",
+   "blobId": "21ed409afa3df5a822caa0fd5da30d13941f90b5",
+   "size": 2424235
+  },
+  {
+   "rfilename": "tokenizer_2/tokenizer_config.json",
+   "blobId": "b336fa236135e6c87e246485e4d69e415cc57da0",
+   "size": 20817
+  },
+  {
+   "rfilename": "transformer/config.json",
+   "blobId": "dbb93438161bb7fbfdcbd8fabf2b67654a38be38",
+   "size": 378
+  },
+  {
+   "rfilename": "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+   "blobId": "37ee84ace56bb050bad891c48650aea020dcbdc2",
+   "size": 9983040304,
+   "lfs": {
+    "sha256": "d86a3038eacaa720682cb9b1da3c49fecf8a3ded605af4def6061eaa18903eb8",
+    "size": 9983040304,
+    "pointerSize": 135
+   }
+  },
+  {
+   "rfilename": "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+   "blobId": "a8bcfc3795dd2a456307c46da96e83c149aaef5c",
+   "size": 9949328904,
+   "lfs": {
+    "sha256": "5e830704a83aa938dfaf23da308100a1c44b83fa084283abf1d163ea727e5f7a",
+    "size": 9949328904,
+    "pointerSize": 135
+   }
+  },
+  {
+   "rfilename": "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+   "blobId": "0b3719be111db908f942c1b8a4568c70a5d3888c",
+   "size": 3870584832,
+   "lfs": {
+    "sha256": "0d9c7c663217d1c3d44a6deed4e1cf1ac09fbc2c4137c47de1e3d74c959833de",
+    "size": 3870584832,
+    "pointerSize": 135
+   }
+  },
+  {
+   "rfilename": "transformer/diffusion_pytorch_model.safetensors.index.json",
+   "blobId": "a7b03767f2395865d98ad50c6e8234f3726af8c0",
+   "size": 121262
+  },
+  {
+   "rfilename": "vae/config.json",
+   "blobId": "4f7c628fc8e59fc842c9846ed74414249052ba0b",
+   "size": 820
+  },
+  {
+   "rfilename": "vae/diffusion_pytorch_model.safetensors",
+   "blobId": "3557b83a132d75a1f71bde9963021e667b1a0d2d",
+   "size": 167666902,
+   "lfs": {
+    "sha256": "f5b59a26851551b67ae1fe58d32e76486e1e812def4696a4bea97f16604d40a3",
+    "size": 167666902,
+    "pointerSize": 134
+   }
+  }
+ ],
+ "createdAt": "2024-07-31T21:13:44.000Z",
+ "safetensors": {
+  "parameters": {
+   "BF16": 11901408320
+  },
+  "total": 11901408320
+ },
+ "usedStorage": 69492027725
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@gora/cli",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Command-line client for agents driving a Gora server (scoped agent tokens)",
+  "type": "module",
+  "bin": {
+    "gora": "./bin/gora.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_runs_label">Активные агенты</string>
+    <string name="widget_runs_description">Работающие агенты, их статус и время</string>
+    <string name="widget_today_label">Сегодня</string>
+    <string name="widget_today_description">Задачи, напоминания и события на сегодня</string>
+    <string name="widget_mic_label">Ассистент Gora</string>
+    <string name="widget_mic_description">Сразу слушает — скажите, что сделать</string>
+    <string name="widget_bar_label">Ассистент Gora · панель</string>
+    <string name="widget_bar_description">Микрофон и быстрые команды</string>
+    <string name="widget_reminders_label">Напоминания</string>
+    <string name="widget_reminders_description">Ближайшие напоминания: готово или отложить</string>
+    <string name="widget_note_label">Быстрая заметка</string>
+    <string name="widget_note_description">Новая заметка или диктовка</string>
+    <string name="widget_mic_content">Спросить Gora голосом</string>
+    <string name="widget_note_new">Заметка</string>
+    <string name="widget_open">Открыть</string>
+</resources>

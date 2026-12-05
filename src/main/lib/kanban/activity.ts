@@ -1,0 +1,119 @@
+/**
+ * What the task board cannot learn from its own window: the chats an agent is working in, and the chats waiting for an
+ * answer, as the server sees them. The desktop only knows sub-chats that have a live Chat in that window; a run the
+ * project's orchestrator started (a task chat, the orchestrator's own chat, a subagent child), an automation's run or a
+ * run from another device is only here.
+ *
+ * Working: the chat of every active run; a child (subagent) run also marks the chat of its root parent run; a task chat
+ * whose project task is queued, running or stalled; the orchestrator chat of a task that is queued or running.
+ * Needs input: a task chat whose task waits for an answer (`needs_input`).
+ */
+import { getSqlite } from "../db"
+import { getRunRegistry } from "../runs/registry"
+
+type Sqlite = ReturnType<typeof getSqlite>
+
+export interface KanbanActivity {
+  working: string[]
+  needsInput: string[]
+}
+
+export interface ActivityRun {
+  id: string
+  chatId: string
+  parentRunId: string | null
+}
+
+export interface ActivityDeps {
+  /** Runs that are active right now. */
+  activeRuns(): ActivityRun[]
+  /** The run a child was spawned from, active or finished; null when unknown. */
+  runById(id: string): ActivityRun | null
+  sqlite(): Sqlite
+}
+
+const MAX_PARENT_DEPTH = 8
+
+export const defaultActivityDeps: ActivityDeps = {
+  activeRuns: () => getRunRegistry().listActive(),
+  runById: (id) => {
+    const row = getSqlite().prepare("SELECT id, chat_id AS chatId, parent_run_id AS parentRunId FROM runs WHERE id = ?").get(id) as ActivityRun | undefined
+    return row ?? null
+  },
+  sqlite: () => getSqlite(),
+}
+
+/** The chat of the top-level run a child run descends from (the run's own chat when it has no parent we can find). */
+function rootChatOf(run: ActivityRun, byId: Map<string, ActivityRun>, deps: ActivityDeps): string {
+  let chatId = run.chatId
+  let parentId = run.parentRunId
+  for (let depth = 0; parentId && depth < MAX_PARENT_DEPTH; depth++) {
+    const parent = byId.get(parentId) ?? deps.runById(parentId)
+    if (!parent) break
+    chatId = parent.chatId
+    parentId = parent.parentRunId
+  }
+  return chatId
+}
+
+export function computeKanbanActivity(deps: ActivityDeps = defaultActivityDeps): KanbanActivity {
+  const working = new Set<string>()
+  const needsInput = new Set<string>()
+
+  let runs: ActivityRun[] = []
+  try {
+    runs = deps.activeRuns()
+  } catch {
+    runs = []
+  }
+  const byId = new Map(runs.map((run) => [run.id, run]))
+  for (const run of runs) {
+    working.add(run.chatId)
+    if (run.parentRunId) {
+      try {
+        working.add(rootChatOf(run, byId, deps))
+      } catch {
+        // the child's own chat is already marked
+      }
+    }
+  }
+
+  try {
+    const rows = deps
+      .sqlite()
+      .prepare(
+        `SELECT task_chat_id AS taskChatId, orchestrator_chat_id AS orchestratorChatId, status
+         FROM project_tasks WHERE status IN ('queued', 'running', 'stalled', 'needs_input')`,
+      )
+      .all() as Array<{ taskChatId: string; orchestratorChatId: string; status: string }>
+    // Only a question that is the owner's raises «Нужен ответ»: one the main agent answers is work in progress.
+    const asked = new Map<string, { main: number; owner: number }>()
+    try {
+      const questionRows = deps.sqlite().prepare(
+        `SELECT t.task_chat_id AS taskChatId, q.routed_to AS routedTo, COUNT(*) AS n FROM task_questions q
+         JOIN project_tasks t ON t.id = q.task_id WHERE q.state IN ('open', 'escalated', 'orphaned') GROUP BY t.task_chat_id, q.routed_to`,
+      ).all() as Array<{ taskChatId: string; routedTo: string; n: number }>
+      for (const row of questionRows) {
+        const entry = asked.get(row.taskChatId) ?? { main: 0, owner: 0 }
+        if (row.routedTo === "owner") entry.owner += row.n
+        else entry.main += row.n
+        asked.set(row.taskChatId, entry)
+      }
+    } catch {
+      // No questions table: every needs_input task is the owner's, as before.
+    }
+    for (const row of rows) {
+      const questions = asked.get(row.taskChatId)
+      const waitsForMain = row.status === "needs_input" && questions !== undefined && questions.owner === 0 && questions.main > 0
+      if (row.status === "needs_input" && !waitsForMain) needsInput.add(row.taskChatId)
+      else working.add(row.taskChatId)
+      if (row.status === "queued" || row.status === "running") working.add(row.orchestratorChatId)
+    }
+  } catch (error) {
+    console.warn("[kanban] activity: tasks not read:", error)
+  }
+
+  // A chat that waits for an answer is not «in progress» too.
+  for (const id of needsInput) working.delete(id)
+  return { working: [...working], needsInput: [...needsInput] }
+}

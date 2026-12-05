@@ -1,0 +1,35 @@
+[Unit]
+Description=Gora phone pairing helper (authorizes gora-tunnel keys over a unix socket)
+After=network.target
+# gora-server must be reachable on loopback for the consume call, but it runs
+# in a container; no hard dependency is expressed here.
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/usr/bin/python3 /usr/local/lib/gora-pair-helper/helper.py
+Environment=GORA_PAIR_HELPER_CONFIG=/etc/gora-pair-helper/config.json
+RuntimeDirectory=gora-pair-helper
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+Restart=on-failure
+RestartSec=3
+# Root is required to write gora-tunnel's authorized_keys and chown the socket,
+# but the surface is otherwise locked down hard.
+NoNewPrivileges=yes
+ProtectSystem=strict
+# gora-tunnel's home (authorized_keys) and the runtime socket dir are the only writables.
+ReadWritePaths=/home/gora-tunnel/.ssh /run/gora-pair-helper
+ProtectHome=read-only
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

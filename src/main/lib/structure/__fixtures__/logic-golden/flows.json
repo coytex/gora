@@ -1,0 +1,562 @@
+{
+  "endpoint:POST /api/v1/orders": {
+    "key": "endpoint:POST /api/v1/orders",
+    "endpointStatus": "live",
+    "ownerStatus": "ok",
+    "steps": [
+      {
+        "id": "s7ce32ab289a042f1",
+        "kind": "middleware",
+        "label": "authenticate",
+        "evidence": [
+          {
+            "file": "apps/api/src/middleware/auth.ts",
+            "line": 5
+          }
+        ],
+        "name": "authenticate",
+        "role": "other",
+        "exits": [
+          {
+            "status": null,
+            "errorKind": "unknown",
+            "message": "unauthorized"
+          }
+        ],
+        "confidence": "exact",
+        "note": {
+          "text": "Проверяем, что покупатель вошёл",
+          "source": "ai"
+        }
+      },
+      {
+        "kind": "input",
+        "label": "body OrderSubmitRequestSchema",
+        "evidence": [
+          {
+            "file": "apps/api/src/routes/orders.ts",
+            "line": 22
+          }
+        ],
+        "confidence": "exact",
+        "place": "body",
+        "id": "s8e7a424eb258457f",
+        "schemaRef": "OrderSubmitRequestSchema",
+        "fieldCount": 4,
+        "note": {
+          "text": "Проверяем данные заказа",
+          "source": "ai"
+        }
+      },
+      {
+        "label": "submitOrder()",
+        "evidence": [
+          {
+            "file": "apps/api/src/routes/orders.ts",
+            "line": 23
+          }
+        ],
+        "confidence": "exact",
+        "kind": "call",
+        "fn": "submitOrder",
+        "file": "apps/api/src/services/orders.ts",
+        "line": 15,
+        "id": "scec4d1da5cae6aaf",
+        "steps": [
+          {
+            "kind": "tx",
+            "label": "transaction",
+            "evidence": [
+              {
+                "file": "apps/api/src/services/orders.ts",
+                "line": 16
+              }
+            ],
+            "confidence": "exact",
+            "steps": [
+              {
+                "kind": "db",
+                "label": "SELECT products",
+                "evidence": [
+                  {
+                    "file": "apps/api/src/services/orders.ts",
+                    "line": 17
+                  }
+                ],
+                "confidence": "exact",
+                "op": "select",
+                "tables": [
+                  "table:products"
+                ],
+                "where": [
+                  "id"
+                ],
+                "id": "sceff3974782f220d",
+                "note": {
+                  "text": "Смотрим выбранные товары",
+                  "source": "ai"
+                }
+              },
+              {
+                "kind": "db",
+                "label": "INSERT orders",
+                "evidence": [
+                  {
+                    "file": "apps/api/src/services/orders.ts",
+                    "line": 18
+                  }
+                ],
+                "confidence": "exact",
+                "op": "insert",
+                "tables": [
+                  "table:orders"
+                ],
+                "columns": [
+                  "id",
+                  "number",
+                  "status",
+                  "customerId"
+                ],
+                "id": "s9fe3c69e6111f413",
+                "note": {
+                  "text": "Создаём заказ",
+                  "source": "ai"
+                }
+              },
+              {
+                "kind": "db",
+                "label": "INSERT order_items",
+                "evidence": [
+                  {
+                    "file": "apps/api/src/services/orders.ts",
+                    "line": 19
+                  }
+                ],
+                "confidence": "exact",
+                "op": "insert",
+                "tables": [
+                  "table:orderitems"
+                ],
+                "id": "s1c95d87b307c08b6",
+                "note": {
+                  "text": "Записываем позиции заказа",
+                  "source": "ai"
+                }
+              }
+            ],
+            "id": "s8510a656508776b5"
+          },
+          {
+            "label": "chargeCard()",
+            "evidence": [
+              {
+                "file": "apps/api/src/services/orders.ts",
+                "line": 22
+              }
+            ],
+            "confidence": "exact",
+            "kind": "call",
+            "fn": "chargeCard",
+            "file": "apps/api/src/services/payments.ts",
+            "line": 2,
+            "id": "sd93a3740aed26263",
+            "steps": [
+              {
+                "kind": "external",
+                "label": "POST api.payments.example",
+                "evidence": [
+                  {
+                    "file": "apps/api/src/services/payments.ts",
+                    "line": 3
+                  }
+                ],
+                "confidence": "exact",
+                "service": "service:api-payments-example",
+                "client": "fetch",
+                "httpMethod": "POST",
+                "urlTemplate": "https://api.payments.example/v1/charges",
+                "hostKnown": true,
+                "id": "sa8e830d13a45996e"
+              }
+            ],
+            "note": {
+              "text": "Списываем деньги с карты",
+              "source": "ai"
+            }
+          }
+        ],
+        "note": {
+          "text": "Оформляем заказ",
+          "source": "ai"
+        }
+      },
+      {
+        "kind": "respond",
+        "label": "respond 201/200",
+        "evidence": [
+          {
+            "file": "apps/api/src/routes/orders.ts",
+            "line": 24
+          }
+        ],
+        "confidence": "exact",
+        "statuses": [
+          201,
+          200
+        ],
+        "id": "s7b7517d4263bb9cb",
+        "note": {
+          "text": "Отвечаем: заказ создан или уже был",
+          "source": "ai"
+        }
+      }
+    ],
+    "outcomes": [
+      {
+        "status": 201,
+        "stepId": "s7b7517d4263bb9cb",
+        "error": false
+      },
+      {
+        "status": 200,
+        "stepId": "s7b7517d4263bb9cb",
+        "error": false
+      }
+    ],
+    "stats": {
+      "steps": 10,
+      "exits": 2,
+      "external": 1,
+      "tablesRead": 1,
+      "tablesWritten": 2,
+      "described": 8
+    },
+    "hasCode": true,
+    "truncated": false,
+    "inexact": false,
+    "extractedAt": 1760000000000,
+    "stale": false,
+    "orphanedNotes": 0
+  },
+  "endpoint:GET /api/v1/orders/{}": {
+    "key": "endpoint:GET /api/v1/orders/{}",
+    "endpointStatus": "live",
+    "ownerStatus": "ok",
+    "steps": [
+      {
+        "id": "s02e1ced78f872520",
+        "kind": "middleware",
+        "label": "authenticate",
+        "evidence": [
+          {
+            "file": "apps/api/src/middleware/auth.ts",
+            "line": 5
+          }
+        ],
+        "name": "authenticate",
+        "role": "other",
+        "exits": [
+          {
+            "status": null,
+            "errorKind": "unknown",
+            "message": "unauthorized"
+          }
+        ],
+        "confidence": "exact"
+      },
+      {
+        "kind": "input",
+        "label": "params IdSchema",
+        "evidence": [
+          {
+            "file": "apps/api/src/routes/orders.ts",
+            "line": 15
+          }
+        ],
+        "confidence": "exact",
+        "place": "params",
+        "id": "s2fbe859f1993a2c0",
+        "schemaRef": "IdSchema",
+        "fieldCount": 1
+      },
+      {
+        "label": "getOrder()",
+        "evidence": [
+          {
+            "file": "apps/api/src/routes/orders.ts",
+            "line": 18
+          }
+        ],
+        "confidence": "exact",
+        "kind": "call",
+        "fn": "getOrder",
+        "file": "apps/api/src/services/orders.ts",
+        "line": 10,
+        "id": "s4d8c9e37ecee5714",
+        "steps": [
+          {
+            "kind": "db",
+            "label": "SELECT orders",
+            "evidence": [
+              {
+                "file": "apps/api/src/services/orders.ts",
+                "line": 11
+              }
+            ],
+            "confidence": "exact",
+            "op": "select",
+            "tables": [
+              "table:orders"
+            ],
+            "where": [
+              "id"
+            ],
+            "id": "s7aace151b6b2c37a"
+          }
+        ]
+      },
+      {
+        "kind": "respond",
+        "label": "respond 200",
+        "evidence": [
+          {
+            "file": "apps/api/src/routes/orders.ts",
+            "line": 18
+          }
+        ],
+        "confidence": "exact",
+        "statuses": [
+          200
+        ],
+        "id": "secef3b908855a36f"
+      }
+    ],
+    "outcomes": [
+      {
+        "status": 200,
+        "stepId": "secef3b908855a36f",
+        "error": false
+      }
+    ],
+    "stats": {
+      "steps": 5,
+      "exits": 1,
+      "external": 0,
+      "tablesRead": 1,
+      "tablesWritten": 0,
+      "described": 0
+    },
+    "hasCode": true,
+    "truncated": false,
+    "inexact": false,
+    "extractedAt": 1760000000000,
+    "stale": false,
+    "orphanedNotes": 0
+  },
+  "endpoint:POST /api/v1/orders/{}/reserve": {
+    "key": "endpoint:POST /api/v1/orders/{}/reserve",
+    "endpointStatus": "found",
+    "ownerStatus": "attention",
+    "steps": [
+      {
+        "id": "s80c147b257f7959b",
+        "kind": "middleware",
+        "label": "authenticate",
+        "evidence": [
+          {
+            "file": "apps/api/src/middleware/auth.ts",
+            "line": 5
+          }
+        ],
+        "name": "authenticate",
+        "role": "other",
+        "exits": [
+          {
+            "status": null,
+            "errorKind": "unknown",
+            "message": "unauthorized"
+          }
+        ],
+        "confidence": "exact"
+      },
+      {
+        "id": "s8703a339ab4ab63e",
+        "kind": "middleware",
+        "label": "staffOnly",
+        "evidence": [
+          {
+            "file": "apps/api/src/middleware/auth.ts",
+            "line": 21
+          }
+        ],
+        "name": "staffOnly",
+        "args": [
+          "admin",
+          "manager"
+        ],
+        "role": "other",
+        "exits": [
+          {
+            "status": null,
+            "errorKind": "unknown",
+            "message": "forbidden"
+          }
+        ],
+        "confidence": "exact"
+      },
+      {
+        "kind": "input",
+        "label": "params IdSchema",
+        "evidence": [
+          {
+            "file": "apps/api/src/routes/orders.ts",
+            "line": 15
+          }
+        ],
+        "confidence": "exact",
+        "place": "params",
+        "id": "sf87d15f7ad26d9e6",
+        "schemaRef": "IdSchema",
+        "fieldCount": 1
+      },
+      {
+        "label": "reserveOrder()",
+        "evidence": [
+          {
+            "file": "apps/api/src/routes/orders.ts",
+            "line": 31
+          }
+        ],
+        "confidence": "exact",
+        "kind": "call",
+        "fn": "reserveOrder",
+        "file": "apps/api/src/services/orders.ts",
+        "line": 31,
+        "id": "s8e071126ab6c4063",
+        "steps": [
+          {
+            "kind": "db",
+            "label": "UPDATE orders",
+            "evidence": [
+              {
+                "file": "apps/api/src/services/orders.ts",
+                "line": 32
+              }
+            ],
+            "confidence": "exact",
+            "op": "update",
+            "tables": [
+              "table:orders"
+            ],
+            "columns": [
+              "status"
+            ],
+            "where": [
+              "id"
+            ],
+            "id": "s97fb5362b9c2afdf"
+          }
+        ]
+      },
+      {
+        "kind": "respond",
+        "label": "respond 200",
+        "evidence": [
+          {
+            "file": "apps/api/src/routes/orders.ts",
+            "line": 31
+          }
+        ],
+        "confidence": "exact",
+        "statuses": [
+          200
+        ],
+        "id": "sfdb49c917fa17ed4"
+      }
+    ],
+    "outcomes": [
+      {
+        "status": 200,
+        "stepId": "sfdb49c917fa17ed4",
+        "error": false
+      }
+    ],
+    "stats": {
+      "steps": 6,
+      "exits": 1,
+      "external": 0,
+      "tablesRead": 0,
+      "tablesWritten": 1,
+      "described": 0
+    },
+    "hasCode": true,
+    "truncated": false,
+    "inexact": false,
+    "extractedAt": 1760000000000,
+    "stale": false,
+    "orphanedNotes": 0
+  },
+  "endpoint:POST /api/v1/orders/{}/cancel": {
+    "key": "endpoint:POST /api/v1/orders/{}/cancel",
+    "endpointStatus": "draft",
+    "ownerStatus": "planned",
+    "steps": [
+      {
+        "id": "x1",
+        "kind": "db",
+        "label": "Находим заказ и проверяем, что его ещё не собрали",
+        "evidence": [],
+        "confidence": "ai",
+        "planned": true,
+        "note": {
+          "text": "Находим заказ и проверяем, что его ещё не собрали",
+          "source": "ai"
+        },
+        "op": "raw",
+        "tables": []
+      },
+      {
+        "id": "x2",
+        "kind": "db",
+        "label": "Меняем статус на «отменён»",
+        "evidence": [],
+        "confidence": "ai",
+        "planned": true,
+        "note": {
+          "text": "Меняем статус на «отменён»",
+          "source": "ai"
+        },
+        "op": "raw",
+        "tables": []
+      },
+      {
+        "id": "x3",
+        "kind": "respond",
+        "label": "Отвечаем, что заказ отменён",
+        "evidence": [],
+        "confidence": "ai",
+        "planned": true,
+        "note": {
+          "text": "Отвечаем, что заказ отменён",
+          "source": "ai"
+        },
+        "statuses": []
+      }
+    ],
+    "outcomes": [],
+    "stats": {
+      "steps": 0,
+      "exits": 0,
+      "external": 0,
+      "tablesRead": 0,
+      "tablesWritten": 0,
+      "described": 3
+    },
+    "hasCode": false,
+    "truncated": false,
+    "inexact": false,
+    "extractedAt": 1760000000000,
+    "stale": false,
+    "orphanedNotes": 0
+  }
+}

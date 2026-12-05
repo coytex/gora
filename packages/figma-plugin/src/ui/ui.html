@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Gora Export</title>
+<style>
+/*__STYLE__*/
+</style>
+</head>
+<body>
+<main id="app">
+  <header>
+    <span class="mark" aria-hidden="true"></span>
+    <h1>Gora Export</h1>
+    <span id="file" class="muted ellipsis"></span>
+  </header>
+
+  <section>
+    <div class="label">Что выгрузить</div>
+    <div class="seg" role="tablist" id="scope">
+      <button role="tab" data-scope="selection">Выделение</button>
+      <button role="tab" data-scope="page">Страница</button>
+      <button role="tab" data-scope="all">Все страницы</button>
+    </div>
+    <div id="scope-note" class="muted small"></div>
+  </section>
+
+  <section class="counts" id="counts">
+    <div><b id="c-frames">0</b><span id="l-frames">кадров</span></div>
+    <div><b id="c-components">0</b><span id="l-components">компонентов</span></div>
+    <div><b id="c-images">0</b><span id="l-images">картинок</span></div>
+    <div><b id="c-variables">0</b><span id="l-variables">переменных</span></div>
+  </section>
+
+  <label class="check"><input type="checkbox" id="renders"> <span>Приложить PNG каждого кадра<small class="muted">Для сверки. Файл станет больше.</small></span></label>
+
+  <section>
+    <label class="label" for="code">Код из Gora</label>
+    <input id="code" maxlength="9" autocomplete="off" spellcheck="false" placeholder="K7M2-Q9PX">
+    <div class="muted small">В Gora: «Схема» → значок «Импорт из Figma» → «Показать код».</div>
+  </section>
+
+  <div class="actions">
+    <button id="send" class="primary">Отправить в Gora</button>
+    <button id="save">Сохранить файл</button>
+  </div>
+
+  <div id="progress" hidden>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="row"><span id="phase" class="small"></span><button id="stop" class="link">Остановить</button></div>
+  </div>
+  <div id="message" class="message" hidden role="status"></div>
+  <div id="retry" class="actions" hidden>
+    <button id="again" class="primary">Повторить</button>
+    <button id="keep">Сохранить файл</button>
+  </div>
+</main>
+<script>
+/*__SCRIPT__*/
+</script>
+</body>
+</html>

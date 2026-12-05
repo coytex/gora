@@ -1,0 +1,7 @@
+[Unit]
+Description=Clean up agent containers on rootless Docker
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/srv/gora/.local/bin/gora-agent-reaper

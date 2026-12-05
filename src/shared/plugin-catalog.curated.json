@@ -1,0 +1,392 @@
+{
+ "generatedAt": "2026-11-26",
+ "entries": [
+  {
+   "id": "frontend-design",
+   "name": "Frontend Design",
+   "descriptionRu": "Выразительные интерфейсы без шаблонной «ИИ-эстетики»: направление, типографика, детали.",
+   "descriptionEn": "Distinctive, intentional UI design guidance: direction, typography, details.",
+   "repo": "anthropics/skills",
+   "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+   "category": "design",
+   "needsKey": false,
+   "homepage": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+   "author": "Anthropic",
+   "license": "Apache-2.0",
+   "recipes": [
+    {
+     "kind": "skill",
+     "repo": "anthropics/skills",
+     "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+     "path": "skills/frontend-design",
+     "name": "frontend-design"
+    }
+   ],
+   "replaces": [
+    "claude:frontend-design"
+   ]
+  },
+  {
+   "id": "skill-creator",
+   "name": "Skill Creator",
+   "descriptionRu": "Создание и улучшение навыков, проверка их качества на примерах.",
+   "descriptionEn": "Create, improve and measure agent skills.",
+   "repo": "anthropics/skills",
+   "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+   "category": "development",
+   "needsKey": false,
+   "homepage": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+   "author": "Anthropic",
+   "license": "Apache-2.0",
+   "recipes": [
+    {
+     "kind": "skill",
+     "repo": "anthropics/skills",
+     "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+     "path": "skills/skill-creator",
+     "name": "skill-creator"
+    }
+   ],
+   "replaces": [
+    "claude:skill-creator"
+   ]
+  },
+  {
+   "id": "webapp-testing",
+   "name": "Webapp Testing",
+   "descriptionRu": "Проверка локальных веб-приложений через Playwright: скриншоты, логи браузера, отладка интерфейса.",
+   "descriptionEn": "Test local web apps with Playwright: screenshots, browser logs, UI debugging.",
+   "repo": "anthropics/skills",
+   "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+   "category": "testing",
+   "needsKey": false,
+   "homepage": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+   "author": "Anthropic",
+   "license": "Apache-2.0",
+   "recipes": [
+    {
+     "kind": "skill",
+     "repo": "anthropics/skills",
+     "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+     "path": "skills/webapp-testing",
+     "name": "webapp-testing"
+    }
+   ]
+  },
+  {
+   "id": "mcp-builder",
+   "name": "MCP Builder",
+   "descriptionRu": "Руководство по созданию качественных MCP-серверов для внешних сервисов.",
+   "descriptionEn": "Guide for building high-quality MCP servers for external services.",
+   "repo": "anthropics/skills",
+   "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+   "category": "development",
+   "needsKey": false,
+   "homepage": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+   "author": "Anthropic",
+   "license": "Apache-2.0",
+   "recipes": [
+    {
+     "kind": "skill",
+     "repo": "anthropics/skills",
+     "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+     "path": "skills/mcp-builder",
+     "name": "mcp-builder"
+    }
+   ]
+  },
+  {
+   "id": "canvas-design",
+   "name": "Canvas Design",
+   "descriptionRu": "Постеры и статичные визуальные работы в PNG и PDF на основе дизайн-концепции.",
+   "descriptionEn": "Posters and static visual art as PNG and PDF from a design philosophy.",
+   "repo": "anthropics/skills",
+   "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+   "category": "design",
+   "needsKey": false,
+   "homepage": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+   "author": "Anthropic",
+   "license": "Apache-2.0",
+   "recipes": [
+    {
+     "kind": "skill",
+     "repo": "anthropics/skills",
+     "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+     "path": "skills/canvas-design",
+     "name": "canvas-design"
+    }
+   ]
+  },
+  {
+   "id": "theme-factory",
+   "name": "Theme Factory",
+   "descriptionRu": "Оформление слайдов, документов и HTML-страниц одной из десяти готовых тем.",
+   "descriptionEn": "Style slides, docs and HTML pages with one of ten preset themes.",
+   "repo": "anthropics/skills",
+   "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+   "category": "design",
+   "needsKey": false,
+   "homepage": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
+   "author": "Anthropic",
+   "license": "Apache-2.0",
+   "recipes": [
+    {
+     "kind": "skill",
+     "repo": "anthropics/skills",
+     "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+     "path": "skills/theme-factory",
+     "name": "theme-factory"
+    }
+   ]
+  },
+  {
+   "id": "web-artifacts-builder",
+   "name": "Web Artifacts Builder",
+   "descriptionRu": "Сборка сложных HTML-артефактов на React, Tailwind CSS и shadcn/ui.",
+   "descriptionEn": "Build multi-component HTML artifacts with React, Tailwind CSS and shadcn/ui.",
+   "repo": "anthropics/skills",
+   "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+   "category": "development",
+   "needsKey": false,
+   "homepage": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
+   "author": "Anthropic",
+   "license": "Apache-2.0",
+   "recipes": [
+    {
+     "kind": "skill",
+     "repo": "anthropics/skills",
+     "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+     "path": "skills/web-artifacts-builder",
+     "name": "web-artifacts-builder"
+    }
+   ]
+  },
+  {
+   "id": "context7",
+   "name": "Context7",
+   "descriptionRu": "Актуальная документация библиотек по запросу: версионные примеры кода прямо в чат.",
+   "descriptionEn": "Up-to-date, version-specific library documentation on demand.",
+   "repo": "anthropics/claude-plugins-official",
+   "commit": "0fbfda5a91f4adc311daca25acc99132f40f0b6e",
+   "category": "development",
+   "needsKey": false,
+   "homepage": "https://github.com/upstash/context7",
+   "author": "Upstash",
+   "replaces": [
+    "claude:context7"
+   ],
+   "recipes": [
+    {
+     "kind": "mcp",
+     "name": "context7",
+     "transport": "http",
+     "url": "https://mcp.context7.com/mcp"
+    }
+   ]
+  },
+  {
+   "id": "playwright",
+   "name": "Playwright",
+   "descriptionRu": "Автоматизация браузера и сквозное тестирование: страницы, формы, скриншоты (Microsoft).",
+   "descriptionEn": "Browser automation and end-to-end testing by Microsoft.",
+   "repo": "anthropics/claude-plugins-official",
+   "commit": "0fbfda5a91f4adc311daca25acc99132f40f0b6e",
+   "category": "testing",
+   "needsKey": false,
+   "version": "0.0.86",
+   "homepage": "https://github.com/microsoft/playwright-mcp",
+   "author": "Microsoft",
+   "license": "Apache-2.0",
+   "replaces": [
+    "claude:playwright"
+   ],
+   "recipes": [
+    {
+     "kind": "mcp",
+     "name": "playwright",
+     "transport": "stdio",
+     "command": "npx",
+     "args": [
+      "-y",
+      "@playwright/mcp@0.0.86"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chrome-devtools-mcp",
+   "name": "Chrome DevTools",
+   "descriptionRu": "Управление живым Chrome: трассы производительности, сеть, консоль, действия в браузере.",
+   "descriptionEn": "Control and inspect a live Chrome: performance traces, network, console.",
+   "repo": "ChromeDevTools/chrome-devtools-mcp",
+   "commit": "a878bcad39584337e055778353246820deafa7c0",
+   "category": "testing",
+   "needsKey": false,
+   "version": "1.14.0",
+   "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+   "author": "Google",
+   "license": "Apache-2.0",
+   "replaces": [
+    "claude:chrome-devtools-mcp"
+   ],
+   "recipes": [
+    {
+     "kind": "mcp",
+     "name": "chrome-devtools",
+     "transport": "stdio",
+     "command": "npx",
+     "args": [
+      "-y",
+      "chrome-devtools-mcp@1.14.0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sequential-thinking",
+   "name": "Sequential Thinking",
+   "descriptionRu": "MCP-сервер пошагового рассуждения: разбор сложной задачи на проверяемые шаги.",
+   "descriptionEn": "MCP server for step-by-step reasoning on complex problems.",
+   "repo": "modelcontextprotocol/servers",
+   "commit": "c799c8552b0f27b7a33a7b9233773da144dddcf5",
+   "category": "productivity",
+   "needsKey": false,
+   "version": "2.2.0",
+   "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+   "author": "Model Context Protocol",
+   "recipes": [
+    {
+     "kind": "mcp",
+     "name": "sequential-thinking",
+     "transport": "stdio",
+     "command": "npx",
+     "args": [
+      "-y",
+      "@modelcontextprotocol/server-sequential-thinking@2.2.0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "name": "Memory",
+   "descriptionRu": "MCP-сервер памяти на графе знаний: агент сохраняет факты между сессиями.",
+   "descriptionEn": "Knowledge-graph memory MCP server: facts persist across sessions.",
+   "repo": "modelcontextprotocol/servers",
+   "commit": "c799c8552b0f27b7a33a7b9233773da144dddcf5",
+   "category": "productivity",
+   "needsKey": false,
+   "version": "2.2.1",
+   "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+   "author": "Model Context Protocol",
+   "recipes": [
+    {
+     "kind": "mcp",
+     "name": "memory",
+     "transport": "stdio",
+     "command": "npx",
+     "args": [
+      "-y",
+      "@modelcontextprotocol/server-memory@2.2.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "descriptionRu": "Официальный MCP-сервер GitHub: репозитории, задачи, pull request-ы, поиск кода.",
+   "descriptionEn": "Official GitHub MCP server: repos, issues, pull requests, code search.",
+   "repo": "anthropics/claude-plugins-official",
+   "commit": "0fbfda5a91f4adc311daca25acc99132f40f0b6e",
+   "category": "development",
+   "needsKey": true,
+   "homepage": "https://github.com/github/github-mcp-server",
+   "author": "GitHub",
+   "replaces": [
+    "claude:github"
+   ],
+   "recipes": [
+    {
+     "kind": "mcp",
+     "name": "github",
+     "transport": "http",
+     "url": "https://api.githubcopilot.com/mcp/",
+     "bearerTokenEnvVar": "GITHUB_PERSONAL_ACCESS_TOKEN",
+     "env": [
+      "GITHUB_PERSONAL_ACCESS_TOKEN"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linear",
+   "name": "Linear",
+   "descriptionRu": "Трекер задач Linear: создание задач, проекты, статусы, поиск по рабочим пространствам.",
+   "descriptionEn": "Linear issue tracking: create issues, manage projects, search workspaces.",
+   "repo": "anthropics/claude-plugins-official",
+   "commit": "0fbfda5a91f4adc311daca25acc99132f40f0b6e",
+   "category": "productivity",
+   "needsKey": true,
+   "homepage": "https://linear.app/docs/mcp",
+   "author": "Linear",
+   "replaces": [
+    "claude:linear"
+   ],
+   "recipes": [
+    {
+     "kind": "mcp",
+     "name": "linear",
+     "transport": "http",
+     "url": "https://mcp.linear.app/mcp"
+    }
+   ]
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "descriptionRu": "Рабочее пространство Notion: поиск страниц, документы, базы данных.",
+   "descriptionEn": "Notion workspace: search pages, edit documents, manage databases.",
+   "repo": "makenotion/claude-code-notion-plugin",
+   "commit": "9847f2aa1a15f25df35ed1fb7b4557dbb60cd651",
+   "category": "productivity",
+   "needsKey": true,
+   "homepage": "https://developers.notion.com/docs/mcp",
+   "author": "Notion",
+   "replaces": [
+    "claude:notion"
+   ],
+   "recipes": [
+    {
+     "kind": "mcp",
+     "name": "notion",
+     "transport": "http",
+     "url": "https://mcp.notion.com/mcp"
+    }
+   ]
+  },
+  {
+   "id": "sentry",
+   "name": "Sentry",
+   "descriptionRu": "Мониторинг ошибок Sentry: отчёты, стек-трейсы, поиск проблем в продакшене.",
+   "descriptionEn": "Sentry error monitoring: reports, stack traces, production issue search.",
+   "repo": "getsentry/plugin-claude",
+   "commit": "73e53541d7af21672e27428c7067f4264b8a3d65",
+   "category": "monitoring",
+   "needsKey": true,
+   "homepage": "https://docs.sentry.io/product/sentry-mcp/",
+   "author": "Sentry",
+   "replaces": [
+    "claude:sentry"
+   ],
+   "recipes": [
+    {
+     "kind": "mcp",
+     "name": "sentry",
+     "transport": "http",
+     "url": "https://mcp.sentry.dev/mcp"
+    }
+   ]
+  }
+ ]
+}

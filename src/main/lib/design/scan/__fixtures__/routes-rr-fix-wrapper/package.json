@@ -1,0 +1,6 @@
+{
+  "name": "rr-fix-wrapper",
+  "type": "module",
+  "dependencies": { "react": "19.0.0", "react-router-dom": "6.28.0" },
+  "devDependencies": { "vite": "6.0.0" }
+}

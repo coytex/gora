@@ -1,0 +1,486 @@
+"use client"
+
+import { translate, useT } from "../../../lib/i18n"
+import React, { useMemo, useRef, useEffect, useState, useCallback, memo } from "react"
+import { useAtom, useAtomValue } from "jotai"
+import { trpc } from "../../../lib/trpc"
+import {
+  archivePopoverOpenAtom,
+  archiveSearchQueryAtom,
+  selectedAgentChatIdAtom,
+} from "../atoms"
+import { showWorkspaceIconAtom } from "../../../lib/atoms"
+import { Input } from "../../../components/ui/input"
+import {
+  SearchIcon,
+  ArchiveIcon,
+  UnarchiveIcon,
+  GitHubLogo,
+} from "../../../components/ui/icons"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "../../../components/ui/popover"
+import { cn } from "../../../lib/utils"
+import { SkeletonRows } from "../../../components/ui/skeleton-list"
+
+// GitHub avatar with loading placeholder
+function GitHubAvatar({
+  gitOwner,
+  className = "h-4 w-4",
+}: {
+  gitOwner: string
+  className?: string
+}) {
+  const [isLoaded, setIsLoaded] = useState(false)
+  const [hasError, setHasError] = useState(false)
+
+  const handleLoad = useCallback(() => setIsLoaded(true), [])
+  const handleError = useCallback(() => setHasError(true), [])
+
+  if (hasError) {
+    return <GitHubLogo className={cn(className, "text-muted-foreground flex-shrink-0")} />
+  }
+
+  return (
+    <div className={cn(className, "relative flex-shrink-0")}>
+      {/* Placeholder background while loading */}
+      {!isLoaded && (
+        <div className="absolute inset-0 rounded-sm bg-popover-foreground/10" />
+      )}
+      <img
+        src={`https://github.com/${gitOwner}.png?size=64`}
+        alt={gitOwner}
+        className={cn(className, "rounded-sm flex-shrink-0", isLoaded ? 'opacity-100' : 'opacity-0')}
+        onLoad={handleLoad}
+        onError={handleError}
+      />
+    </div>
+  )
+}
+
+// Format relative time - moved outside component to avoid recreation
+const formatTime = (dateInput: Date | string) => {
+  const date = dateInput instanceof Date ? dateInput : new Date(dateInput)
+  const now = new Date()
+  const diffMs = now.getTime() - date.getTime()
+  const diffMins = Math.floor(diffMs / 60000)
+  const diffHours = Math.floor(diffMs / 3600000)
+  const diffDays = Math.floor(diffMs / 86400000)
+
+  const ago = (unit: string, n: number) => translate(`shell.sidebar.ago.${unit}`, { n })
+  if (diffMins < 1) return translate("shell.sidebar.ago.now")
+  if (diffMins < 60) return ago("minutes", diffMins)
+  if (diffHours < 24) return ago("hours", diffHours)
+  if (diffDays < 7) return ago("days", diffDays)
+  if (diffDays < 30) return ago("weeks", Math.floor(diffDays / 7))
+  if (diffDays < 365) return ago("months", Math.floor(diffDays / 30))
+  return ago("years", Math.floor(diffDays / 365))
+}
+
+// Normalized chat type for archive popover
+interface NormalizedArchivedChat {
+  id: string
+  name: string | null
+  branch: string | null
+  projectId: string | null
+  repository: string | null
+  gitOwner: string | null
+  gitProvider: string | null
+  updatedAt: Date | string | null
+  archivedAt: Date | string | null
+}
+
+// Memoized chat item component to prevent unnecessary re-renders
+interface ArchiveChatItemProps {
+  chat: NormalizedArchivedChat
+  index: number
+  isSelected: boolean
+  isCurrentChat: boolean
+  showIcon: boolean
+  projectsMap: Map<string, { gitOwner: string | null; gitRepo: string | null; gitProvider: string | null; name: string }>
+  stats?: { additions: number; deletions: number }
+  onSelect: (id: string) => void
+  onRestore: (id: string) => void
+  setRef: (index: number, el: HTMLDivElement | null) => void
+}
+
+const ArchiveChatItem = memo(function ArchiveChatItem({
+  chat,
+  index,
+  isSelected,
+  isCurrentChat,
+  showIcon,
+  projectsMap,
+  stats,
+  onSelect,
+  onRestore,
+  setRef,
+}: ArchiveChatItemProps) {
+  const t = useT()
+  const branch = chat.branch
+  // Use projectsMap for git info, falling back to the chat's own properties
+  const project = chat.projectId ? projectsMap.get(chat.projectId) : null
+  const gitOwner = chat.gitOwner || project?.gitOwner
+  const gitRepo = chat.repository || project?.gitRepo
+  const gitProvider = chat.gitProvider || project?.gitProvider
+  const isGitHubRepo = gitProvider === "github" && !!gitOwner
+
+  const repoName = gitRepo || project?.name
+  const displayText = branch
+    ? repoName
+      ? `${repoName} • ${branch}`
+      : branch
+    : repoName || t("chat.archive.localProject")
+
+  const handleClick = useCallback(() => {
+    onSelect(chat.id)
+  }, [onSelect, chat.id])
+
+  const handleRestore = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation()
+    onRestore(chat.id)
+  }, [onRestore, chat.id])
+
+  const handleRef = useCallback((el: HTMLDivElement | null) => {
+    setRef(index, el)
+  }, [setRef, index])
+
+  return (
+    <div
+      ref={handleRef}
+      onClick={handleClick}
+      className={cn(
+        "w-[calc(100%-8px)] mx-1 text-left min-h-8 py-1 px-2 rounded-md transition-colors duration-150 cursor-pointer group relative",
+        isSelected || isCurrentChat
+          ? "bg-popover-foreground/10 text-popover-foreground"
+          : "text-muted-foreground hover:bg-popover-foreground/10 hover:text-popover-foreground",
+      )}
+    >
+      <div className="flex items-start gap-3">
+        {showIcon && (
+          <div>
+            {isGitHubRepo && gitOwner ? (
+              <GitHubAvatar gitOwner={gitOwner} />
+            ) : (
+              <GitHubLogo
+                className={cn(
+                  "h-4 w-4 flex-shrink-0 transition-colors duration-150",
+                  isSelected
+                    ? "text-foreground"
+                    : "text-muted-foreground",
+                )}
+              />
+            )}
+          </div>
+        )}
+        <div className="flex-1 min-w-0 flex flex-col gap-1">
+          <div className="flex items-center gap-1">
+            <span className="truncate block text-body flex-1">
+              {chat.name || (
+                <span className="text-muted-foreground">
+                  {t("chat.archive.newChat")}
+                </span>
+              )}
+            </span>
+            <button
+              onClick={handleRestore}
+              className="flex-shrink-0 text-muted-foreground hover:text-foreground active:text-foreground transition-colors duration-150 ease-out"
+              aria-label={t("chat.archive.restore")}
+            >
+              <UnarchiveIcon className="h-3 w-3" />
+            </button>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1 text-meta text-muted-foreground truncate min-w-0">
+              <span className="truncate">{displayText}</span>
+            </div>
+            <div className="flex items-center gap-2 flex-shrink-0 text-meta">
+              {stats && (stats.additions > 0 || stats.deletions > 0) && (
+                <>
+                  <span className="text-positive">+{stats.additions}</span>
+                  <span className="text-negative">-{stats.deletions}</span>
+                </>
+              )}
+              <span className="text-muted-foreground">
+                {formatTime(chat.updatedAt ?? new Date())}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+})
+
+// Desktop: uses project info for git owner/provider
+
+interface ArchivePopoverProps {
+  trigger: React.ReactNode
+}
+
+export const ArchivePopover = memo(function ArchivePopover({ trigger }: ArchivePopoverProps) {
+  const t = useT()
+  const [open, setOpen] = useAtom(archivePopoverOpenAtom)
+  const [searchQuery, setSearchQuery] = useAtom(archiveSearchQueryAtom)
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const searchInputRef = useRef<HTMLInputElement>(null)
+  const popoverContentRef = useRef<HTMLDivElement>(null)
+  const chatItemRefs = useRef<(HTMLDivElement | null)[]>([])
+  const [selectedChatId, setSelectedChatId] = useAtom(selectedAgentChatIdAtom)
+  const showWorkspaceIcon = useAtomValue(showWorkspaceIconAtom)
+
+  // Get utils outside of callbacks - hooks must be called at top level
+  const utils = trpc.useUtils()
+
+  // Archived chats (local, fetched while the popover is open)
+  const { data: localArchivedChats, isLoading } = trpc.chats.listArchived.useQuery(
+    {},
+    {
+      enabled: open,
+      staleTime: 5 * 60 * 1000,
+      placeholderData: (prev) => prev,
+    },
+  )
+
+  // Fetch all projects for git info (for local chats)
+  const { data: projects } = trpc.projects.list.useQuery(undefined)
+
+  // Collect chat IDs for file stats query (only local chats)
+  const archivedChatIds = useMemo(() => {
+    if (!localArchivedChats) return []
+    return localArchivedChats.map((chat) => chat.id)
+  }, [localArchivedChats])
+
+  // Fetch file stats for archived local chats
+  const { data: fileStatsData } = trpc.chats.getFileStats.useQuery(
+    { chatIds: archivedChatIds },
+    {
+      enabled: open && archivedChatIds.length > 0,
+      staleTime: 5 * 60 * 1000,
+      placeholderData: (prev) => prev,
+    },
+  )
+
+  // Create map for quick project lookup by id
+  const projectsMap = useMemo(() => {
+    if (!projects) return new Map()
+    return new Map(projects.map((p) => [p.id, p]))
+  }, [projects])
+
+  // Create map for quick file stats lookup by chat id
+  const fileStatsMap = useMemo(() => {
+    if (!fileStatsData) return new Map<string, { additions: number; deletions: number }>()
+    return new Map(fileStatsData.map((s) => [s.chatId, { additions: s.additions, deletions: s.deletions }]))
+  }, [fileStatsData])
+
+  // Local restore mutation
+  const localRestoreMutation = trpc.chats.restore.useMutation({
+    onSuccess: (restoredChat) => {
+      // Optimistically add restored chat to the main list cache
+      if (restoredChat) {
+        utils.chats.list.setData({}, (oldData) => {
+          if (!oldData) return [restoredChat]
+          // Add to beginning if not already present
+          if (oldData.some((c) => c.id === restoredChat.id)) return oldData
+          return [restoredChat, ...oldData]
+        })
+      }
+      // Invalidate both lists to refresh
+      utils.chats.list.invalidate()
+      utils.chats.listArchived.invalidate()
+    },
+  })
+
+  // Normalize archived chats
+  const normalizedChats = useMemo((): NormalizedArchivedChat[] => {
+    const merged: NormalizedArchivedChat[] = []
+
+    // Add local chats
+    if (localArchivedChats) {
+      for (const chat of localArchivedChats) {
+        merged.push({
+          id: chat.id,
+          name: chat.name,
+          branch: chat.branch,
+          projectId: chat.projectId,
+          repository: null,
+          gitOwner: null,
+          gitProvider: null,
+          updatedAt: chat.updatedAt,
+          archivedAt: chat.archivedAt,
+        })
+      }
+    }
+
+    return merged
+  }, [localArchivedChats])
+
+  // Filter and sort archived chats (always newest first)
+  const filteredChats = useMemo(() => {
+    return normalizedChats
+      .filter((chat) => {
+        // Search filter by name only
+        if (
+          searchQuery.trim() &&
+          !(chat.name ?? "").toLowerCase().includes(searchQuery.toLowerCase())
+        ) {
+          return false
+        }
+        return true
+      })
+      .sort((a, b) => {
+        const aTime = a.archivedAt ? new Date(a.archivedAt).getTime() : 0
+        const bTime = b.archivedAt ? new Date(b.archivedAt).getTime() : 0
+        return bTime - aTime
+      })
+  }, [normalizedChats, searchQuery])
+
+  // Clear search query and sync selected index when popover opens
+  useEffect(() => {
+    if (open) {
+      setSearchQuery("")
+      setTimeout(() => {
+        searchInputRef.current?.focus()
+      }, 0)
+    }
+  }, [open, setSearchQuery])
+
+  // Sync selected index with filtered chats
+  useEffect(() => {
+    if (open && filteredChats.length > 0) {
+      // Find index of currently selected chat, default to 0 if not found
+      const currentIndex = filteredChats.findIndex(
+        (chat) => chat.id === selectedChatId,
+      )
+      setSelectedIndex(currentIndex >= 0 ? currentIndex : 0)
+    }
+  }, [open, filteredChats, selectedChatId])
+
+  // Keyboard navigation - memoized to prevent recreation
+  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (filteredChats.length === 0) return
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault()
+      setSelectedIndex((prev) => (prev + 1) % filteredChats.length)
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault()
+      setSelectedIndex(
+        (prev) => (prev - 1 + filteredChats.length) % filteredChats.length,
+      )
+    } else if (e.key === "Enter") {
+      e.preventDefault()
+      const chat = filteredChats[selectedIndex]
+      if (chat) {
+        localRestoreMutation.mutate({ id: chat.id })
+        setSelectedChatId(chat.id)
+        setOpen(false)
+      }
+    }
+  }, [filteredChats, selectedIndex, localRestoreMutation, setSelectedChatId, setOpen])
+
+  // Reset selected index and clear refs when search changes
+  useEffect(() => {
+    setSelectedIndex(0)
+    chatItemRefs.current = []
+  }, [searchQuery])
+
+  // Scroll selected item into view
+  useEffect(() => {
+    const selectedElement = chatItemRefs.current[selectedIndex]
+    if (selectedElement) {
+      selectedElement.scrollIntoView({
+        block: "nearest",
+        behavior: "smooth",
+      })
+    }
+  }, [selectedIndex])
+
+  // Auto-close popover when archive becomes empty
+  useEffect(() => {
+    if (open && normalizedChats && normalizedChats.length === 0) {
+      setOpen(false)
+    }
+  }, [normalizedChats, open, setOpen])
+
+  // Memoized callbacks for chat items
+  const handleSelectChat = useCallback((id: string) => {
+    setSelectedChatId(id)
+  }, [setSelectedChatId])
+
+  const handleRestoreChat = useCallback((id: string) => {
+    localRestoreMutation.mutate({ id })
+    setSelectedChatId(id)
+  }, [localRestoreMutation, setSelectedChatId])
+
+  const handleSetRef = useCallback((index: number, el: HTMLDivElement | null) => {
+    chatItemRefs.current[index] = el
+  }, [])
+
+  // Memoized search input handler
+  const handleSearchChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(e.target.value)
+  }, [setSearchQuery])
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>{trigger}</PopoverTrigger>
+      <PopoverContent
+        ref={popoverContentRef}
+        side="right"
+        align="end"
+        sideOffset={8}
+        forceDark={false}
+        className="w-[248px] h-[400px] p-0 flex flex-col overflow-hidden"
+        onKeyDown={handleKeyDown}
+        tabIndex={-1}
+      >
+        {/* Search */}
+        <div className="p-1 border-b">
+          <div className="relative flex items-center gap-2 h-7 px-1 rounded-md bg-popover-foreground/10">
+            <SearchIcon className="h-4 w-4 text-muted-foreground shrink-0" />
+            <Input
+              ref={searchInputRef}
+              placeholder={t("chat.archive.search")}
+              value={searchQuery}
+              onChange={handleSearchChange}
+              className="h-auto p-0 border-0 bg-transparent text-body placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0"
+            />
+          </div>
+        </div>
+
+        {/* Archived Chats List */}
+        <div className="flex-1 overflow-y-auto py-1">
+          {isLoading ? (
+            <SkeletonRows rows={5} variant="chat" label={t("chat.archive.loading")} className="p-1" />
+          ) : filteredChats.length === 0 ? (
+            <div className="flex flex-col items-center justify-center h-full text-center">
+              <ArchiveIcon className="h-6 w-6 mb-2 text-muted-foreground" />
+              <p className="text-meta text-muted-foreground pb-10">
+                {t("chat.archive.empty")}
+              </p>
+            </div>
+          ) : (
+            filteredChats.map((chat, index) => (
+              <ArchiveChatItem
+                key={chat.id}
+                chat={chat}
+                index={index}
+                isSelected={index === selectedIndex}
+                isCurrentChat={selectedChatId === chat.id}
+                showIcon={showWorkspaceIcon}
+                projectsMap={projectsMap}
+                stats={fileStatsMap.get(chat.id)}
+                onSelect={handleSelectChat}
+                onRestore={handleRestoreChat}
+                setRef={handleSetRef}
+              />
+            ))
+          )}
+        </div>
+      </PopoverContent>
+    </Popover>
+  )
+})

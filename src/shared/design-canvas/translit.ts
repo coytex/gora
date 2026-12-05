@@ -1,0 +1,4 @@
+/** Cyrillic to Latin (a plain, reversible-enough scheme): names that must be ASCII (file names, variable names) keep their meaning and stay distinct. */
+// i18n-ignore: Cyrillic letters of names, transliterated as data
+const TRANSLIT: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya", і: "i", ї: "yi", є: "ye", ґ: "g" }
+export const translit = (s: string): string => Array.from(s).map((ch) => { const lower = ch.toLowerCase(); const t = TRANSLIT[lower]; return t === undefined ? ch : ch === lower ? t : t.charAt(0).toUpperCase() + t.slice(1) }).join("")

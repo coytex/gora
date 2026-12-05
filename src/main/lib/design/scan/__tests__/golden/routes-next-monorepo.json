@@ -1,0 +1,37 @@
+{
+  "routes": [
+    {
+      "id": "route-10qak3n",
+      "app": "web",
+      "route": "/",
+      "file": "apps/web/src/app/page.tsx",
+      "kind": "next-app",
+      "confidence": "high",
+      "name": "Home"
+    },
+    {
+      "id": "route-5m6sk3",
+      "app": "web",
+      "route": "/billing",
+      "file": "apps/web/src/app/billing/page.tsx",
+      "kind": "next-app",
+      "confidence": "high",
+      "name": "Billing"
+    },
+    {
+      "id": "route-vmnjpw",
+      "app": "web",
+      "route": "/billing/:invoiceId",
+      "file": "apps/web/src/app/billing/[invoiceId]/page.tsx",
+      "kind": "next-app",
+      "confidence": "high",
+      "name": "Billing :invoiceId"
+    }
+  ],
+  "ignored": {
+    "parallel": 0,
+    "intercepting": 0,
+    "layouts": 1,
+    "handlers": 0
+  }
+}

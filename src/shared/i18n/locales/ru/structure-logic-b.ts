@@ -1,0 +1,37 @@
+/** Strings of structure «logic» stage 2, owner B (exclusive top-level groups, see the contract section 12). */
+export const structureLogicB = {
+  header: {
+    more: "Ещё",
+    filters: "Фильтры",
+    warnings: "Предупреждения ({count})",
+    hidden: "Скрытые процессы ({count})",
+    closeSearch: "Закрыть поиск",
+  },
+  ownerStatus: { ok: "Работает", planned: "В планах", attention: "Требует внимания" },
+  legend: { title: "Обозначения" },
+  map: {
+    depth: "Объём",
+    zoomIn: "Приблизить",
+    zoomOut: "Отдалить",
+    fit: "Показать всё",
+    dataGroup: "Данные",
+    servicesGroup: "Сервисы",
+    queuesGroup: "Очереди",
+    pagesGroup: "Страницы сайта",
+    linksCount: "связей: {count}",
+    process: "Показать путь процесса",
+    clearProcess: "Сбросить подсветку",
+    noProcesses: "Процессов пока нет",
+    files: "Показать файлы кода",
+    hint: "Нажмите на элемент, чтобы увидеть его путь",
+    tooMany: "Слишком много элементов, раскройте по группам",
+  },
+  data: {
+    missing: "нет в схеме",
+    restTables: "Остальные таблицы",
+    columns: "колонок: {count}",
+    foreignKey: "Внешний ключ",
+    primaryKey: "Ключ",
+    more: "ещё {count}",
+  },
+}

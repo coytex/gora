@@ -1,0 +1,12 @@
+.hub-binary-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  color: hsl(var(--foreground));
+}
+
+.hub-binary-background + div { position: relative; z-index: 1; }

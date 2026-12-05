@@ -1,0 +1,1 @@
+ALTER TABLE `sub_chats` ADD `working_dir` text;

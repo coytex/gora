@@ -1,0 +1,63 @@
+/**
+ * `design.*` procedures of the «Интерфейс» layer's brand and screens views: the read of the one brand with its history of replaced
+ * brands and its components (names and states), and the reads of the screens (compact for the map, whole for the detail panel).
+ * There is no choice to make: the brand is written by the agent (`set_brand`), the owner approves or takes the approval back with the core
+ * router's `approve` / `unapprove`, and asks for a change or a new brand in words, in the project's chat.
+ */
+import { TRPCError } from "@trpc/server"
+import { z } from "zod"
+import { screensViewOf } from "../../../../shared/design-screens-view"
+import { historyNewestFirst } from "../../design/direction"
+import { thumbnailsFor } from "../../design/shots"
+import { readDesignModel } from "../../design/store"
+import { publicProcedure, router } from "../index"
+import { projectId, projectOf, storeError } from "./design-shared"
+
+export const designDirectionRouter = router({
+  /** The one brand, the history of replaced brands (newest first, at most five) and the brand's components. A plain read like `get`. */
+  brand: publicProcedure.input(z.object({ projectId }).strict()).query(async ({ ctx, input }) => {
+    const project = projectOf(ctx, input.projectId)
+    try {
+      const loaded = await readDesignModel(project.path)
+      return {
+        brand: loaded.brand,
+        history: historyNewestFirst(loaded.brandOptions),
+        components: loaded.components.map((c) => ({ key: c.key, name: c.name ?? c.key.replace(/^component:/, ""), purpose: c.purpose, states: c.states.map((s) => s.id) })),
+      }
+    } catch (error) {
+      return storeError(error)
+    }
+  }),
+
+  /** The screens as the map needs them: blocks, transitions, journeys, component names. */
+  screens: publicProcedure.input(z.object({ projectId }).strict()).query(async ({ ctx, input }) => {
+    const project = projectOf(ctx, input.projectId)
+    try {
+      // a screen with pictures of the layout pipeline carries the address of its thumbnail (the map shows it in place of the sketch)
+      const view = screensViewOf(await readDesignModel(project.path))
+      const thumbs = thumbnailsFor(input.projectId)
+      return { ...view, screens: view.screens.map((s) => (thumbs.has(s.key) ? { ...s, thumbnail: thumbs.get(s.key) } : s)) }
+    } catch (error) {
+      return storeError(error)
+    }
+  }),
+
+  /** One screen in full, with the journeys that pass through it and the components it uses (name and states). */
+  screen: publicProcedure.input(z.object({ projectId, key: z.string().min(1).max(300) }).strict()).query(async ({ ctx, input }) => {
+    const project = projectOf(ctx, input.projectId)
+    let loaded
+    try {
+      loaded = await readDesignModel(project.path)
+    } catch (error) {
+      return storeError(error)
+    }
+    const screen = loaded.screens.find((s) => s.key === input.key)
+    if (!screen) throw new TRPCError({ code: "NOT_FOUND", message: "No such screen" }) // i18n-ignore
+    const used = new Set(screen.regions.flatMap((r) => r.uses))
+    return {
+      screen,
+      journeys: loaded.journeys.filter((j) => j.steps.some((st) => st.ref === screen.key || st.ref.startsWith(`${screen.key}@`))).map((j) => ({ key: j.key, name: j.name ?? j.key.replace(/^journey:/, "") })),
+      components: loaded.components.filter((c) => used.has(c.key)).map((c) => ({ key: c.key, name: c.name ?? c.key.replace(/^component:/, ""), states: c.states.map((s) => s.id) })),
+    }
+  }),
+})

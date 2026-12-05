@@ -1,0 +1,52 @@
+/* The phone bottom sheet (PhoneSheet) and Radix menus rendered as sheets (usePhoneMenuSheet). Class names are unique to the
+   shell; the Radix overrides only match content that carries data-phone-menu, which is set on phone only. */
+.gora-ps-root { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.gora-ps-scrim { position: fixed; inset: 0; z-index: 69; background: hsl(0 0% 0% / .4); pointer-events: auto; animation: gora-ps-fade 180ms ease-out; }
+.gora-ps { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: flex; flex-direction: column; max-height: min(88dvh, calc(var(--gora-vvh, 100dvh) - 24px)); border-radius: var(--phone-radius-sheet, 20px) var(--phone-radius-sheet, 20px) 0 0; background: hsl(var(--background)); color: hsl(var(--foreground)); box-shadow: 0 -8px 40px hsl(0 0% 0% / .25); padding-bottom: var(--phone-safe-bottom, env(safe-area-inset-bottom, 0px)); pointer-events: auto; outline: none; transition: transform 200ms var(--ease-out, ease-out); animation: gora-ps-up 240ms var(--ease-out, ease-out); }
+.gora-ps-top { flex: none; touch-action: none; cursor: grab; }
+.gora-ps-grab { display: block; width: 36px; height: 5px; margin: 8px auto 4px; border-radius: 9999px; background: hsl(var(--foreground) / .18); }
+.gora-ps-head { display: flex; align-items: center; min-height: var(--phone-target, 44px); padding: 0 4px 0 20px; }
+.gora-ps-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 600; }
+.gora-ps-close { display: grid; place-items: center; width: var(--phone-target, 44px); height: var(--phone-target, 44px); border-radius: 12px; color: hsl(var(--muted-foreground)); }
+.gora-ps-body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 8px 12px; min-height: 0; }
+.gora-ps-body-flush { padding: 0 0 12px; }
+.gora-ps-heading { margin: 0; padding: 4px 20px 8px; font-size: 17px; font-weight: 600; }
+.gora-ps-empty { margin: 0; padding: 8px 20px 16px; font-size: var(--phone-meta-text, 13px); color: hsl(var(--muted-foreground)); }
+.gora-ps-meta { flex: none; font-size: var(--phone-meta-text, 13px); color: hsl(var(--muted-foreground)); }
+.gora-ps-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: var(--phone-row, 52px); padding: 0 16px; border-radius: 12px; font-size: var(--phone-body-text, 16px); text-align: left; color: hsl(var(--foreground)); -webkit-tap-highlight-color: transparent; }
+.gora-ps-row > svg { flex: none; color: hsl(var(--muted-foreground)); }
+.gora-ps-row-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gora-ps-row:active { background: hsl(var(--foreground) / .06); }
+.gora-ps-row[data-selected] { color: hsl(var(--primary)); }
+.gora-ps-row[data-danger] { color: hsl(var(--negative, 358 75% 59%)); }
+.gora-ps-row:disabled { opacity: .45; }
+@keyframes gora-ps-up { from { transform: translateY(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes gora-ps-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gora-ps, .gora-ps-scrim { animation: none; transition: none; } }
+
+/* Radix dropdown / context menus and popovers as bottom sheets (content carries data-phone-menu) */
+html[data-viewport="phone"] [data-radix-popper-content-wrapper]:has(> [data-phone-menu]) { position: fixed !important; inset: auto 0 0 0 !important; transform: none !important; min-width: 0 !important; width: 100% !important; z-index: 70 !important; }
+html[data-viewport="phone"] [data-phone-menu].gora-pm { width: 100%; max-width: 100%; max-height: min(78dvh, calc(var(--gora-vvh, 100dvh) - 24px)); overflow-y: auto; margin: 0; border-width: 1px 0 0; border-radius: var(--phone-radius-sheet, 20px) var(--phone-radius-sheet, 20px) 0 0; padding: 0 8px calc(8px + var(--phone-safe-bottom, 0px)); background: hsl(var(--background)); box-shadow: 0 -8px 40px hsl(0 0% 0% / .25); animation: gora-ps-up 240ms var(--ease-out, ease-out); }
+html[data-viewport="phone"] [data-phone-menu] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]) { min-height: var(--phone-row, 52px); padding: 0 16px; font-size: var(--phone-body-text, 16px); border-radius: 12px; }
+html[data-viewport="phone"] [data-phone-menu] [role="separator"] { margin: 6px 12px; }
+.gora-pm-top { position: sticky; top: 0; z-index: 1; margin: 0 -8px; background: hsl(var(--background)); touch-action: none; cursor: grab; }
+.gora-pm-scrim { pointer-events: none; z-index: 68; }
+
+/* Select as a sheet: the popper viewport is sized to the trigger on desktop; in a sheet it takes the rows' height */
+html[data-viewport="phone"] [data-phone-menu] [data-radix-select-viewport] { height: auto !important; max-height: none; padding: 0 0 4px; }
+html[data-viewport="phone"] [data-phone-menu] :is([role="option"]) { min-height: var(--phone-row, 52px); padding-left: 40px; padding-right: 16px; font-size: var(--phone-body-text, 16px); border-radius: 12px; }
+html[data-viewport="phone"] [data-phone-menu] :is([data-radix-select-scroll-up-button], [data-radix-select-scroll-down-button]) { display: none; }
+/* Popover content keeps its own padding; only the rows of a menu-like popover get the sheet row height */
+html[data-viewport="phone"] [data-phone-menu][data-popover] { padding-top: 0; padding-bottom: calc(8px + var(--phone-safe-bottom, 0px)); min-width: 0; }
+/* A submenu opens inline under its trigger instead of as a flyout that would run off a 390px screen */
+html[data-viewport="phone"] [role="menu"] [data-radix-popper-content-wrapper] { position: static !important; transform: none !important; min-width: 0 !important; width: 100% !important; }
+html[data-viewport="phone"] [role="menu"] [role="menu"] { position: static; width: 100%; max-height: none; box-shadow: none; border: 0; border-left: 2px solid hsl(var(--border)); border-radius: 0; margin: 0 0 4px 20px; width: calc(100% - 20px); padding: 0; background: transparent; }
+
+/* Dialog / AlertDialog: pinned to the bottom edge as a sheet (the content carries data-phone-dialog on phone only) */
+html[data-viewport="phone"] [data-phone-dialog] { position: fixed !important; inset: auto 0 0 0 !important; transform: none !important; translate: none !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; max-height: min(92dvh, calc(var(--gora-vvh, 100dvh) - 16px)) !important; overflow-y: auto; margin: 0 !important; border-width: 1px 0 0 !important; border-radius: var(--phone-radius-sheet, 20px) var(--phone-radius-sheet, 20px) 0 0 !important; padding-top: 28px; padding-bottom: calc(16px + var(--phone-safe-bottom, 0px)); box-shadow: 0 -8px 40px hsl(0 0% 0% / .25) !important; --tw-ring-shadow: 0 0 #0000 !important; z-index: 71; animation: gora-ps-up 240ms var(--ease-out, ease-out) !important; }
+html[data-viewport="phone"] [data-phone-dialog] > .gora-pm-top { position: absolute; top: 0; left: 0; right: 0; margin: 0; }
+html[data-viewport="phone"] [data-phone-dialog] > button[class*="absolute"] { top: 4px !important; right: 4px !important; width: var(--phone-target, 44px) !important; height: var(--phone-target, 44px) !important; z-index: 2; }
+html[data-viewport="phone"] [data-phone-dialog] > button[class*="absolute"] svg { width: 20px; height: 20px; }
+html[data-viewport="phone"] [data-phone-dialog] :is(button, [role="button"]):not([class*="absolute"]) { min-height: var(--phone-target, 44px); }
+html[data-viewport="phone"] [data-phone-dialog] :is(input, textarea, select) { min-height: var(--phone-target, 44px); }
+html[data-viewport="phone"] [data-phone-dialog] [class*="justify-end"][class*="gap-"]:has(> button) { flex-wrap: wrap; }

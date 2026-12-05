@@ -1,0 +1,115 @@
+/*
+ * The dock's free layout wears Gora's tokens, not a dockview theme: graphite surface, hairline rules (8%), the strip
+ * of the old dock (40 px, text tabs with a foreground underline). Blue is only for the moment of a drag: the drop
+ * target. The variables are dockview's own; nothing here draws a shadow, a gradient or a glow.
+ */
+.gora-dock {
+  --dv-group-view-background-color: hsl(var(--tl-background));
+  --dv-tabs-and-actions-container-background-color: hsl(var(--tl-background));
+  --dv-tabs-and-actions-container-height: 40px;
+  --dv-tabs-and-actions-container-font-size: 13px;
+  --dv-activegroup-visiblepanel-tab-background-color: transparent;
+  --dv-activegroup-hiddenpanel-tab-background-color: transparent;
+  --dv-inactivegroup-visiblepanel-tab-background-color: transparent;
+  --dv-inactivegroup-hiddenpanel-tab-background-color: transparent;
+  --dv-tab-divider-color: transparent;
+  --dv-activegroup-visiblepanel-tab-color: hsl(var(--foreground));
+  --dv-activegroup-hiddenpanel-tab-color: hsl(var(--muted-foreground));
+  --dv-inactivegroup-visiblepanel-tab-color: hsl(var(--foreground));
+  --dv-inactivegroup-hiddenpanel-tab-color: hsl(var(--muted-foreground));
+  --dv-separator-border: hsl(var(--foreground) / 0.08);
+  --dv-sash-color: transparent;
+  --dv-active-sash-color: hsl(var(--foreground) / 0.12);
+  --dv-active-sash-transition-duration: 0s;
+  --dv-active-sash-transition-delay: 0s;
+  --dv-drag-over-background-color: hsl(var(--primary) / 0.06);
+  --dv-drag-over-border-color: hsl(var(--primary));
+  --dv-edge-dock-indicator-color: hsl(var(--primary));
+  --dv-icon-hover-background-color: hsl(var(--foreground) / 0.06);
+  --dv-border-radius: 0px;
+  --dv-tab-border-radius: 0px;
+  --dv-tab-margin: 0;
+  --dv-overlay-z-index: 20;
+  --dv-tab-font-size: inherit;
+  --dv-spacing-padding: 0px;
+  --dv-sash-border-radius: 0px;
+  --dv-dropdown-border-radius: 0px;
+  --dv-tabs-container-scrollbar-color: hsl(var(--foreground) / 0.3);
+  color: hsl(var(--foreground));
+}
+
+/*
+ * A closed or suspended dock stays mounted (rule 15) but out of sight. `visibility: hidden` on the frame is not enough:
+ * dockview gives its own views `visibility: visible`, which wins over the inherited value and paints the groups over
+ * the chat. Every descendant is hidden explicitly.
+ */
+[data-dock-frame][data-hidden] *,
+[data-dock-frame][data-hidden] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Tab strip: the rule under it, like the old dock's header */
+.gora-dock .dv-tabs-and-actions-container {
+  border-bottom: 1px solid hsl(var(--foreground) / 0.08);
+}
+
+/* A tab is an icon button, the active one a soft pill with its label (drawn by the tab component); the strip's own hairline stays */
+.gora-dock .dv-tab {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  cursor: grab;
+}
+.gora-dock .dv-tab:active {
+  cursor: grabbing;
+}
+/*
+ * The strip is as wide as its tabs and shrinks when they do not fit, so the «+» (the group's left actions) sits right
+ * after the last tab and the empty rest of the header is dockview's void (the drag handle of the group). It never
+ * scrolls, so a click cannot move the tabs. The ones that do not fit are hidden by the engine and listed in its «˅» menu.
+ */
+.gora-dock .dv-scrollable {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.gora-dock .dv-tabs-container {
+  gap: 2px;
+  overflow: clip;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+/* While a tab is dragged the content overlay steps aside: dockview draws the drop targets under it */
+[data-dock-dragging] [data-dock-overlay-layer] > * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* A menu or dialog is open over the dock: the preview webview is a native layer, so it steps aside instead of painting above */
+[data-occluded] [data-dock-overlay-layer] webview {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+[data-occluded] [data-dock-overlay-layer] > * {
+  pointer-events: none !important;
+}
+
+/* The «+» after the tabs is centred in the strip like the tabs are */
+.gora-dock .dv-left-actions-container {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+/* dockview wraps the tab in a block of its own: centre the tab in the strip through it */
+.gora-dock .dv-tab > .dv-react-part {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* 8 px inside the dock's edges: the first tab sits 8 px from the divider, the last action 8 px from the right edge (the chat header across the divider has the same 8 px) */
+.gora-dock .dv-tabs-and-actions-container {
+  padding-left: 8px;
+  padding-right: 8px;
+}

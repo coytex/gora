@@ -1,0 +1,100 @@
+[
+  {
+    "id": "token-1rgvnd9",
+    "name": "--bg",
+    "values": {
+      "dark": "#0b0b0c",
+      "default": "#fafafa"
+    },
+    "source": {
+      "file": "styles/globals.css",
+      "line": 2
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-1arl0nl",
+    "name": "--fg",
+    "values": {
+      "dark": "#f0f0f0",
+      "default": "#101010"
+    },
+    "source": {
+      "file": "styles/globals.css",
+      "line": 3
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-b40gjz",
+    "name": "theme.extend.borderRadius.card",
+    "values": {
+      "default": "12px"
+    },
+    "source": {
+      "file": "tailwind.config.js",
+      "line": 11
+    },
+    "kind": "radius"
+  },
+  {
+    "id": "token-1dnn808",
+    "name": "theme.extend.colors.brand",
+    "values": {
+      "default": "#0034ff"
+    },
+    "source": {
+      "file": "tailwind.config.js",
+      "line": 7
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-11pgk92",
+    "name": "theme.extend.colors.ink.500",
+    "values": {
+      "default": "#222222"
+    },
+    "source": {
+      "file": "tailwind.config.js",
+      "line": 8
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-1irm6iy",
+    "name": "theme.extend.colors.ink.900",
+    "values": {
+      "default": "#000000"
+    },
+    "source": {
+      "file": "tailwind.config.js",
+      "line": 8
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-lnzqou",
+    "name": "theme.extend.fontFamily.display",
+    "values": {
+      "default": "Fraunces, serif"
+    },
+    "source": {
+      "file": "tailwind.config.js",
+      "line": 13
+    },
+    "kind": "font"
+  },
+  {
+    "id": "token-osapqn",
+    "name": "theme.extend.spacing.gutter",
+    "values": {
+      "default": "24px"
+    },
+    "source": {
+      "file": "tailwind.config.js",
+      "line": 12
+    },
+    "kind": "space"
+  }
+]

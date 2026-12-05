@@ -1,0 +1,234 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- 2.0.0-beta.39 auto-update: PackageInstaller sessions and the «Установка неизвестных приложений» page. -->
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+  <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+  <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+  <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <uses-permission android:name="android.permission.READ_CONTACTS" />
+  <uses-permission android:name="android.permission.CALL_PHONE" />
+  <uses-permission android:name="android.permission.SEND_SMS" />
+  <uses-permission android:name="android.permission.READ_CALENDAR" />
+  <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+  <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+  <queries>
+    <!-- 2.0.0-beta.8 device actions: intents/packages the assistant resolves before starting them. -->
+    <intent><action android:name="android.intent.action.DELETE_ALARM" /></intent>
+    <intent><action android:name="android.intent.action.DISMISS_TIMER" /></intent>
+    <intent><action android:name="android.intent.action.INSERT" /><data android:mimeType="vnd.android.cursor.dir/event" /></intent>
+    <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
+    <intent><action android:name="android.media.action.VIDEO_CAPTURE" /></intent>
+    <intent><action android:name="android.intent.action.SENDTO" /><data android:scheme="mailto" /></intent>
+    <intent><action android:name="android.intent.action.SENDTO" /><data android:scheme="smsto" /></intent>
+    <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="tel" /></intent>
+    <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="geo" /></intent>
+    <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="google.navigation" /></intent>
+    <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="yandexmaps" /></intent>
+    <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="tg" /></intent>
+    <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="viber" /></intent>
+    <intent><action android:name="android.intent.action.SEND" /><data android:mimeType="text/plain" /></intent>
+    <intent><action android:name="android.settings.WIFI_SETTINGS" /></intent>
+    <intent><action android:name="android.settings.NOTIFICATION_SETTINGS" /></intent>
+    <intent><action android:name="android.settings.panel.action.INTERNET_CONNECTIVITY" /></intent>
+    <intent><action android:name="android.settings.panel.action.VOLUME" /></intent>
+    <package android:name="org.telegram.messenger" />
+    <package android:name="org.telegram.messenger.web" />
+    <package android:name="org.telegram.plus" />
+    <package android:name="org.thunderdog.challegram" />
+    <package android:name="com.whatsapp" />
+    <package android:name="com.whatsapp.w4b" />
+    <package android:name="com.viber.voip" />
+    <package android:name="com.google.android.apps.maps" />
+    <package android:name="ru.yandex.yandexmaps" />
+    <package android:name="ru.yandex.yandexnavi" />
+    <intent><action android:name="android.speech.RecognitionService" /></intent>
+    <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+    <intent><action android:name="android.intent.action.SET_ALARM" /></intent>
+    <intent><action android:name="android.intent.action.SET_TIMER" /></intent>
+    <intent><action android:name="android.intent.action.DISMISS_ALARM" /></intent>
+    <intent><action android:name="android.intent.action.SHOW_ALARMS" /></intent>
+    <intent><action android:name="android.media.action.STILL_IMAGE_CAMERA" /></intent>
+    <intent><action android:name="android.settings.SETTINGS" /></intent>
+    <intent><action android:name="android.intent.action.DIAL" /></intent>
+    <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_BROWSER" /></intent>
+    <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_CALENDAR" /></intent>
+    <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_CONTACTS" /></intent>
+    <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_MESSAGING" /></intent>
+    <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_EMAIL" /></intent>
+    <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_GALLERY" /></intent>
+    <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_MAPS" /></intent>
+    <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_MUSIC" /></intent>
+    <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_CALCULATOR" /></intent>
+    <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_FILES" /></intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW" />
+      <category android:name="android.intent.category.BROWSABLE" />
+      <data android:scheme="https" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW" />
+      <category android:name="android.intent.category.BROWSABLE" />
+      <data android:scheme="http" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+  </queries>
+  <application
+    android:name=".MainApplication"
+    android:label="@string/app_name"
+    android:icon="@mipmap/ic_launcher"
+    android:roundIcon="@mipmap/ic_launcher_round"
+    android:theme="@style/AppTheme"
+    android:allowBackup="false"
+    android:enableOnBackInvokedCallback="false"
+    android:fullBackupContent="@xml/backup_rules"
+    android:dataExtractionRules="@xml/data_extraction_rules"
+    android:usesCleartextTraffic="false"
+    android:networkSecurityConfig="@xml/network_security_config"
+    android:supportsRtl="true">
+    <!-- 2.0.0-beta.42 UnifiedPush: the connector binds this service when the distributor app delivers an event. -->
+    <service android:name=".native.push.GoraPushService" android:exported="false">
+      <intent-filter><action android:name="org.unifiedpush.android.connector.PUSH_EVENT" /></intent-filter>
+    </service>
+    <activity android:name=".MainActivity" android:label="@string/app_name" android:exported="true"
+      android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+      android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+    <!-- 2.0.0-beta.2: the assistant overlay. Own task, not in recents, translucent: it opens over the current app. -->
+    <activity android:name=".AssistantActivity" android:exported="true" android:theme="@style/AssistantTheme"
+      android:taskAffinity="com.gora.mobile.assistant" android:excludeFromRecents="true" android:launchMode="singleTask"
+      android:windowSoftInputMode="adjustResize" android:resizeableActivity="true"
+      android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.ASSIST" />
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
+    </activity>
+    <!-- «Отправить в Гору»: share-sheet target for files (own task, translucent, not in recents). -->
+    <activity android:name=".ShareActivity" android:label="Отправить в Гору" android:exported="true" android:theme="@style/AssistantTheme"
+      android:taskAffinity="com.gora.mobile.share" android:excludeFromRecents="true" android:launchMode="singleTask"
+      android:windowSoftInputMode="adjustResize" android:resizeableActivity="true"
+      android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="*/*" />
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.SEND_MULTIPLE" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="*/*" />
+      </intent-filter>
+    </activity>
+    <!-- 2.0.0-beta.5: exact local notifications for reminders/calendar alerts. -->
+    <receiver android:name=".update.UpdateInstallReceiver" android:exported="false" />
+    <receiver android:name=".native.ReminderAlarmReceiver" android:exported="false" />
+    <receiver android:name=".native.ReminderActionReceiver" android:exported="false" />
+    <!-- 2.0.0-beta.41 «Что ждёт вас»: Принять / Отклонить / Ответить from a notification, and the end-of-quiet-hours wake-up. -->
+    <receiver android:name=".native.waiting.WaitingActionReceiver" android:exported="false" />
+    <receiver android:name=".native.waiting.WaitingAlarmReceiver" android:exported="false" />
+    <receiver android:name=".native.BootReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.intent.action.TIME_SET" />
+        <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+        <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+      </intent-filter>
+    </receiver>
+    <!-- «Синхронизировать напоминания с телефоном»: periodic + calendar-change jobs (calendarsync/CalendarSyncJobService.kt). -->
+    <service android:name=".native.calendarsync.CalendarSyncJobService" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+    <!-- 2.0.0-beta.8: «Доступ к уведомлениям» — an in-memory ring of recent notifications for the assistant (notifications.recent). Off until the owner enables it. -->
+    <service android:name=".native.GoraNotificationListener" android:exported="true" android:label="@string/app_name"
+      android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+      <intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter>
+    </service>
+    <service android:name=".native.UploadService" android:exported="false" android:foregroundServiceType="dataSync" />
+    <!-- 2.0.0-beta.23 in-app audio: Media3 session service (media notification, lock screen, Bluetooth/headset controls). A-02: not exported; the notification and system controls reach the session through its token, and onConnect refuses foreign apps anyway. -->
+    <service android:name=".native.media.PlaybackService" android:exported="false" android:foregroundServiceType="mediaPlayback">
+      <intent-filter><action android:name="androidx.media3.session.MediaSessionService" /></intent-filter>
+    </service>
+    <activity android:name=".native.media.VideoActivity" android:exported="false" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+      android:supportsPictureInPicture="true" android:resizeableActivity="true" android:launchMode="singleTask"
+      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
+    <!-- 2.0.0-beta.7: keeps the process (and the SSH tunnel) alive while the session is unlocked, so returning to the app needs no PIN. -->
+    <service android:name=".native.SessionKeepAliveService" android:exported="false" android:foregroundServiceType="specialUse">
+      <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Keeps the owner's SSH tunnel to their own server open while the app is in use" />
+    </service>
+    <!-- 2.0.0-beta.8: wake phrase («Окей, Гора»): offline Vosk in a microphone foreground service; started only with the app visible. -->
+    <service android:name=".native.WakeWordService" android:exported="false" android:foregroundServiceType="microphone" />
+    <receiver android:name=".native.WakeBootReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+      </intent-filter>
+    </receiver>
+    <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files" android:exported="false" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+    </provider>
+    <!-- Pairing QR scanner (zxing-android-embedded): portrait like the rest of the app instead of the library's landscape default. -->
+    <activity android:name="com.journeyapps.barcodescanner.CaptureActivity" android:screenOrientation="portrait"
+      android:stateNotNeeded="true" tools:replace="android:screenOrientation" />
+    <receiver android:name=".assistant.AssistPrewarmReceiver" android:exported="false">
+      <intent-filter><action android:name="com.gora.mobile.action.ASSIST_PREWARM"/></intent-filter>
+    </receiver>
+    <service android:name=".assistant.GoraVoiceInteractionService" android:process=":voice"
+      android:exported="true" android:permission="android.permission.BIND_VOICE_INTERACTION">
+      <intent-filter><action android:name="android.service.voice.VoiceInteractionService" /></intent-filter>
+      <meta-data android:name="android.voice_interaction" android:resource="@xml/voice_interaction_service" />
+    </service>
+    <service android:name=".assistant.GoraVoiceSessionService" android:process=":assistant"
+      android:exported="true" android:permission="android.permission.BIND_VOICE_INTERACTION" />
+    <service android:name=".assistant.GoraRecognitionService"
+      android:exported="true" android:permission="android.permission.BIND_SPEECH_RECOGNITION_SERVICE">
+      <intent-filter><action android:name="android.speech.RecognitionService" /></intent-filter>
+    </service>
+    <!-- Home-screen widgets (widgets/*.kt): render the local cache only; taps go to the non-exported receiver / trampoline below. -->
+    <receiver android:name=".widgets.RunsWidget" android:exported="true" android:label="@string/widget_runs_label">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_runs_info" />
+    </receiver>
+    <receiver android:name=".widgets.TodayWidget" android:exported="true" android:label="@string/widget_today_label">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_today_info" />
+    </receiver>
+    <receiver android:name=".widgets.MicWidget" android:exported="true" android:label="@string/widget_mic_label">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_mic_info" />
+    </receiver>
+    <receiver android:name=".widgets.AssistBarWidget" android:exported="true" android:label="@string/widget_bar_label">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bar_info" />
+    </receiver>
+    <receiver android:name=".widgets.RemindersWidget" android:exported="true" android:label="@string/widget_reminders_label">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_reminders_info" />
+    </receiver>
+    <receiver android:name=".widgets.NoteWidget" android:exported="true" android:label="@string/widget_note_label">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_note_info" />
+    </receiver>
+    <receiver android:name=".widgets.WidgetActionReceiver" android:exported="false" />
+    <activity android:name=".widgets.WidgetLaunchActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay"
+      android:taskAffinity="" android:excludeFromRecents="true" android:noHistory="true" android:launchMode="standard" />
+  </application>
+</manifest>

@@ -1,0 +1,80 @@
+/** English strings of the phone area «home-chats». */
+import type { Messages } from "../../index"
+import type { phoneHome as ru } from "../ru/phoneHome"
+
+export const phoneHome: Messages<typeof ru> = {
+  yesterday: "yesterday",
+  avatar: "Me",
+  searchLabel: "Search",
+  profile: "Settings",
+  home: {
+    askPlaceholder: "Ask Gora",
+    send: "Send",
+    mic: "Dictate",
+    micStop: "Stop recording",
+    today: "Today",
+    add: "Add",
+    empty: "Nothing planned for today",
+    until: "until {time}",
+    overdue: "overdue",
+    allDay: "all day",
+    waitsLink: {
+      one: "{count} task waits for your decision",
+      other: "{count} tasks wait for your decision",
+    },
+    doneTask: "Mark as done",
+    reopenTask: "Reopen",
+    reminderDone: "Complete reminder",
+    habitDone: "Check habit",
+    transcribeFailed: "Could not transcribe the speech",
+    recordFailed: "Could not start recording",
+    noSpeech: "No speech recognised",
+  },
+  chats: {
+    title: "Chats",
+    newChat: "New chat",
+    gora: "Gora",
+    goraSub: "Personal assistant",
+    projects: "Projects",
+    newProject: "New project",
+    recent: "Recent chats",
+    working: {
+      one: "{count} working",
+      other: "{count} working",
+    },
+    waiting: {
+      one: "{count} waits for a reply",
+      other: "{count} wait for a reply",
+    },
+    chatCount: {
+      one: "{count} chat",
+      other: "{count} chats",
+    },
+    taskCount: {
+      one: "{count} task",
+      other: "{count} tasks",
+    },
+    noTasks: "no tasks",
+    untitled: "New chat",
+    mainChat: "Main chat",
+    needsAnswer: "Waits for a reply",
+    loadFailed: "Could not load projects",
+    retry: "Retry",
+    emptyProjects: "No projects yet",
+    newSheet: {
+      title: "New chat",
+      gora: "Ask Gora",
+      inProject: "In a project",
+      project: "New project",
+    },
+  },
+  search: {
+    today: "Today",
+    files: "Files",
+    placeholder: "Search Gora",
+    clear: "Clear",
+    cancel: "Cancel",
+    empty: "Nothing found",
+    recent: "Recent",
+  },
+}

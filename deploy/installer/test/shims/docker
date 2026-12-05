@@ -1,0 +1,37 @@
+#!/bin/bash
+# Minimal stand-in for the docker CLI inside the test container. Records calls; never runs a container.
+LOG=/var/log/shim-docker.log; STATE=/var/lib/shim
+echo "docker $*" >> "$LOG"
+case "$1" in
+  version) exit 0;;
+  ps) [ -f "$STATE/container" ] && echo gora-server; exit 0;;
+  image) [ -f "$STATE/image" ] && exit 0 || exit 1;;
+  pull) echo "no registry in the test" >&2; exit 1;;
+  load) cat "$3" > /dev/null 2>&1; echo "loaded" > "$STATE/image"; exit 0;;
+  rm) rm -f "$STATE/container"; pkill -f 'python3 -' 2>/dev/null; exit 0;;
+  restart) exit 0;;
+  compose)
+    shift
+    envfile=""; composefile=""; action=""
+    while [ $# -gt 0 ]; do case "$1" in --env-file) envfile="$2"; shift;; -f) composefile="$2"; shift;; up|down) action="$1";; esac; shift; done
+    if [ "$action" = down ]; then rm -f "$STATE/container"; pkill -f 'python3 -' 2>/dev/null; exit 0; fi
+    [ -s "$composefile" ] && [ -s "$envfile" ] || { echo "compose or env file missing" >&2; exit 1; }
+    grep -q '^GORA_IMAGE=' "$envfile" && grep -q '^GORA_UID=' "$envfile" && grep -q '^GORA_PAIR_INTERNAL_SECRET=' "$envfile" || { echo "env file incomplete" >&2; exit 1; }
+    [ "$(stat -c %a "$envfile")" = 600 ] || { echo "env file is not 0600" >&2; exit 1; }
+    uid="$(grep '^GORA_UID=' "$envfile" | cut -d= -f2)"
+    mkdir -p /srv/gora/profile
+    head -c 18 /dev/urandom | base64 | tr -d '=+/' > /srv/gora/profile/bootstrap-code
+    chown "$uid" /srv/gora/profile/bootstrap-code; chmod 600 /srv/gora/profile/bootstrap-code
+    touch "$STATE/container"
+    nohup setsid python3 - <<'PY' >/dev/null 2>&1 &
+# gora-shim-health
+import http.server
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200); self.end_headers(); self.wfile.write(b'{"ok":true}')
+    def log_message(self, *a): pass
+http.server.HTTPServer(("127.0.0.1", 4820), H).serve_forever()
+PY
+    exit 0;;
+esac
+exit 0

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "token-1fjnvql",
+    "name": "--color-bg",
+    "values": {
+      "dark": "#0b0b0c",
+      "default": "#ffffff"
+    },
+    "source": {
+      "file": "src/index.css",
+      "line": 5
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-mrtn3c",
+    "name": "--color-primary",
+    "values": {
+      "default": "oklch(0.55 0.22 264)"
+    },
+    "source": {
+      "file": "src/index.css",
+      "line": 4
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-1obvhgy",
+    "name": "--font-display",
+    "values": {
+      "default": "\"Inter\", sans-serif"
+    },
+    "source": {
+      "file": "src/index.css",
+      "line": 6
+    },
+    "kind": "font"
+  },
+  {
+    "id": "token-1mqmgw",
+    "name": "--radius-lg",
+    "values": {
+      "default": "12px"
+    },
+    "source": {
+      "file": "src/index.css",
+      "line": 7
+    },
+    "kind": "radius"
+  },
+  {
+    "id": "token-j6ongy",
+    "name": "--sidebar",
+    "values": {
+      "dark": "#18181b",
+      "default": "#f4f4f5"
+    },
+    "source": {
+      "file": "src/index.css",
+      "line": 13
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-1mcpoxp",
+    "name": "--text-lg",
+    "values": {
+      "default": "18px"
+    },
+    "source": {
+      "file": "src/index.css",
+      "line": 8
+    },
+    "kind": "other"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "gora-server",
+  "version": "0.0.78",
+  "private": true,
+  "description": "Runtime dependencies of the headless Gora server (everything else is bundled into server.cjs). Versions match the desktop's package-lock.json resolutions (the installer actually in use), so the native better-sqlite3 ABI is the same on the Mac and in the image.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@agentclientprotocol/codex-acp": "2.2.2",
+    "@anthropic-ai/claude-agent-sdk": "0.2.45",
+    "@openai/codex": "0.160.1",
+    "better-sqlite3": "12.11.1",
+    "node-pty": "1.1.0",
+    "ws": "8.22.0"
+  }
+}

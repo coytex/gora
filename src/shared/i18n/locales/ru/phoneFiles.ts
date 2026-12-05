@@ -1,0 +1,21 @@
+/** Russian (source) strings of the phone area «files» (features/mobile-shell/phone, docs/PHONE-SHELL.md). Owned by that area alone. */
+export const phoneFiles = {
+  title: "Файлы",
+  back: "Назад",
+  add: "Добавить",
+  places: "Места",
+  path: "Путь",
+  folder: "Папка",
+  selected: "{count} выбрано",
+  rowMenu: "Действия: {name}",
+  viewAndSort: "Вид и сортировка",
+  viewTitle: "Вид",
+  viewList: "Список",
+  viewTiles: "Плитки",
+  sortBy: { name: "по имени", mtime: "по дате", size: "по размеру", kind: "по типу" },
+  uploadFiles: "Загрузить файлы",
+  uploadFolder: "Загрузить папку",
+  searchHere: "Искать в папке",
+  emptyHint: "Нажмите «+», чтобы загрузить файлы или создать папку.",
+  closeViewer: "Закрыть",
+}

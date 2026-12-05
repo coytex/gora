@@ -1,0 +1,20 @@
+/** The few glyphs the editor needs that the shared set does not have, drawn on the same grid (24px, stroke 1.75) with the same factory. */
+import { createGoraIcon } from "../../../../icons/gora/create-icon"
+
+export const AlignLeftGlyph = createGoraIcon("CanvasAlignLeft", <><path d="M4 4v16" /><rect x="8" y="6" width="12" height="4" rx="1" /><rect x="8" y="14" width="7" height="4" rx="1" /></>)
+export const AlignHCenterGlyph = createGoraIcon("CanvasAlignHCenter", <><path d="M12 3v18" /><rect x="5" y="6" width="14" height="4" rx="1" /><rect x="8" y="14" width="8" height="4" rx="1" /></>)
+export const AlignRightGlyph = createGoraIcon("CanvasAlignRight", <><path d="M20 4v16" /><rect x="4" y="6" width="12" height="4" rx="1" /><rect x="9" y="14" width="7" height="4" rx="1" /></>)
+export const AlignTopGlyph = createGoraIcon("CanvasAlignTop", <><path d="M4 4h16" /><rect x="6" y="8" width="4" height="12" rx="1" /><rect x="14" y="8" width="4" height="7" rx="1" /></>)
+export const AlignVCenterGlyph = createGoraIcon("CanvasAlignVCenter", <><path d="M3 12h18" /><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="8" width="4" height="8" rx="1" /></>)
+export const AlignBottomGlyph = createGoraIcon("CanvasAlignBottom", <><path d="M4 20h16" /><rect x="6" y="4" width="4" height="12" rx="1" /><rect x="14" y="9" width="4" height="7" rx="1" /></>)
+export const FrameGlyph = createGoraIcon("CanvasFrame", <><path d="M8 3v18M16 3v18M3 8h18M3 16h18" /></>)
+export const TextLeftGlyph = createGoraIcon("CanvasTextLeft", <path d="M4 6h16M4 10h10M4 14h16M4 18h10" />)
+export const TextCenterGlyph = createGoraIcon("CanvasTextCenter", <path d="M4 6h16M7 10h10M4 14h16M7 18h10" />)
+export const TextRightGlyph = createGoraIcon("CanvasTextRight", <path d="M4 6h16M10 10h10M4 14h16M10 18h10" />)
+export const RadiusGlyph = createGoraIcon("CanvasRadius", <path d="M5 20V12a7 7 0 0 1 7-7h8" />)
+export const LayoutRowGlyph = createGoraIcon("CanvasLayoutRow", <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M9 5v14M15 5v14" /></>)
+export const LayoutColumnGlyph = createGoraIcon("CanvasLayoutColumn", <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M3 15h18" /></>)
+export const HandGlyph = createGoraIcon("CanvasHand", <path d="M8 13V6a1.5 1.5 0 0 1 3 0v5m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.5-2L4 14a1.5 1.5 0 0 1 2.4-1.8L8 14" />)
+export const SizeFixedGlyph = createGoraIcon("CanvasSizeFixed", <><rect x="5" y="5" width="14" height="14" rx="2" /></>)
+export const SizeHugGlyph = createGoraIcon("CanvasSizeHug", <><path d="M3 12h6m-2.5-2.5L9 12l-2.5 2.5M21 12h-6m2.5-2.5L15 12l2.5 2.5" /><path d="M12 6v12" /></>)
+export const SizeFillGlyph = createGoraIcon("CanvasSizeFill", <><path d="M9 12H3m2.5-2.5L3 12l2.5 2.5M15 12h6m-2.5-2.5L21 12l-2.5 2.5" /><path d="M9 6v12M15 6v12" /></>)

@@ -1,0 +1,64 @@
+{
+  "routes": [
+    {
+      "id": "route-1jay7vy",
+      "app": "blog-site",
+      "route": "/",
+      "file": "pages/index.tsx",
+      "kind": "next-pages",
+      "confidence": "high",
+      "name": "Home"
+    },
+    {
+      "id": "route-10nvrjl",
+      "app": "blog-site",
+      "route": "/about",
+      "file": "pages/about.tsx",
+      "kind": "next-pages",
+      "confidence": "high",
+      "name": "About"
+    },
+    {
+      "id": "route-16oe9up",
+      "app": "blog-site",
+      "route": "/blog",
+      "file": "pages/blog/index.tsx",
+      "kind": "next-pages",
+      "confidence": "high",
+      "name": "Blog"
+    },
+    {
+      "id": "route-1uab49o",
+      "app": "blog-site",
+      "route": "/blog/:slug",
+      "file": "pages/blog/[slug].tsx",
+      "kind": "next-pages",
+      "confidence": "high",
+      "name": "Blog :slug"
+    },
+    {
+      "id": "route-529k3e",
+      "app": "blog-site",
+      "route": "/docs/:parts+",
+      "file": "pages/docs/[...parts].tsx",
+      "kind": "next-pages",
+      "confidence": "high",
+      "name": "Docs :parts+"
+    },
+    {
+      "id": "route-zgot5l",
+      "app": "blog-site",
+      "route": "/store/:path*",
+      "file": "pages/store/[[...path]].tsx",
+      "kind": "next-pages",
+      "confidence": "high",
+      "name": "Store :path*"
+    }
+  ],
+  "ignored": {
+    "parallel": 0,
+    "intercepting": 0,
+    "layouts": 0,
+    "handlers": 1
+  }
+}

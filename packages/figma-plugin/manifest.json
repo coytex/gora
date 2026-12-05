@@ -1,0 +1,21 @@
+{
+  "name": "Gora Export",
+  "id": "1587000000000000001",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": [
+      "http://127.0.0.1:47821",
+      "http://127.0.0.1:47822",
+      "http://127.0.0.1:47823",
+      "http://localhost:47821",
+      "http://localhost:47822",
+      "http://localhost:47823"
+    ],
+    "reasoning": "Gora Export only talks to the Gora desktop app running on this computer (loopback, one of three fixed ports), and only when you press the send button. Nothing leaves the machine."
+  }
+}

@@ -1,0 +1,24 @@
+title = "Gora public export"
+
+[extend]
+useDefault = true
+
+# Secret-redaction code is tested with fake secrets: allow them in test/fixture files only.
+# Anything outside these paths must be clean.
+[[allowlists]]
+description = "fake credentials in tests and fixtures"
+paths = [
+  '''(^|/)__tests__/''',
+  '''(^|/)__fixtures__/''',
+  '''\.test\.[a-z]+$''',
+  '''(^|/)src/test/''',
+  '''(^|/)preview/[^/]*fixtures?[^/]*\.[a-z]+$''',
+]
+
+[[allowlists]]
+description = "vendored minified terminal bundle"
+paths = ['''android/app/src/main/assets/terminal/xterm\.js$''']
+
+[[allowlists]]
+description = "plugin catalog (public marketplace data, high-entropy ids)"
+paths = ['''(^|/)plugin-catalog[^/]*\.json$''']

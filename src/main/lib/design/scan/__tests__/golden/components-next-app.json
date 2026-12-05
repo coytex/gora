@@ -1,0 +1,50 @@
+[
+  {
+    "id": "component-6gui7f",
+    "name": "Button",
+    "file": "components/ui/button.tsx",
+    "line": 16,
+    "usedBy": 3,
+    "variants": [
+      "variant:default",
+      "variant:destructive",
+      "variant:outline",
+      "size:sm",
+      "size:md",
+      "size:lg"
+    ],
+    "props": [
+      "variant",
+      "size",
+      "asChild"
+    ]
+  },
+  {
+    "id": "component-186sisn",
+    "name": "Card",
+    "file": "components/ui/card.tsx",
+    "line": 3,
+    "usedBy": 0
+  },
+  {
+    "id": "component-56tank",
+    "name": "CardHeader",
+    "file": "components/ui/card.tsx",
+    "line": 7,
+    "usedBy": 0,
+    "props": [
+      "title"
+    ]
+  },
+  {
+    "id": "component-14312bd",
+    "name": "OrderTable",
+    "file": "components/orders/order-table.tsx",
+    "line": 7,
+    "usedBy": 1,
+    "props": [
+      "orders",
+      "onSelect"
+    ]
+  }
+]

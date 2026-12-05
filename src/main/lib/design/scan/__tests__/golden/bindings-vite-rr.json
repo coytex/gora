@@ -1,0 +1,112 @@
+{
+  "bindings": [
+    {
+      "id": "binding-1mbmdfk",
+      "screen": "screen:vite-rr/home",
+      "endpoint": "endpoint:GET /api/stats",
+      "file": "src/pages/dashboard.tsx",
+      "line": 6,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "id": "binding-rto04a",
+      "screen": "screen:vite-rr/products",
+      "endpoint": "endpoint:GET /api/products",
+      "file": "src/pages/products.tsx",
+      "line": 4,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "id": "binding-17p0iqk",
+      "screen": "screen:vite-rr/products.id",
+      "endpoint": "endpoint:DELETE /api/products/{}",
+      "file": "src/pages/product-detail.tsx",
+      "line": 4,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "id": "binding-1ockfyi",
+      "screen": "screen:vite-rr/products.id",
+      "endpoint": "endpoint:GET /api/products/{}",
+      "file": "src/pages/product-detail.tsx",
+      "line": 5,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "id": "binding-5i74yz",
+      "screen": "screen:vite-rr/reports",
+      "endpoint": "endpoint:GET /api/reports",
+      "file": "src/pages/reports.tsx",
+      "line": 4,
+      "matched": 1,
+      "unmatched": 0
+    }
+  ],
+  "calls": [
+    {
+      "file": "src/pages/dashboard.tsx",
+      "line": 6,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/stats",
+      "endpoint": "endpoint:GET /api/stats",
+      "screen": "screen:vite-rr/home"
+    },
+    {
+      "file": "src/pages/products.tsx",
+      "line": 4,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/products",
+      "endpoint": "endpoint:GET /api/products",
+      "screen": "screen:vite-rr/products"
+    },
+    {
+      "file": "src/pages/product-detail.tsx",
+      "line": 4,
+      "method": "DELETE",
+      "callKey": "endpoint:DELETE /api/products/{}",
+      "endpoint": "endpoint:DELETE /api/products/{}",
+      "screen": "screen:vite-rr/products.id"
+    },
+    {
+      "file": "src/pages/product-detail.tsx",
+      "line": 5,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/products/{}",
+      "endpoint": "endpoint:GET /api/products/{}",
+      "screen": "screen:vite-rr/products.id"
+    },
+    {
+      "file": "src/pages/reports.tsx",
+      "line": 4,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/reports",
+      "endpoint": "endpoint:GET /api/reports",
+      "screen": "screen:vite-rr/reports"
+    }
+  ],
+  "totals": {
+    "total": 5,
+    "matched": 5,
+    "unmatched": 0
+  },
+  "files": {
+    "vite-rr:/": [
+      "src/pages/dashboard.tsx"
+    ],
+    "vite-rr:/products": [
+      "src/pages/products.tsx",
+      "src/components/ui/badge.tsx"
+    ],
+    "vite-rr:/products/:id": [
+      "src/pages/product-detail.tsx"
+    ],
+    "vite-rr:/reports": [
+      "src/pages/reports.tsx"
+    ]
+  },
+  "truncated": false
+}

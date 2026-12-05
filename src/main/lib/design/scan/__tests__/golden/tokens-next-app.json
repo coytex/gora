@@ -1,0 +1,113 @@
+[
+  {
+    "id": "token-1rxj9ld",
+    "name": "--accent",
+    "values": {
+      "dark": "oklch(0.7 0.18 264)",
+      "default": "oklch(0.55 0.22 264)"
+    },
+    "source": {
+      "file": "app/globals.css",
+      "line": 14
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-17l9bj7",
+    "name": "--background",
+    "values": {
+      "dark": "#0b0b0c",
+      "default": "#ffffff"
+    },
+    "source": {
+      "file": "app/globals.css",
+      "line": 12
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-178q5g6",
+    "name": "--color-brand",
+    "values": {
+      "default": "#0034ff"
+    },
+    "source": {
+      "file": "app/globals.css",
+      "line": 4
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-vb9188",
+    "name": "--color-surface",
+    "values": {
+      "default": "#ffffff"
+    },
+    "source": {
+      "file": "app/globals.css",
+      "line": 5
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-1c60t18",
+    "name": "--font-sans",
+    "values": {
+      "default": "\"Inter\", sans-serif"
+    },
+    "source": {
+      "file": "app/globals.css",
+      "line": 6
+    },
+    "kind": "font"
+  },
+  {
+    "id": "token-1euehby",
+    "name": "--foreground",
+    "values": {
+      "dark": "#f4f4f5",
+      "default": "#111111"
+    },
+    "source": {
+      "file": "app/globals.css",
+      "line": 13
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-1axn2a",
+    "name": "--muted",
+    "values": {
+      "dark": "#2a2a2e"
+    },
+    "source": {
+      "file": "app/globals.css",
+      "line": 25
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-jrfh6x",
+    "name": "--radius-md",
+    "values": {
+      "default": "8px"
+    },
+    "source": {
+      "file": "app/globals.css",
+      "line": 7
+    },
+    "kind": "radius"
+  },
+  {
+    "id": "token-84ejow",
+    "name": "--spacing-gutter",
+    "values": {
+      "default": "24px"
+    },
+    "source": {
+      "file": "app/globals.css",
+      "line": 8
+    },
+    "kind": "space"
+  }
+]

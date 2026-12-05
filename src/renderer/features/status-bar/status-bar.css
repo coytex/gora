@@ -1,0 +1,43 @@
+/*
+ * The status bar: a 28px strip of the stage under the panels, across the whole window. No background of its own, no
+ * strokes; 11px quiet text. The panels give it their bottom 8px gap, so the frame loses 20px of height, not 36.
+ * Only a limit close to its cap, a full heap and the server link carry colour.
+ */
+[data-dashboard-surface]:has(+ .gora-statusbar) { padding-bottom: 0; }
+.gora-statusbar { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 16px; height: 28px; padding: 0 18px; background: hsl(var(--stage)); color: hsl(var(--foreground) / .5); font-size: 11px; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; -webkit-app-region: no-drag; }
+.gora-sbar-side { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.gora-sbar-side[data-side="limits"] { flex: 0 1 auto; overflow: hidden; }
+.gora-sbar-side[data-side="system"] { flex: 0 0 auto; margin-left: auto; }
+.gora-sbar-side[data-stale] > :not([data-item="link"]):not([data-item="mac"]) { opacity: .5; }
+.gora-sbar-item { display: flex; flex-shrink: 0; align-items: center; gap: 6px; height: 20px; padding: 0 6px; border-radius: 6px; color: inherit; font: inherit; transition: color 120ms, background-color 120ms; }
+.gora-sbar-item:hover { color: hsl(var(--foreground) / .82); background: hsl(var(--foreground) / .07); }
+.gora-sbar-item:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
+.gora-sbar-item > svg { width: 12px; height: 12px; flex-shrink: 0; }
+.gora-sbar-item[data-item="refresh"] { padding: 0 5px; }
+.gora-sbar-item[data-busy] > svg { animation: spin 1s linear infinite; }
+/* Brand marks are drawn in the text colour: the bar stays one tone */
+.gora-sbar-brand { display: flex; align-items: center; justify-content: center; width: 12px; height: 12px; flex-shrink: 0; font-size: 12px; font-weight: 600; line-height: 1; }
+.gora-sbar-brand svg { width: 12px; height: 12px; }
+.gora-sbar-brand svg * { fill: currentColor; }
+.gora-sbar-meter { position: relative; width: 28px; height: 3px; flex-shrink: 0; overflow: hidden; border-radius: 2px; background: hsl(var(--foreground) / .14); }
+.gora-sbar-meter > span { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: hsl(var(--foreground) / .5); transition: width 300ms; }
+.gora-sbar-sep { opacity: .6; }
+[data-tone="warning"] > .gora-sbar-meter > span { background: hsl(var(--warning)); }
+[data-tone="critical"] > .gora-sbar-meter > span { background: hsl(var(--destructive)); }
+.gora-sbar-text [data-tone="warning"], .gora-sbar-item[data-item="memory"][data-tone="warning"], .gora-sbar-item[data-item="pids"][data-tone="warning"] { color: hsl(var(--warning)); }
+.gora-sbar-item[data-item="pids"][data-tone="critical"] { color: hsl(var(--destructive)); }
+.gora-sbar-text [data-tone="critical"] { color: hsl(var(--destructive)); }
+.gora-sbar-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 9999px; background: hsl(var(--foreground) / .35); }
+[data-link="connected"] > .gora-sbar-dot, [data-link="local"] > .gora-sbar-dot { background: hsl(var(--positive)); }
+[data-link="reconnecting"] > .gora-sbar-dot { background: hsl(var(--warning)); }
+[data-link="offline"] > .gora-sbar-dot { background: hsl(var(--destructive)); }
+/* «Mac · …»: the AI has access to this Mac. Amber dot; grey while the access is paused. Never dimmed with a stale server. */
+.gora-sbar-item[data-item="mac"] { color: hsl(var(--foreground) / .82); }
+.gora-sbar-item[data-item="mac"] > .gora-sbar-dot { background: hsl(var(--warning)); }
+.gora-sbar-item[data-item="mac"][data-paused] > .gora-sbar-dot { background: hsl(var(--foreground) / .35); }
+.gora-sbar-item[data-link="reconnecting"] { color: hsl(var(--warning)); }
+.gora-sbar-item[data-link="offline"] { color: hsl(var(--destructive)); }
+@media (prefers-reduced-motion: reduce) {
+  .gora-sbar-item[data-busy] > svg { animation: none; }
+  .gora-sbar-meter > span { transition: none; }
+}

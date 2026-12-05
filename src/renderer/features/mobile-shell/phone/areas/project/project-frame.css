@@ -1,0 +1,91 @@
+/*
+ * Project screen header and segment bodies (area «project», phone only). Everything hangs off data attributes or gora-pjf-/gora-pjb-
+ * classes that exist only inside the phone stage, so tablet and desktop never see these rules.
+ */
+.gora-pjf { display: flex; flex: none; flex-direction: column; gap: 6px; padding: 2px 8px 8px 2px; background: hsl(var(--background)); }
+.gora-pjf[data-folded] { gap: 0; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--border)); }
+.gora-pjf-row { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.gora-pjf-row[data-row="segments"] { padding-left: 6px; }
+.gora-pjf-btn { display: grid; place-items: center; flex: none; width: var(--phone-target, 44px); height: var(--phone-target, 44px); border-radius: 12px; color: hsl(var(--foreground)); -webkit-tap-highlight-color: transparent; }
+.gora-pjf-btn:last-child { color: hsl(var(--muted-foreground)); }
+.gora-pjf-btn:active { background: hsl(var(--foreground) / .06); }
+.gora-pjf-btn:focus-visible, .gora-pjf-seg:focus-visible, .gora-pjf-sub-btn:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
+.gora-pjf-avatar { display: block; flex: none; width: 36px; height: 36px; margin: 0 10px 0 2px; border-radius: 10px; overflow: hidden; background: hsl(var(--phone-soft, var(--muted))); }
+.gora-pjf-title { display: flex; flex: 1 1 0; flex-direction: column; justify-content: center; min-width: 0; }
+.gora-pjf-title h1 { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; line-height: 20px; font-weight: 650; letter-spacing: -0.005em; }
+.gora-pjf-sub { display: flex; align-items: center; gap: 3px; max-width: 100%; margin: 0; padding: 0; font-size: var(--phone-meta-text, 13px); line-height: 17px; color: hsl(var(--muted-foreground)); }
+.gora-pjf-sub > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gora-pjf-sub > svg { flex: none; }
+.gora-pjf-sub-btn { position: relative; min-height: 0; height: 20px; text-align: left; }
+.gora-pjf-sub-btn::before { content: ""; position: absolute; inset: -12px 0; }
+
+.gora-pjf-segs { display: flex; flex: 1 1 0; min-width: 0; align-items: center; gap: 2px; height: 46px; padding: 3px; border-radius: 14px; background: hsl(var(--phone-soft, var(--muted))); }
+.gora-pjf-seg { position: relative; flex: 1 1 0; min-width: 0; overflow: visible; height: 40px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 11px; color: hsl(var(--foreground) / .74); font-size: 14px; font-weight: 560; -webkit-tap-highlight-color: transparent; }
+.gora-pjf-seg[data-active] { flex: none; padding: 0 12px; background: hsl(var(--phone-card, var(--card))); color: hsl(var(--foreground)); box-shadow: 0 1px 2px hsl(0 0% 0% / .08), 0 0 0 .5px hsl(0 0% 0% / .06); }
+html.dark .gora-pjf-seg[data-active] { box-shadow: none; background: hsl(240 6% 17%); }
+.gora-pjf-seg-icon { position: relative; display: grid; place-items: center; }
+.gora-pjf-seg-label { white-space: nowrap; }
+.gora-pjf-badge { position: absolute; top: -7px; right: -9px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 9999px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground, 0 0% 100%)); font-size: 11px; line-height: 16px; font-weight: 650; font-style: normal; text-align: center; }
+
+/* ---------------------------------------------------------------- bodies */
+.gora-pjb { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; overflow: hidden; }
+.gora-pjb-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: calc(var(--phone-safe-bottom, 0px) + 16px); }
+.gora-pjb-panel { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
+.gora-pjb-panel > * { height: 100%; }
+.gora-pjb-note { margin: auto; max-width: 280px; padding: 24px; text-align: center; font-size: var(--phone-meta-text, 13px); line-height: 18px; color: hsl(var(--muted-foreground)); }
+.gora-pjb-note button { margin-top: 12px; min-height: var(--phone-target, 44px); padding: 0 18px; border-radius: 9999px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground, 0 0% 100%)); font-size: 15px; font-weight: 600; }
+
+.gora-pjb-group { margin: 0; padding: 18px 20px 6px; font-size: var(--phone-meta-text, 13px); font-weight: 560; color: hsl(var(--muted-foreground)); }
+.gora-pjb-group > span { font-weight: 450; opacity: .8; }
+.gora-pjb-row { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: var(--phone-row, 52px); padding: 0 16px; text-align: left; font-size: 17px; color: hsl(var(--foreground)); -webkit-tap-highlight-color: transparent; }
+.gora-pjb-row:active { background: hsl(var(--foreground) / .05); }
+.gora-pjb-row:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
+.gora-pjb-row > svg:first-child { flex: none; color: hsl(var(--muted-foreground)); }
+.gora-pjb-row-main { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gora-pjb-row-value { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; color: hsl(var(--muted-foreground)); }
+.gora-pjb-row-chev { flex: none; color: hsl(var(--muted-foreground)); opacity: .7; }
+.gora-pjb-row + .gora-pjb-row::before { content: ""; position: absolute; top: 0; right: 0; left: 54px; height: 1px; background: hsl(var(--border) / .7); }
+
+.gora-pjb-task { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 16px 8px 20px; text-align: left; -webkit-tap-highlight-color: transparent; }
+.gora-pjb-task:active { background: hsl(var(--foreground) / .05); }
+.gora-pjb-task-mark { flex: none; display: grid; place-items: center; width: 18px; height: 18px; color: hsl(var(--muted-foreground)); }
+.gora-pjb-task-mark[data-state="wait"] i { width: 8px; height: 8px; border-radius: 9999px; background: hsl(var(--warning, 30 90% 45%)); }
+.gora-pjb-task-mark[data-state="work"] i { width: 16px; height: 16px; border-radius: 9999px; border: 2px solid hsl(var(--primary) / .25); border-top-color: hsl(var(--primary)); animation: gora-pill-spin 900ms linear infinite; }
+.gora-pjb-task-mark[data-state="idle"] { color: hsl(var(--positive, 142 60% 38%)); }
+.gora-pjb-task-text { flex: 1 1 0; min-width: 0; }
+.gora-pjb-task-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; line-height: 22px; font-weight: 550; }
+.gora-pjb-task-meta { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--phone-meta-text, 13px); line-height: 18px; color: hsl(var(--muted-foreground)); }
+.gora-pjb-task-pill { flex: none; padding: 7px 14px; border-radius: 9999px; background: hsl(var(--warning, 30 90% 45%) / .14); color: hsl(var(--warning, 30 90% 40%)); font-size: 14px; font-weight: 650; }
+.gora-pjb-more { display: block; width: 100%; min-height: var(--phone-target, 44px); padding: 0 20px; text-align: left; font-size: 15px; color: hsl(var(--muted-foreground)); }
+@media (prefers-reduced-motion: reduce) { .gora-pjb-task-mark[data-state="work"] i { animation: none; } }
+
+/* sub-screen header of «Проект» (Файлы, Терминал...) */
+.gora-pjb-sub { display: flex; flex: none; align-items: center; gap: 2px; min-height: 48px; padding: 0 8px 0 2px; border-bottom: 1px solid hsl(var(--border)); }
+.gora-pjb-sub h2 { flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 650; }
+
+/* ---------------------------------------------------------------- Превью on a phone: the dock's toolbar and viewport row get 44px targets */
+html[data-viewport="phone"] .gora-pjb-panel [data-preview-toolbar].h-9 { height: 52px; gap: 2px; padding: 0 6px; }
+html[data-viewport="phone"] .gora-pjb-panel [data-preview-toolbar] > .flex.min-w-0 { margin: 0 2px; }
+html[data-viewport="phone"] .gora-pjb-panel [data-preview-toolbar] .rounded-sm.bg-muted\/60 { height: 38px; border-radius: 9999px; padding-left: 6px; }
+html[data-viewport="phone"] .gora-pjb-panel [data-preview-toolbar] input { height: 38px; font-size: 16px; }
+html[data-viewport="phone"] .gora-pjb-panel [data-testid="runner-trust-notice"], html[data-viewport="phone"] .gora-pjb-panel [data-testid="runner-start"] ~ p { max-width: 300px; font-size: 13px; line-height: 18px; }
+html[data-viewport="phone"] .gora-pjb-panel [data-preview-toolbar].h-9 button { min-width: 44px; min-height: 44px; }
+html[data-viewport="phone"] .gora-pjb-panel [data-viewport-bar] { height: 48px; gap: 8px; padding: 0 12px; }
+html[data-viewport="phone"] .gora-pjb-panel [data-viewport-bar] input { height: 36px; width: 60px; font-size: 16px; }
+html[data-viewport="phone"] .gora-pjb-panel [data-viewport-bar] button { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Файлы on a phone: the tree's rows are 44px targets (they are plain rows, not virtualised) */
+html[data-viewport="phone"] .gora-pjb-panel[data-panel="files"] [role="treeitem"] { height: 44px; font-size: 16px; }
+html[data-viewport="phone"] .gora-pjb-panel[data-panel="files"] .size-6 { width: 40px; height: 40px; }
+html[data-viewport="phone"] .gora-pjb-panel[data-panel="files"] .h-8.flex-shrink-0 { height: 44px; }
+html[data-viewport="phone"] .gora-pjb-panel [data-preview-toolbar].h-9 input { height: 36px; }
+
+/* The legacy chat title row (project switcher, chat icons) repeats the header above on a phone */
+html[data-viewport="phone"] body:has([data-phone-project-head]) .gora-drag-region.h-10.border-b.pl-5 { display: none; }
+
+/* «Задачи»: a quiet empty line and the «Новая задача агенту» bar at the bottom */
+.gora-pjb-empty { margin: 0; padding: 20px 20px 0; font-size: 15px; line-height: 21px; color: hsl(var(--muted-foreground)); }
+.gora-pjb-newtask { display: flex; flex: none; align-items: center; gap: 10px; min-height: 52px; margin: 8px 12px calc(var(--phone-safe-bottom, 0px) + 8px); padding: 0 18px; border-radius: 26px; border: 1px solid hsl(var(--phone-line, var(--border))); background: hsl(var(--phone-card, var(--card))); color: hsl(var(--muted-foreground)); font-size: 17px; text-align: left; -webkit-tap-highlight-color: transparent; }
+.gora-pjb-newtask > svg { flex: none; color: hsl(var(--foreground)); }
+
+html[data-viewport="phone"] .gora-pjb-panel [data-testid="runner-trust-notice"] button { display: inline-block; min-height: 0; min-width: 0; padding: 13px 8px; margin: -13px -8px; }

@@ -1,0 +1,6 @@
+<voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sessionService="com.gora.mobile.assistant.GoraVoiceSessionService"
+    android:recognitionService="com.gora.mobile.assistant.GoraRecognitionService"
+    android:settingsActivity="com.gora.mobile.MainActivity"
+    android:supportsAssist="true"
+    android:supportsLaunchVoiceAssistFromKeyguard="false" />

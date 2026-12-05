@@ -1,0 +1,538 @@
+{
+  "nodes": [
+    {
+      "key": "app:web",
+      "kind": "app",
+      "label": "@shop/web",
+      "group": "apps/web"
+    },
+    {
+      "key": "module:apps/api/src/services/cycle",
+      "kind": "module",
+      "label": "cycle",
+      "group": "apps/api/src/services",
+      "file": "apps/api/src/services/cycle.ts"
+    },
+    {
+      "key": "module:apps/api/src/services/auth",
+      "kind": "module",
+      "label": "auth",
+      "group": "apps/api/src/services",
+      "file": "apps/api/src/services/auth.ts"
+    },
+    {
+      "key": "module:apps/api/src/services/products",
+      "kind": "module",
+      "label": "products",
+      "group": "apps/api/src/services",
+      "file": "apps/api/src/services/products.ts"
+    },
+    {
+      "key": "module:apps/api/src/services/orders",
+      "kind": "module",
+      "label": "orders",
+      "group": "apps/api/src/services",
+      "file": "apps/api/src/services/orders.ts"
+    },
+    {
+      "key": "module:apps/api/src/services/payments",
+      "kind": "module",
+      "label": "payments",
+      "group": "apps/api/src/services",
+      "file": "apps/api/src/services/payments.ts"
+    },
+    {
+      "key": "endpoint:GET /api/v1/health",
+      "kind": "endpoint",
+      "label": "GET /api/v1/health",
+      "group": "health"
+    },
+    {
+      "key": "endpoint:POST /api/v1/auth/login",
+      "kind": "endpoint",
+      "label": "POST /api/v1/auth/login",
+      "group": "auth"
+    },
+    {
+      "key": "table:users",
+      "kind": "table",
+      "label": "users",
+      "group": "users"
+    },
+    {
+      "key": "endpoint:GET /api/v1/products",
+      "kind": "endpoint",
+      "label": "GET /api/v1/products",
+      "group": "products"
+    },
+    {
+      "key": "table:products",
+      "kind": "table",
+      "label": "products",
+      "group": "products"
+    },
+    {
+      "key": "endpoint:GET /api/v1/products/{}",
+      "kind": "endpoint",
+      "label": "GET /api/v1/products/{id}",
+      "group": "products"
+    },
+    {
+      "key": "endpoint:POST /api/v1/products",
+      "kind": "endpoint",
+      "label": "POST /api/v1/products",
+      "group": "products"
+    },
+    {
+      "key": "endpoint:PATCH /api/v1/products/{}",
+      "kind": "endpoint",
+      "label": "PATCH /api/v1/products/{id}",
+      "group": "products"
+    },
+    {
+      "key": "endpoint:DELETE /api/v1/products/{}",
+      "kind": "endpoint",
+      "label": "DELETE /api/v1/products/{id}",
+      "group": "products"
+    },
+    {
+      "key": "endpoint:GET /api/v1/orders",
+      "kind": "endpoint",
+      "label": "GET /api/v1/orders",
+      "group": "orders"
+    },
+    {
+      "key": "table:orders",
+      "kind": "table",
+      "label": "orders",
+      "group": "orders"
+    },
+    {
+      "key": "endpoint:GET /api/v1/orders/{}",
+      "kind": "endpoint",
+      "label": "GET /api/v1/orders/{id}",
+      "group": "orders"
+    },
+    {
+      "key": "endpoint:POST /api/v1/orders",
+      "kind": "endpoint",
+      "label": "POST /api/v1/orders",
+      "group": "orders"
+    },
+    {
+      "key": "table:orderitems",
+      "kind": "table",
+      "label": "order_items",
+      "group": "orders"
+    },
+    {
+      "key": "service:api-payments-example",
+      "kind": "service",
+      "label": "api.payments.example"
+    },
+    {
+      "key": "endpoint:POST /api/v1/orders/{}/status",
+      "kind": "endpoint",
+      "label": "POST /api/v1/orders/{id}/status",
+      "group": "orders"
+    },
+    {
+      "key": "endpoint:POST /api/v1/orders/{}/reserve",
+      "kind": "endpoint",
+      "label": "POST /api/v1/orders/{id}/reserve",
+      "group": "orders"
+    },
+    {
+      "key": "endpoint:GET /api/v1/me",
+      "kind": "endpoint",
+      "label": "GET /api/v1/me",
+      "group": "me"
+    }
+  ],
+  "edges": [
+    {
+      "id": "sb9fce811884fdb5e",
+      "from": "endpoint:GET /api/v1/health",
+      "to": "module:apps/api/src/services/cycle",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/app.ts",
+          "line": 27
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s59dbd4d331d59b30",
+      "from": "endpoint:POST /api/v1/auth/login",
+      "to": "module:apps/api/src/services/auth",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/routes/auth.ts",
+          "line": 17
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s2a6e2214dfd409c5",
+      "from": "module:apps/api/src/services/auth",
+      "to": "table:users",
+      "relation": "reads",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/services/auth.ts",
+          "line": 6
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "sa0b64bdfbf8b3bde",
+      "from": "endpoint:GET /api/v1/products",
+      "to": "module:apps/api/src/services/products",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/routes/products.ts",
+          "line": 12
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s07005b2abb263fd1",
+      "from": "module:apps/api/src/services/products",
+      "to": "table:products",
+      "relation": "reads",
+      "count": 2,
+      "evidence": [
+        {
+          "file": "apps/api/src/services/products.ts",
+          "line": 6
+        },
+        {
+          "file": "apps/api/src/services/products.ts",
+          "line": 10
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s611dbc32b739ede5",
+      "from": "endpoint:GET /api/v1/products/{}",
+      "to": "module:apps/api/src/services/products",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/routes/products.ts",
+          "line": 13
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s8bffe8852f35d3ce",
+      "from": "endpoint:POST /api/v1/products",
+      "to": "module:apps/api/src/services/products",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/routes/products.ts",
+          "line": 14
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s7295475377895bfa",
+      "from": "module:apps/api/src/services/products",
+      "to": "table:products",
+      "relation": "writes",
+      "count": 3,
+      "evidence": [
+        {
+          "file": "apps/api/src/services/products.ts",
+          "line": 14
+        },
+        {
+          "file": "apps/api/src/services/products.ts",
+          "line": 19
+        },
+        {
+          "file": "apps/api/src/services/products.ts",
+          "line": 24
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s8db856f06748d5fb",
+      "from": "endpoint:PATCH /api/v1/products/{}",
+      "to": "module:apps/api/src/services/products",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/routes/products.ts",
+          "line": 16
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s0e0e4e99d142d87c",
+      "from": "endpoint:DELETE /api/v1/products/{}",
+      "to": "module:apps/api/src/services/products",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/routes/products.ts",
+          "line": 19
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "sec6158f7b6d9ecc6",
+      "from": "endpoint:GET /api/v1/orders",
+      "to": "module:apps/api/src/services/orders",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/routes/orders.ts",
+          "line": 17
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s884557f8e721e193",
+      "from": "module:apps/api/src/services/orders",
+      "to": "table:orders",
+      "relation": "reads",
+      "count": 2,
+      "evidence": [
+        {
+          "file": "apps/api/src/services/orders.ts",
+          "line": 7
+        },
+        {
+          "file": "apps/api/src/services/orders.ts",
+          "line": 11
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "sa7dc40c823225247",
+      "from": "endpoint:GET /api/v1/orders/{}",
+      "to": "module:apps/api/src/services/orders",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/routes/orders.ts",
+          "line": 18
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s3a317715621c8ef6",
+      "from": "endpoint:POST /api/v1/orders",
+      "to": "module:apps/api/src/services/orders",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/routes/orders.ts",
+          "line": 23
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s552cead1165b9d4e",
+      "from": "module:apps/api/src/services/orders",
+      "to": "table:products",
+      "relation": "reads",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/services/orders.ts",
+          "line": 17
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s83fdc0371d1620be",
+      "from": "module:apps/api/src/services/orders",
+      "to": "table:orders",
+      "relation": "writes",
+      "count": 3,
+      "evidence": [
+        {
+          "file": "apps/api/src/services/orders.ts",
+          "line": 18
+        },
+        {
+          "file": "apps/api/src/services/orders.ts",
+          "line": 27
+        },
+        {
+          "file": "apps/api/src/services/orders.ts",
+          "line": 32
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "sf01f180a606d3ff3",
+      "from": "module:apps/api/src/services/orders",
+      "to": "table:orderitems",
+      "relation": "writes",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/services/orders.ts",
+          "line": 19
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s29ae04b0a8ee0b8d",
+      "from": "module:apps/api/src/services/orders",
+      "to": "module:apps/api/src/services/payments",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/services/orders.ts",
+          "line": 22
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s09cc03c5773b49ce",
+      "from": "module:apps/api/src/services/payments",
+      "to": "service:api-payments-example",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/services/payments.ts",
+          "line": 3
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s54354b49dbc06f96",
+      "from": "endpoint:POST /api/v1/orders/{}/status",
+      "to": "module:apps/api/src/services/orders",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/routes/orders.ts",
+          "line": 29
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s4f50d41577ac77b4",
+      "from": "endpoint:POST /api/v1/orders/{}/reserve",
+      "to": "module:apps/api/src/services/orders",
+      "relation": "calls",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/api/src/routes/orders.ts",
+          "line": 31
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s34294f00c2498915",
+      "from": "app:web",
+      "to": "endpoint:POST /api/v1/orders",
+      "relation": "requests",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/web/src/api.ts",
+          "line": 10
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s0102cb25ac760c00",
+      "from": "app:web",
+      "to": "endpoint:GET /api/v1/orders/{}",
+      "relation": "requests",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/web/src/api.ts",
+          "line": 15
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s5ccaa9819267d906",
+      "from": "app:web",
+      "to": "endpoint:GET /api/v1/products",
+      "relation": "requests",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/web/src/api.ts",
+          "line": 20
+        }
+      ],
+      "confidence": "exact"
+    },
+    {
+      "id": "s993c705b32a12ee0",
+      "from": "app:web",
+      "to": "endpoint:GET /api/v1/me",
+      "relation": "requests",
+      "count": 1,
+      "evidence": [
+        {
+          "file": "apps/web/src/api.ts",
+          "line": 25
+        }
+      ],
+      "confidence": "exact"
+    }
+  ],
+  "apps": [
+    {
+      "key": "app:web",
+      "name": "@shop/web",
+      "dir": "apps/web",
+      "framework": "react"
+    }
+  ],
+  "unmatchedClientCalls": 1,
+  "truncated": false
+}

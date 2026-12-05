@@ -1,0 +1,20 @@
+/* «Эмулятор телефона»: builds on the local-models rows (lm-*), adds the copy line, the licence text and the link. */
+.pe-copy { display:flex; align-items:center; gap:4px; width:fit-content; max-width:100%; padding:4px 4px 4px 10px; border-radius:9px; background:var(--set-fill-2); }
+.pe-copy code { flex:1; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono, ui-monospace, monospace); font-size:12px; line-height:16px; color:hsl(var(--foreground)); }
+.pe-link { display:inline-flex; align-items:center; gap:4px; width:fit-content; color:hsl(var(--ring)); font-size:13px; }
+.pe-link:hover { text-decoration:underline; }
+.pe-progress .lm-progress { width:min(620px,100%); }
+.pe-progress { gap:6px; padding-top:4px; padding-bottom:10px; }
+.pe-log-toggle { align-self:flex-start; padding:0; border:0; background:none; color:hsl(var(--muted-foreground)); font-size:12px; line-height:16px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+.pe-log-toggle:hover { color:hsl(var(--foreground)); }
+.pe-log-toggle:focus-visible { outline:2px solid hsl(var(--ring)/.5); outline-offset:2px; border-radius:4px; }
+.pe-progress [data-testid=pe-job-line] { display:block; overflow-wrap:anywhere; }
+.lm-note[data-tone=warning] { color:hsl(var(--warning)); }
+.pe-license-text:focus { outline:none; }
+.pe-license-text:focus-visible { outline:2px solid hsl(var(--ring)/.5); outline-offset:1px; }
+.pe-license-text { max-height:260px; margin:0; padding:10px 12px; overflow:auto; border-radius:12px; background:var(--set-fill-1); color:hsl(var(--foreground)); font-family:inherit; font-size:12px; line-height:17px; white-space:pre-wrap; }
+.lm-bar>span[data-indeterminate] { opacity:.55; }
+.pe-sim-row { display:grid; grid-template-columns:minmax(120px,1fr) 72px auto; align-items:center; column-gap:10px; font-size:13px; line-height:18px; }
+.pe-sim-row > .settings-row-description { white-space:nowrap; }
+@media (max-width:420px) { .pe-sim-row { grid-template-columns:minmax(0,1fr) auto auto; } }
+[data-testid=pe-iphone] .settings-status { white-space:nowrap; }

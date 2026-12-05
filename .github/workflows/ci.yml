@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Number of type errors the code base already has. CI fails if it goes up. Lower it as errors get fixed.
+  GORA_TSC_BASELINE: ${{ vars.GORA_TSC_BASELINE || '43' }}
+
+jobs:
+  check:
+    name: Typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install setuptools
+      - name: Install (rebuilds native modules for Electron)
+        run: npm ci
+      - name: Lint (if the project defines it)
+        run: npm run --if-present lint
+      - name: Typecheck (no new errors)
+        run: |
+          set +e
+          npm run --silent typecheck > tsc.log 2>&1
+          n=$(grep -c "error TS" tsc.log)
+          echo "type errors: $n (baseline $GORA_TSC_BASELINE)"
+          if [ "$n" -gt "$GORA_TSC_BASELINE" ]; then
+            grep "error TS" tsc.log | head -50
+            echo "::error::Type errors went up from $GORA_TSC_BASELINE to $n"
+            exit 1
+          fi
+      - name: Unit tests
+        run: xvfb-run -a npm test
+      - name: Build desktop
+        run: npx electron-vite build
+      - name: Build server bundle
+        run: npm run build:server
+      - name: Build web client
+        run: GORA_WEB_BASE=/app/ npm run --silent build:web
+
+  denylist:
+    name: No private strings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # DENYLIST_REGEX is a repository variable (Settings, Variables), so the words themselves are not in the repo.
+      # Maintainers set it to a case-insensitive extended regex of names, hosts and paths that must never ship.
+      - name: Grep the tree
+        env:
+          DENYLIST_REGEX: ${{ vars.DENYLIST_REGEX }}
+        run: |
+          # Generic checks that need no variable: private IPv4 literals and home-directory paths.
+          if git grep -nIE '(^|[^0-9.])(10|192\.168|172\.(1[6-9]|2[0-9]|3[01]))\.[0-9]+\.[0-9]+(\.[0-9]+)?([^0-9.]|$)' -- . ':!package-lock.json' ':!**/*.lock' ':!CODE_OF_CONDUCT.md' ':!LICENSES' ':!LICENSE' | grep -vE 'example|docs|test|fixture|0\.0\.0\.0' ; then
+            echo "::warning::private-range IP literal found, check it is a documented example"
+          fi
+          # Home paths outside tests and docs. Advisory (a warning): placeholders such as /Users/me/ are fine. The hard gate is DENYLIST_REGEX.
+          if git grep -nIE '/(Users|home)/[A-Za-z0-9_.-]+/' -- . ':!package-lock.json' ':!LICENSES' ':!.github' ':!**/__tests__/**' ':!**/*.test.*' ':!**/fixtures/**' ':!docs' | grep -vE '/(Users|home)/(me|user|you|x|runner|node|dev|gora|ubuntu|example|name|username|someone|alice|bob|<)[A-Za-z0-9_.-]*/' | grep . ; then
+            echo "::warning::absolute home path in the tree: check it is a placeholder, not a real one"
+          fi
+          if [ -n "$DENYLIST_REGEX" ]; then
+            if git grep -nIiE "$DENYLIST_REGEX" -- . ':!package-lock.json' ; then
+              echo "::error::denylisted string in the tree"; exit 1
+            fi
+          else
+            echo "::notice::DENYLIST_REGEX is not set"
+          fi

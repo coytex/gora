@@ -1,0 +1,64 @@
+[
+  {
+    "id": "token-1gtrw0s",
+    "name": "--color-admin",
+    "values": {
+      "default": "oklch(0.5 0.15 150)"
+    },
+    "source": {
+      "file": "apps/admin/app/app.css",
+      "line": 3
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-4lvanj",
+    "name": "--color-brand",
+    "values": {
+      "default": "#0034ff"
+    },
+    "source": {
+      "file": "apps/web/src/app/globals.css",
+      "line": 3
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-1nt2e3p",
+    "name": "--surface",
+    "values": {
+      "dark": "#111113",
+      "default": "#ffffff"
+    },
+    "source": {
+      "file": "apps/web/src/app/globals.css",
+      "line": 6
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-7aczqj",
+    "name": "--ui-ink",
+    "values": {
+      "dark": "#f5f5f5",
+      "default": "#101010"
+    },
+    "source": {
+      "file": "packages/ui/src/tokens.css",
+      "line": 3
+    },
+    "kind": "color"
+  },
+  {
+    "id": "token-1ghf2z5",
+    "name": "--ui-radius",
+    "values": {
+      "default": "6px"
+    },
+    "source": {
+      "file": "packages/ui/src/tokens.css",
+      "line": 2
+    },
+    "kind": "other"
+  }
+]

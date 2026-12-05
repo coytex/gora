@@ -1,0 +1,6 @@
+reference/
+android/
+.toolchain/
+docs/
+src/contracts/
+src/shared/

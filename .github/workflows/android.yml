@@ -1,0 +1,74 @@
+name: Android
+
+on:
+  pull_request:
+    paths: ["android/**", ".github/workflows/android.yml"]
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: android
+
+jobs:
+  js:
+    name: Typecheck, lint, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: android/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Web preview builds
+        run: npm run preview:build
+
+  apk:
+    name: Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: android/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - name: Install SDK parts
+        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Throwaway enrolment key (CI only; a real key is never in CI)
+        run: |
+          mkdir -p .pairing
+          ssh-keygen -t ed25519 -N "" -C "ci-throwaway" -f .pairing/enroll_ed25519
+      - name: Build debug APK and run JVM unit tests
+        env:
+          GORA_ENROLL_KEY: ${{ github.workspace }}/android/.pairing/enroll_ed25519
+        run: |
+          cd android
+          ./gradlew :app:assembleDebug :app:testDebugUnitTest -PgoraVersionCode=1 -PgoraVersionName=0.0.0-ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: android/android/app/build/outputs/apk/debug/app-universal-debug.apk
+          retention-days: 7

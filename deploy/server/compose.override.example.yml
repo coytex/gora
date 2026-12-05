@@ -1,0 +1,35 @@
+# Host-local compose override — TEMPLATE.
+#
+# The real file lives OFF git at /srv/gora/runtime/compose.override.yml and holds
+# values that are specific to this one host and must not be committed. deploy.sh
+# merges it after deploy/server/compose.yml. Keep it to host-local, non-secret
+# bits only; secrets go in /srv/gora/secrets/gora-server.env (env_file).
+#
+# Everything here was previously spread across the runtime-overrides/*.compose.json
+# files that the live stack layered on. The VM-helper override is intentionally
+# dropped: VM/VNC is retired (virsh list --all is empty, gora-vm-helper disabled).
+services:
+  server:
+    # Join the external Acme agent-memory network in addition to `gora`.
+    networks:
+      gora: null
+      acme-server-memory: null
+    environment:
+      # Non-secret host pairing coordinates. The secret itself
+      # (GORA_PAIR_INTERNAL_SECRET) is in /srv/gora/secrets/gora-server.env.
+      GORA_PAIR_HOST: "203.0.113.10"           # this host's public IP
+      GORA_PAIR_SSH_PORT: "22"
+      GORA_PAIR_HOST_FINGERPRINT: "SHA256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+      # OPTIONAL, host-specific: agents may run containers on the host's rootless Docker
+      # (see deploy/server/agent-docker/README.md; run install-host.sh on the host first).
+      # Without these three variables the feature is off. The addr is the host-side gateway
+      # of the server's compose network; the range must match the ufw rule install-host.sh adds.
+      DOCKER_HOST: "unix:///srv/gora/profile/docker/docker.sock"
+      GORA_AGENT_DOCKER_ADDR: "172.21.0.1"
+      GORA_AGENT_DOCKER_PORTS: "20000-20999"
+
+networks:
+  acme-server-memory:
+    external: true
+    name: acme-server-memory

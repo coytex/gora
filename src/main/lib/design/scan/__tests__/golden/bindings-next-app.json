@@ -1,0 +1,112 @@
+{
+  "bindings": [
+    {
+      "id": "binding-12q0kpg",
+      "screen": "screen:next-app/orders",
+      "endpoint": "endpoint:POST /api/orders/{}/cancel",
+      "file": "components/orders/order-table.tsx",
+      "line": 8,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "id": "binding-frjyb4",
+      "screen": "screen:next-app/orders",
+      "endpoint": "endpoint:GET /api/orders",
+      "file": "lib/api.ts",
+      "line": 2,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "id": "binding-jg9woc",
+      "screen": "screen:next-app/orders.id",
+      "endpoint": "endpoint:GET /api/orders/{}",
+      "file": "app/orders/[id]/page.tsx",
+      "line": 5,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "id": "binding-du7nke",
+      "screen": "screen:next-app/orders.id",
+      "endpoint": "endpoint:GET /api/unknown-thing",
+      "file": "app/orders/[id]/page.tsx",
+      "line": 6,
+      "matched": 0,
+      "unmatched": 1
+    },
+    {
+      "id": "binding-5pdd0k",
+      "screen": "screen:next-app/orders.id.edit",
+      "endpoint": "endpoint:PATCH /api/orders/{}",
+      "file": "app/orders/[id]/edit/page.tsx",
+      "line": 4,
+      "matched": 1,
+      "unmatched": 0
+    }
+  ],
+  "calls": [
+    {
+      "file": "components/orders/order-table.tsx",
+      "line": 8,
+      "method": "POST",
+      "callKey": "endpoint:POST /api/orders/{}/cancel",
+      "endpoint": "endpoint:POST /api/orders/{}/cancel",
+      "screen": "screen:next-app/orders"
+    },
+    {
+      "file": "lib/api.ts",
+      "line": 2,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/orders",
+      "endpoint": "endpoint:GET /api/orders",
+      "screen": "screen:next-app/orders"
+    },
+    {
+      "file": "app/orders/[id]/page.tsx",
+      "line": 5,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/orders/{}",
+      "endpoint": "endpoint:GET /api/orders/{}",
+      "screen": "screen:next-app/orders.id"
+    },
+    {
+      "file": "app/orders/[id]/page.tsx",
+      "line": 6,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/unknown-thing",
+      "endpoint": null,
+      "screen": "screen:next-app/orders.id"
+    },
+    {
+      "file": "app/orders/[id]/edit/page.tsx",
+      "line": 4,
+      "method": "PATCH",
+      "callKey": "endpoint:PATCH /api/orders/{}",
+      "endpoint": "endpoint:PATCH /api/orders/{}",
+      "screen": "screen:next-app/orders.id.edit"
+    }
+  ],
+  "totals": {
+    "total": 5,
+    "matched": 4,
+    "unmatched": 1
+  },
+  "files": {
+    "next-app:/orders": [
+      "app/orders/page.tsx",
+      "app/orders/error.tsx",
+      "app/orders/loading.tsx",
+      "components/orders/order-table.tsx",
+      "lib/api.ts"
+    ],
+    "next-app:/orders/:id": [
+      "app/orders/[id]/page.tsx"
+    ],
+    "next-app:/orders/:id/edit": [
+      "app/orders/[id]/edit/page.tsx"
+    ]
+  },
+  "truncated": false
+}

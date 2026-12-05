@@ -1,0 +1,70 @@
+{
+  "pages/about.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "pages/blog/[slug].tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "pages/blog/index.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "pages/docs/[...parts].tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "pages/index.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": true,
+      "file": "pages/index.tsx",
+      "line": 10
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "pages/store/[[...path]].tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  }
+}

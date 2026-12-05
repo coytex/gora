@@ -1,0 +1,1 @@
+{"id":1,"result":{"type":"data","data":{"json":{"type":"snapshot","run":{"id":"run-a","clientMessageId":"message-a","subChatId":"sub-a","chatId":"chat-a","provider":"codex","status":"completed","lastSeq":4,"ownerEpoch":7,"target":"workspace","requestHash":"fixture-hash"},"messageRevision":8}}}}

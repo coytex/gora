@@ -1,0 +1,6 @@
+{
+  "name": "@acme/api",
+  "dependencies": {
+    "hono": "4.6.0"
+  }
+}

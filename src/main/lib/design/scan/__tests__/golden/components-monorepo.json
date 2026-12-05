@@ -1,0 +1,26 @@
+[
+  {
+    "id": "component-elsj5n",
+    "name": "Button",
+    "file": "packages/ui/src/button.tsx",
+    "line": 1,
+    "usedBy": 3,
+    "variants": [
+      "variant:solid",
+      "variant:ghost"
+    ],
+    "props": [
+      "variant"
+    ]
+  },
+  {
+    "id": "component-1k62463",
+    "name": "Tag",
+    "file": "packages/ui/src/tag.tsx",
+    "line": 1,
+    "usedBy": 3,
+    "props": [
+      "label"
+    ]
+  }
+]

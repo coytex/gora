@@ -1,0 +1,32 @@
+# Internal only: reachable from gora-server as http://gora-omnivoice:8000.
+name: gora-omnivoice
+services:
+  omnivoice:
+    build: .
+    image: gora-omnivoice:local
+    container_name: gora-omnivoice
+    restart: unless-stopped
+    environment:
+      OMNIVOICE_THREADS: "16"
+      # Non-root user needs writable cache dirs (HF/xdg, numba/matplotlib if pulled in).
+      HOME: "/tmp"
+      NUMBA_CACHE_DIR: "/tmp/numba"
+      XDG_CACHE_HOME: "/tmp/.cache"
+      MPLCONFIGDIR: "/tmp/mpl"
+    volumes:
+      - /srv/gora/omnivoice/models:/models
+      # User voice clones live under the profile data dir; the sidecar owns the reference files.
+      - /srv/gora/profile/data/voice-clones:/clones
+    cpus: 16
+    mem_limit: 10g
+    pids_limit: 256
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [gora]
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+networks:
+  gora:
+    name: gora_gora
+    external: true

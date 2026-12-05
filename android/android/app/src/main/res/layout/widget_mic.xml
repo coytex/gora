@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Ассистент Gora» 1×1: one tap opens the overlay already listening. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:clipToOutline="true"
+    android:contentDescription="@string/widget_mic_content">
+
+    <ImageView
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:background="@drawable/widget_mic_bg"
+        android:importantForAccessibility="no"
+        android:padding="12dp"
+        android:src="@drawable/widget_ic_mic" />
+</FrameLayout>

@@ -1,0 +1,406 @@
+{
+ "opencode": {
+  "initialize": {
+   "protocolVersion": 1,
+   "agentCapabilities": {
+    "loadSession": true,
+    "mcpCapabilities": {
+     "http": true,
+     "sse": true
+    },
+    "promptCapabilities": {
+     "embeddedContext": true,
+     "image": true
+    },
+    "sessionCapabilities": {
+     "close": {},
+     "fork": {},
+     "list": {},
+     "resume": {}
+    }
+   },
+   "authMethods": [
+    {
+     "description": "Run `opencode auth login` in the terminal",
+     "name": "Login with opencode",
+     "id": "opencode-login"
+    }
+   ],
+   "agentInfo": {
+    "name": "OpenCode",
+    "version": "1.19.6"
+   }
+  },
+  "sessionNew": {
+   "sessionId": "ses_x",
+   "configOptions": [
+    {
+     "id": "model",
+     "name": "Model",
+     "category": "model",
+     "type": "select",
+     "currentValue": "opencode/big-pickle",
+     "options": [
+      {
+       "value": "opencode/beam-free",
+       "name": "OpenCode/Beam Free"
+      },
+      {
+       "value": "opencode/big-pickle",
+       "name": "OpenCode/Big Pickle"
+      },
+      {
+       "value": "opencode/deepseek-v4.1-flash-free",
+       "name": "OpenCode/DeepSeek V4.1 Flash Free"
+      },
+      {
+       "value": "opencode/flint-40b-free",
+       "name": "OpenCode/Flint 40B Free"
+      },
+      {
+       "value": "opencode/glm-5.3-flash-free",
+       "name": "OpenCode/GLM-5.3-Flash Free"
+      },
+      {
+       "value": "opencode/hy4-flash-free",
+       "name": "OpenCode/Hy4 flash Free"
+      },
+      {
+       "value": "opencode/iceman-free",
+       "name": "OpenCode/Iceman Free"
+      },
+      {
+       "value": "opencode/inkling-2-small-free",
+       "name": "OpenCode/Inkling 2 Small Free"
+      },
+      {
+       "value": "opencode/longcat-2.5-free",
+       "name": "OpenCode/LongCat 2.5 Free"
+      },
+      {
+       "value": "opencode/mimo-v2.6-flash-free",
+       "name": "OpenCode/MiMo-V2.6-Flash Free"
+      },
+      {
+       "value": "opencode/nemotron-3.5-lightning-free",
+       "name": "OpenCode/Nemotron 3.5 Lightning Free"
+      },
+      {
+       "value": "opencode/nemotron-3.5-super-vl-free",
+       "name": "OpenCode/Nemotron 3.5 Super VL Free"
+      }
+     ]
+    },
+    {
+     "id": "mode",
+     "name": "Session Mode",
+     "category": "mode",
+     "type": "select",
+     "currentValue": "build",
+     "options": [
+      {
+       "value": "build",
+       "name": "build",
+       "description": "The default agent. Executes tools based on configured permissions."
+      },
+      {
+       "value": "plan",
+       "name": "plan",
+       "description": "Plan mode. Disallows all edit tools."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "qwen": {
+  "initialize": {
+   "protocolVersion": 1,
+   "agentInfo": {
+    "name": "qwen-code",
+    "title": "Qwen Code",
+    "version": "0.29.0"
+   },
+   "authMethods": [
+    {
+     "id": "openai",
+     "name": "Use OpenAI API key",
+     "description": "Requires setting the `OPENAI_API_KEY` environment variable",
+     "_meta": {
+      "type": "terminal",
+      "args": [
+       "--auth-type=openai"
+      ]
+     }
+    }
+   ],
+   "agentCapabilities": {
+    "loadSession": true,
+    "promptCapabilities": {
+     "image": true,
+     "audio": true,
+     "embeddedContext": true
+    },
+    "sessionCapabilities": {
+     "list": {},
+     "resume": {}
+    },
+    "mcpCapabilities": {
+     "sse": true,
+     "http": true
+    },
+    "_meta": {
+     "imageCapability": {
+      "autoHandlesWrongModel": true,
+      "maxBytes": 10380902,
+      "maxImagesPerTurn": 4
+     }
+    }
+   }
+  },
+  "sessionNew": {
+   "code": -32000,
+   "message": "Authentication required: Use /auth to sign in or configure a model first.",
+   "data": {
+    "authMethods": [
+     {
+      "id": "openai",
+      "name": "Use OpenAI API key",
+      "description": "Requires setting the `OPENAI_API_KEY` environment variable",
+      "_meta": {
+       "type": "terminal",
+       "args": [
+        "--auth-type=openai"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "agy": {
+  "initialize": {
+   "protocolVersion": 1,
+   "agentCapabilities": {
+    "loadSession": true,
+    "load_session": true,
+    "promptCapabilities": {
+     "image": true,
+     "audio": false,
+     "embeddedContext": true
+    },
+    "sessionCapabilities": {
+     "resume": {},
+     "close": {},
+     "load": {},
+     "list": {},
+     "additionalDirectories": {}
+    },
+    "session_capabilities": {
+     "resume": {},
+     "close": {},
+     "load": {},
+     "list": {},
+     "additionalDirectories": {}
+    },
+    "auth": {
+     "logout": {}
+    },
+    "_meta": {
+     "antigravity": {
+      "tier": true,
+      "systemPrompt": {
+       "append": true
+      }
+     }
+    }
+   },
+   "agentInfo": {
+    "name": "Antigravity ACP Server",
+    "version": "1.5.19"
+   },
+   "authMethods": [
+    {
+     "id": "oauth-personal",
+     "name": "Log in with Google",
+     "description": "Log in with your Google account"
+    },
+    {
+     "id": "oauth-business",
+     "name": "Log in with Gemini Enterprise",
+     "description": "Log in with your Gemini Enterprise account"
+    },
+    {
+     "id": "gemini-api-key",
+     "name": "Gemini API key",
+     "description": "Use an API key with Gemini Developer API"
+    },
+    {
+     "id": "agent-platform",
+     "name": "Gemini Enterprise Agent Platform",
+     "description": "Use Gemini Enterprise Agent Platform (formerly Vertex AI) with Application Default Credentials"
+    }
+   ]
+  },
+  "sessionNew": {
+   "code": -32000,
+   "message": "Authentication required"
+  }
+ },
+ "grok": {
+  "initialize": {
+   "protocolVersion": 1,
+   "agentCapabilities": {
+    "loadSession": true,
+    "promptCapabilities": {
+     "image": true,
+     "audio": false,
+     "embeddedContext": true
+    },
+    "mcpCapabilities": {
+     "http": true,
+     "sse": true
+    },
+    "sessionCapabilities": {
+     "list": {},
+     "resume": {},
+     "close": {}
+    },
+    "auth": {},
+    "_meta": {
+     "x.ai/fs_notify": true,
+     "x.ai/hooks": {
+      "blockingEvents": [
+       "pre_tool_use",
+       "stop",
+       "subagent_stop"
+      ],
+      "decisions": [
+       "deny",
+       "block"
+      ],
+      "stopSignals": [
+       "continue",
+       "stopReason",
+       "additionalContext"
+      ]
+     },
+     "x.ai/capabilities": {
+      "toolOverrides": {
+       "x_keyword_search": true,
+       "x_semantic_search": true,
+       "x_user_search": false,
+       "x_thread_fetch": false
+      }
+     }
+    }
+   },
+   "authMethods": [
+    {
+     "id": "grok.com",
+     "name": "Grok",
+     "description": "Sign in with Grok"
+    }
+   ],
+   "_meta": {
+    "agentVersion": "1.0.92",
+    "metadata": null,
+    "grokShell": true,
+    "defaultAuthMethodId": null,
+    "x.ai/mcp/sdk": true,
+    "x.ai/pluginDirs": true,
+    "modelState": {
+     "currentModelId": "grok-4.6",
+     "availableModels": [
+      {
+       "modelId": "grok-4.6",
+       "name": "Grok 4.6",
+       "description": "SpaceXSI's latest frontier model",
+       "_meta": {
+        "totalContextTokens": 500000,
+        "agentType": "grok-build-plan",
+        "supportsReasoningEffort": true,
+        "reasoningEffort": "high",
+        "reasoningEfforts": [
+         {
+          "id": "xhigh",
+          "value": "xhigh",
+          "label": "Extra High Effort",
+          "description": "Highest effort and reasoning level",
+          "default": false
+         },
+         {
+          "id": "high",
+          "value": "high",
+          "label": "High Effort",
+          "description": "Higher implementation quality with extensive reasoning",
+          "default": true
+         },
+         {
+          "id": "medium",
+          "value": "medium",
+          "label": "Medium Effort",
+          "description": "Balanced effort with standard implementation and testing",
+          "default": false
+         },
+         {
+          "id": "low",
+          "value": "low",
+          "label": "Low Effort",
+          "description": "Quick, fast implementations",
+          "default": false
+         }
+        ]
+       }
+      },
+      {
+       "modelId": "grok-4.5",
+       "name": "Grok 4.5",
+       "_meta": {
+        "totalContextTokens": 500000,
+        "agentType": "grok-build-plan",
+        "supportsReasoningEffort": true,
+        "reasoningEffort": "high",
+        "reasoningEfforts": [
+         {
+          "id": "high",
+          "value": "high",
+          "label": "High Effort",
+          "description": "Highest implementation quality with extensive reasoning",
+          "default": true
+         },
+         {
+          "id": "medium",
+          "value": "medium",
+          "label": "Medium Effort",
+          "description": "Balanced effort with standard implementation and testing",
+          "default": false
+         },
+         {
+          "id": "low",
+          "value": "low",
+          "label": "Low Effort",
+          "description": "Quick, fast implementations",
+          "default": false
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "mcpServers": [],
+    "mcpApps": false,
+    "cancelRewind": true,
+    "sessionRecap": true,
+    "feedbackTraceOffer": false,
+    "voiceMode": true
+   }
+  },
+  "sessionNew": {
+   "code": -32000,
+   "message": "Authentication required",
+   "data": "no auth method id provided"
+  }
+ },
+ "_note": "Captured 2026-11-28 in a throwaway container: opencode-ai 1.19.6, qwen-code 0.29.0, agy 1.5.19, grok 1.0.92; initialize + session/new, no account."
+}

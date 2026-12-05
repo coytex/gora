@@ -1,0 +1,19 @@
+/* «Разделы и модули»: the rail's groups as quiet lists; rows reuse the settings rows. */
+.modules-groups { display: flex; flex-direction: column; gap: 16px; }
+.modules-row { position: relative; min-height: 56px; }
+.modules-row:not([data-on]) .modules-name, .modules-row:not([data-on]) .settings-row-description { opacity: .55; }
+.modules-row[data-dragging] { opacity: .4; }
+.modules-row[data-drop="before"]::before, .modules-row[data-drop="after"]::after { content: ""; position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 1px; background: hsl(var(--primary)); }
+.modules-row[data-drop="before"]::before { top: -1px; }
+.modules-row[data-drop="after"]::after { bottom: -1px; }
+.modules-name { display: inline-flex; align-items: center; gap: 8px; }
+.modules-name > svg { color: hsl(var(--muted-foreground)); flex-shrink: 0; }
+.modules-handle { display: flex; align-items: center; justify-content: center; width: 20px; height: 24px; margin-left: -8px; border-radius: var(--radius-sm); color: hsl(var(--muted-foreground)); cursor: grab; opacity: .45; transition: opacity 120ms var(--ease-out); }
+.modules-row:hover .modules-handle, .modules-handle:focus-visible { opacity: 1; }
+.modules-handle svg { width: 14px; height: 14px; }
+.modules-controls { display: flex; align-items: center; gap: 8px; }
+.modules-icon-button, .modules-locked { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--radius-md); color: hsl(var(--muted-foreground)); transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out); }
+.modules-icon-button:hover { color: hsl(var(--foreground)); background: hsl(var(--foreground) / .06); }
+.modules-icon-button svg, .modules-locked svg { width: 16px; height: 16px; }
+.modules-icon-button[aria-pressed="false"] { opacity: .6; }
+.modules-locked { cursor: default; opacity: .6; }

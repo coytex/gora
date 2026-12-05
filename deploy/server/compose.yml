@@ -1,0 +1,120 @@
+# Gora headless server — single flattened compose (overcomplexity audit §2.2).
+#
+# This file replaces the former 8-stacked-compose live stack (base + a two-week-old
+# candidate from an operator attempt dir + 5 runtime-overrides + a release file).
+# It is the portable, explicit definition and lives in git. Two things stay OFF git,
+# alongside it on the host, and are merged at deploy time:
+#
+#   * /srv/gora/secrets/gora-server.env   (0600)  — secret env (GORA_PAIR_INTERNAL_SECRET).
+#   * /srv/gora/runtime/compose.override.yml      — host-local bits: the external
+#     Acme memory network, and the non-secret host pairing coordinates
+#     (GORA_PAIR_HOST / _SSH_PORT / _HOST_FINGERPRINT). See compose.override.example.yml.
+#
+# deploy/server/deploy.sh brings the three together (compose.yml + the host override)
+# and sets GORA_IMAGE_TAG to the release tag it just built. Run it from the Mac;
+# it builds the image from git and does a gated, no-interrupt recreate.
+#
+# Manual bring-up on the host (equivalent to what deploy.sh runs):
+#   export GORA_IMAGE_TAG=<tag>
+#   docker compose -f deploy/server/compose.yml \
+#                  -f /srv/gora/runtime/compose.override.yml \
+#                  --env-file /srv/gora/secrets/gora-server.env up -d server
+#
+# The port is published on the host's loopback only; the desktop reaches it through
+# an SSH forward (`ssh -L 4820:127.0.0.1:4820 server`).
+name: gora
+
+services:
+  server:
+    build:
+      context: ../..
+      dockerfile: deploy/server/Dockerfile
+    # deploy.sh sets GORA_IMAGE_TAG to the release it built; `local` is the plain
+    # `compose build` tag for a from-scratch bring-up.
+    image: gora-server:${GORA_IMAGE_TAG:-local}
+    container_name: gora-server
+    init: true
+    restart: unless-stopped
+    # Host account `gora` (uid 999 / gid 995) owns /srv/gora/*.
+    user: "999:995"
+    # Node's old-space ceiling is 16 GB (it was 8 GB; an earlier crash loop was the shared-files index
+    # needing more than 8 GB for one pass). The root cause is fixed in the code (the index is leaner and bounded:
+    # src/server/finder/shared-files.ts, per-run bounds in src/main/lib/runs/run-memory.ts); the larger ceiling is
+    # only the safety margin on a large host, inside the container's mem_limit below (a heap snapshot at the
+    # limit needs about as much native memory again, so the two together stay under it).
+    #
+    # --heapsnapshot-near-heap-limit=1 writes ONE heap snapshot just before an out-of-memory crash, into
+    # /srv/gora/profile/diagnostics/heap (profile volume; a snapshot is about the size of the heap, up to ~16 GB).
+    # Disk safety: the flag is added only while that directory holds no snapshot and the volume has more than
+    # 100 GB free, so a crash loop writes at most one file in total. Delete the file after reading it to re-arm.
+    # The former live stack carried a one-time `.bootstrap-once` branch here too; that marker was consumed on
+    # 2026-10-16 and is gone, so the dead branch is dropped.
+    entrypoint:
+      - bash
+      - -c
+      - |
+        mkdir -p "$$HOME"
+        snap_dir=/srv/gora/profile/diagnostics/heap
+        snap_flags=""
+        free_gb=$$(df -P -BG /srv/gora/profile 2>/dev/null | awk 'NR==2 {gsub("G","",$$4); print $$4}')
+        if mkdir -p "$$snap_dir" 2>/dev/null && [ -z "$$(find "$$snap_dir" -maxdepth 1 -name '*.heapsnapshot' -print -quit 2>/dev/null)" ] && [ "$${free_gb:-0}" -gt 100 ]; then
+          snap_flags="--heapsnapshot-near-heap-limit=1 --diagnostic-dir=$$snap_dir"
+        fi
+        exec node --max-old-space-size=16384 $$snap_flags /opt/gora/server.cjs --profile "$$GORA_PROFILE" --listen 0.0.0.0:4820 "$$@"
+      - --
+    ports:
+      - "127.0.0.1:4820:4820"
+    # Secret env only (0600 on the host). Non-secret host coordinates live in the
+    # host override so this file carries no host-specific values.
+    env_file:
+      - /srv/gora/secrets/gora-server.env
+    environment:
+      GORA_PROFILE: /srv/gora/profile
+      GORA_VAULT_STAGING_ROOT: /srv/gora/vault-staging
+      HOME: /srv/gora/profile/home
+      SHELL: /bin/bash
+      TZ: ${TZ:-UTC}
+      # Voice sidecar, reached by name on the `gora` network (deploy/sidecars).
+      GORA_VOICE_LOCAL_URL: http://gora-speech:8000
+      GORA_VOICE_ASR_MODEL: deepdml/faster-whisper-large-v3-turbo-ct2
+      GORA_VOICE_TTS_MODEL: speaches-ai/piper-ru_RU-irina-medium
+      GORA_VOICE_TTS_VOICE: irina
+    volumes:
+      - /srv/gora/profile:/srv/gora/profile
+      - /srv/gora/files:/srv/gora/files
+      # Android build drafts shared with the mobile toolchain (gora-mobile/.toolchain).
+      - /srv/gora/staging:/srv/gora/staging
+      # Ephemeral private-disclosure staging, excluded from normal backups/shares.
+      - /srv/gora/vault-staging:/srv/gora/vault-staging
+    # One limit. The former stack set mem_limit three times (6g, 12g, 40g); the
+    # container actually ran with 40g, which is preserved here.
+    mem_limit: 40g
+    memswap_limit: 40g
+    # Threads count against this, not only processes. 2048 was sized for a small box and is hit at 83-94% by legitimate
+    # parallel work on a many-core host (several agent tasks, dev servers, Playwright and headless Chromium
+    # each run hundreds of threads). Gora's agent-processes watchdog reads pids.max from the cgroup at every pass
+    # (src/main/lib/agent-processes/proc.ts), so its percentages follow this number; it is still the fork-bomb brake.
+    pids_limit: 8192
+    # No core dumps: a crashing dev server or test runner left files of 400 MB - 11 GB in task worktrees. The server also
+    # lowers its own limit at startup (src/main/lib/server-resources/core-dumps.ts), so this only matters on a recreate.
+    ulimits:
+      core: 0
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - gora
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4820/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+networks:
+  gora:
+    driver: bridge

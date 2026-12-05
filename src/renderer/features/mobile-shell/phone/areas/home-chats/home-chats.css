@@ -1,0 +1,76 @@
+/*
+ * Phone «Главная», «Чаты» and the search (area home-chats). Phone only: these screens are mounted by the phone shell, and
+ * nothing here touches tablet or desktop. Colours come from the phone tokens (phone-tokens.css), so dark = «Чернила».
+ */
+.ghc-head { display: flex; align-items: center; flex: none; gap: 4px; min-height: 52px; padding: 0 8px 0 16px; }
+.ghc-head h1 { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-serif); font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.01em; color: hsl(var(--foreground)); }
+.ghc-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--phone-target, 44px); height: var(--phone-target, 44px); border-radius: 9999px; color: hsl(var(--foreground)); -webkit-tap-highlight-color: transparent; }
+.ghc-icon:active { background: hsl(var(--foreground) / .07); }
+.ghc-avatar { width: 32px; height: 32px; margin: 0 6px 0 0; border-radius: 9999px; background: transparent; box-shadow: inset 0 0 0 1px hsl(var(--phone-line)); font-size: 15px; font-weight: 650; color: hsl(var(--text-secondary)); }
+
+/* ---------------------------------------------------------------- Главная */
+.ghc-summary { margin: 4px 16px 0; font-size: 19px; line-height: 1.38; font-weight: 450; color: hsl(var(--foreground)); text-wrap: pretty; }
+.ghc-summary-link { display: inline; padding: 0; color: hsl(var(--primary)); font: inherit; text-align: left; -webkit-tap-highlight-color: transparent; }
+.ghc-skeleton { height: 20px; margin: 10px 16px 0; border-radius: 6px; background: hsl(var(--phone-soft)); }
+.ghc-composer { display: flex; align-items: center; gap: 2px; margin: 20px 16px 0; padding: 6px 6px 6px 20px; min-height: 56px; border-radius: 9999px; background: hsl(var(--phone-card)); box-shadow: inset 0 0 0 1px hsl(var(--phone-line)), 0 1px 2px hsl(0 0% 0% / .04); }
+.ghc-composer input { flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: transparent; font-size: 17px; color: hsl(var(--foreground)); }
+.ghc-composer input::placeholder { color: hsl(var(--muted-foreground)); }
+.ghc-mic { color: hsl(var(--muted-foreground)); }
+.ghc-mic[data-recording] { color: hsl(var(--primary)); background: hsl(var(--primary) / .1); }
+.ghc-send { width: 44px; height: 44px; color: hsl(var(--muted-foreground)); background: hsl(var(--phone-soft)); }
+.ghc-send[data-ready] { color: hsl(var(--primary-foreground, 0 0% 100%)); background: hsl(var(--primary)); }
+.ghc-send:disabled { opacity: 1; }
+
+.ghc-label { display: flex; align-items: center; flex: none; min-height: 44px; margin-top: 12px; padding: 0 8px 0 16px; font-size: 14.5px; font-weight: 550; color: hsl(var(--muted-foreground)); }
+.ghc-label h2 { flex: 1; margin: 0; font: inherit; }
+.ghc-label small { margin-left: 5px; font-size: inherit; font-weight: 450; opacity: .8; }
+.ghc-label .ghc-icon { width: 40px; height: 40px; }
+
+.ghc-rows { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+.ghc-row { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 16px; text-align: left; color: hsl(var(--foreground)); -webkit-tap-highlight-color: transparent; }
+button.ghc-row:active, a.ghc-row:active { background: hsl(var(--foreground) / .05); }
+.ghc-row + .ghc-row::before { content: ""; position: absolute; top: 0; right: 0; left: var(--ghc-rule, 16px); height: 1px; background: hsl(var(--phone-line)); }
+.ghc-row[data-kind] { --ghc-rule: 70px; }
+.ghc-time { flex: none; width: 42px; font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ghc-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ghc-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; line-height: 22px; font-weight: 500; }
+.ghc-sub { display: flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 19px; color: hsl(var(--muted-foreground)); }
+.ghc-sub > span { overflow: hidden; text-overflow: ellipsis; }
+.ghc-sub[data-urgent] { color: #B45309; }
+html.dark .ghc-sub[data-urgent] { color: #F59E0B; }
+.ghc-row[data-done] .ghc-title { color: hsl(var(--muted-foreground)); text-decoration: line-through; text-decoration-color: hsl(var(--muted-foreground) / .5); }
+.ghc-row[data-past] { opacity: .6; }
+.ghc-streak { flex: none; display: inline-flex; align-items: center; gap: 3px; font-size: 14px; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+.ghc-empty { margin: 4px 16px; font-size: 15px; color: hsl(var(--muted-foreground)); }
+
+/* a round tick, 44px touch area around a 24px circle */
+.ghc-tick { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -8px 8px -8px -10px; -webkit-tap-highlight-color: transparent; }
+.ghc-tick > i { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 9999px; box-shadow: inset 0 0 0 2px hsl(var(--muted-foreground) / .55); color: #fff; }
+.ghc-tick[aria-pressed="true"] > i { background: hsl(var(--primary)); box-shadow: none; }
+.ghc-tick:disabled { opacity: .5; }
+
+/* ---------------------------------------------------------------- Чаты */
+.ghc-lead { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: hsl(var(--phone-soft)); box-shadow: inset 0 0 0 1px hsl(var(--phone-line)); font-size: 13px; font-weight: 700; letter-spacing: .01em; color: hsl(var(--text-secondary)); }
+.ghc-lead[data-round] { border-radius: 9999px; background: transparent; box-shadow: none; color: hsl(var(--foreground)); }
+.ghc-lead[data-round] svg { width: 22px; height: 22px; }
+.ghc-chats-row { --ghc-rule: 68px; min-height: 64px; }
+.ghc-meta { flex: none; align-self: stretch; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 6px; padding: 3px 0; font-size: 13.5px; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+.ghc-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 9999px; background: hsl(var(--primary)); color: #fff; font-size: 13px; font-weight: 650; }
+.ghc-spin { flex: none; width: 13px; height: 13px; border-radius: 9999px; border: 2px solid hsl(var(--primary) / .25); border-top-color: hsl(var(--primary)); animation: ghc-rot .9s linear infinite; }
+@keyframes ghc-rot { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ghc-spin { animation: none; } }
+.ghc-note { margin: 8px 16px; font-size: 15px; color: hsl(var(--muted-foreground)); }
+.ghc-note button { margin-left: 8px; padding: 0; color: hsl(var(--primary)); font: inherit; }
+
+/* ---------------------------------------------------------------- поиск */
+.ghc-search { display: flex; flex-direction: column; flex: 1; min-height: 0; padding-top: var(--phone-safe-top, 0px); }
+.ghc-search-bar { display: flex; align-items: center; gap: 4px; flex: none; padding: 8px 8px 4px 16px; }
+.ghc-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 4px 0 14px; border-radius: 14px; background: hsl(var(--phone-soft)); color: hsl(var(--muted-foreground)); }
+.ghc-field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font-size: 17px; color: hsl(var(--foreground)); }
+.ghc-field input::-webkit-search-cancel-button { display: none; }
+.ghc-field .ghc-icon { width: 36px; height: 36px; }
+.ghc-cancel { flex: none; min-height: 44px; padding: 0 8px; font-size: 17px; color: hsl(var(--primary)); }
+.ghc-results { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 24px; }
+.ghc-results mark { background: none; color: inherit; font-weight: 700; }
+.ghc-ico { flex: none; display: inline-flex; width: 28px; justify-content: center; color: hsl(var(--muted-foreground)); }
+.ghc-hit-time { flex: none; align-self: flex-start; padding-top: 2px; font-size: 13.5px; color: hsl(var(--muted-foreground)); }

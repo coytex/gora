@@ -1,0 +1,3 @@
+<resources><string name="app_name">Gora</string>
+  <string name="pairing_scan_prompt">Наведите камеру на QR-код в Gora на компьютере</string>
+</resources>

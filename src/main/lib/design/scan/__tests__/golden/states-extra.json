@@ -1,0 +1,39 @@
+{
+  "app/dash/inner/page.tsx": {
+    "loading": {
+      "found": true,
+      "file": "app/dash/loading.tsx",
+      "line": 1
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "app/plain/page.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "app/two/page.tsx": {
+    "loading": {
+      "found": true,
+      "file": "lib/hop2.ts",
+      "line": 4
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  }
+}

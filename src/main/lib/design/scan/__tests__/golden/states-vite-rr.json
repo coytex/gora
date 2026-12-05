@@ -1,0 +1,147 @@
+{
+  "src/pages/dashboard.tsx": {
+    "loading": {
+      "found": true,
+      "file": "src/pages/dashboard.tsx",
+      "line": 7
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "src/pages/help/faq.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "src/pages/help/home.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "src/pages/help/layout.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "src/pages/legacy.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "src/pages/login.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "src/pages/not-found.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "src/pages/product-detail.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "src/pages/products.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "src/pages/reports.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "src/pages/settings/home.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "src/pages/settings/layout.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  },
+  "src/pages/settings/profile.tsx": {
+    "loading": {
+      "found": false
+    },
+    "empty": {
+      "found": false
+    },
+    "error": {
+      "found": false
+    }
+  }
+}

@@ -1,0 +1,84 @@
+# Gora voice sidecars — one compose project (overcomplexity audit §2.6).
+#
+# Replaces three hand-started containers (gora-speech via a bare `docker run
+# :latest-cpu`, and omnivoice/phoneme from compose files copied into /srv/gora/*).
+# Flags here match what the live containers actually run.
+#
+# They must share the gora-server network so the server reaches them by name
+# (GORA_VOICE_LOCAL_URL=http://gora-speech:8000). That network is created by the
+# main `gora` compose project, so it is referenced here as external. The former
+# `gora-emotive` sidecar is retired and not included (its image/data are removed
+# separately; data kept).
+#
+# Bring up the whole voice stack:   docker compose -f deploy/sidecars/compose.yml --profile voice up -d
+# Just ASR:                         docker compose -f deploy/sidecars/compose.yml --profile asr   up -d
+name: gora-sidecars
+
+services:
+  gora-speech:
+    profiles: ["voice", "asr"]
+    # Pinned by digest, as the live container runs it.
+    image: ghcr.io/speaches-ai/speaches@sha256:21e3df06d842fb7802ab470dd77c25f0e8c0d22950e8d8c6ae886e851af53ef8
+    container_name: gora-speech
+    restart: unless-stopped
+    command: ["uvicorn", "--factory", "speaches.main:create_app"]
+    environment:
+      WHISPER__INFERENCE_DEVICE: cpu
+      WHISPER__COMPUTE_TYPE: int8
+      WHISPER__TTL: "-1"
+      UVICORN_HOST: 0.0.0.0
+      UVICORN_PORT: "8000"
+      HF_HUB_ENABLE_HF_TRANSFER: "0"
+      DO_NOT_TRACK: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    volumes:
+      - /srv/gora/speech/hf-cache:/home/ubuntu/.cache/huggingface
+    # Published on loopback for local probing; the server reaches it in-network.
+    ports:
+      - "127.0.0.1:8123:8000"
+    networks: [gora]
+
+  gora-omnivoice:
+    profiles: ["voice", "tts"]
+    image: gora-omnivoice:local
+    build:
+      context: ../omnivoice
+    container_name: gora-omnivoice
+    restart: unless-stopped
+    command: ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    environment:
+      OMNIVOICE_THREADS: "16"
+      HF_HOME: /models/hf
+      HOME: /tmp
+      NUMBA_CACHE_DIR: /tmp/numba
+      XDG_CACHE_HOME: /tmp/.cache
+      MPLCONFIGDIR: /tmp/mpl
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - /srv/gora/profile/data/voice-clones:/clones
+      - /srv/gora/omnivoice/models:/models
+    networks: [gora]
+
+  gora-phoneme:
+    profiles: ["voice", "tts"]
+    image: gora-phoneme:local
+    build:
+      context: ../phoneme
+    container_name: gora-phoneme
+    restart: unless-stopped
+    command: ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    environment:
+      PHONEME_THREADS: "8"
+      HF_HOME: /models
+      PHONEMIZER_ESPEAK_LIBRARY: /usr/lib/x86_64-linux-gnu/libespeak-ng.so.1
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - /srv/gora/phoneme/hf-cache:/models
+    networks: [gora]
+
+networks:
+  # Created by the main `gora` compose project (network gora_gora); joined here so
+  # the server resolves these sidecars by container name.
+  gora:
+    external: true
+    name: gora_gora

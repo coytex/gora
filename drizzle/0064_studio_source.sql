@@ -1,0 +1,1 @@
+ALTER TABLE `studio_generations` ADD `source_json` text;

@@ -1,0 +1,5 @@
+<resources>
+    <!-- Same as darkColors.bg in src/theme/tokens.ts: the canvas behind the system bars in the dark theme. -->
+    <color name="gora_window_dark">#0E0E10</color>
+    <color name="gora_window_light">#FBFAF8</color>
+</resources>

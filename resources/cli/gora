@@ -1,0 +1,16 @@
+#!/bin/bash
+# gora CLI launcher
+# Opens Gora app with the specified directory
+
+DIR="${1:-.}"
+
+if [[ "$DIR" != /* ]]; then
+  DIR="$(cd "$DIR" 2>/dev/null && pwd)"
+fi
+
+if [ -z "$DIR" ] || [ ! -d "$DIR" ]; then
+  echo "Error: Invalid directory"
+  exit 1
+fi
+
+open -a "Gora" --args "$DIR"

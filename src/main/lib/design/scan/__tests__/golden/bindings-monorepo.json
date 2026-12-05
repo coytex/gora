@@ -1,0 +1,77 @@
+{
+  "bindings": [
+    {
+      "id": "binding-h6yyfu",
+      "screen": "screen:admin/users",
+      "endpoint": "endpoint:GET /api/users",
+      "file": "apps/admin/app/routes/users.tsx",
+      "line": 4,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "id": "binding-1pr6j0",
+      "screen": "screen:admin/users.userid",
+      "endpoint": "endpoint:POST /api/users/{}/ban",
+      "file": "apps/admin/app/routes/user-detail.tsx",
+      "line": 2,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "id": "binding-1ygqiea",
+      "screen": "screen:web/billing",
+      "endpoint": "endpoint:GET /api/invoices",
+      "file": "apps/web/src/app/billing/page.tsx",
+      "line": 4,
+      "matched": 1,
+      "unmatched": 0
+    }
+  ],
+  "calls": [
+    {
+      "file": "apps/admin/app/routes/users.tsx",
+      "line": 4,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/users",
+      "endpoint": "endpoint:GET /api/users",
+      "screen": "screen:admin/users"
+    },
+    {
+      "file": "apps/admin/app/routes/user-detail.tsx",
+      "line": 2,
+      "method": "POST",
+      "callKey": "endpoint:POST /api/users/{}/ban",
+      "endpoint": "endpoint:POST /api/users/{}/ban",
+      "screen": "screen:admin/users.userid"
+    },
+    {
+      "file": "apps/web/src/app/billing/page.tsx",
+      "line": 4,
+      "method": "GET",
+      "callKey": "endpoint:GET /api/invoices",
+      "endpoint": "endpoint:GET /api/invoices",
+      "screen": "screen:web/billing"
+    }
+  ],
+  "totals": {
+    "total": 3,
+    "matched": 3,
+    "unmatched": 0
+  },
+  "files": {
+    "admin:/users": [
+      "apps/admin/app/routes/users.tsx"
+    ],
+    "admin:/users/:userId": [
+      "apps/admin/app/routes/user-detail.tsx"
+    ],
+    "web:/billing": [
+      "apps/web/src/app/billing/page.tsx"
+    ],
+    "web:/": [
+      "apps/web/src/app/page.tsx"
+    ]
+  },
+  "truncated": false
+}

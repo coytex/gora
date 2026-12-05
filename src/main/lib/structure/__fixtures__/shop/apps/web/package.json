@@ -1,0 +1,6 @@
+{
+  "name": "@shop/web",
+  "private": true,
+  "dependencies": { "react": "^18.3.0", "axios": "^1.7.0", "hono": "^4.0.0" },
+  "devDependencies": { "vite": "^5.0.0" }
+}

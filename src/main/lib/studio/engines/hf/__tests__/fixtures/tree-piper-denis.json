@@ -1,0 +1,44 @@
+[
+ {
+  "type": "directory",
+  "oid": "857510ff8c8564df3dcf6991ececd5753813f8ea",
+  "size": 0,
+  "path": "ru/ru_RU/denis/medium/samples"
+ },
+ {
+  "type": "file",
+  "oid": "a97e89d1da2fcbced2e4a42ac49a670a1c19c8a8",
+  "size": 418,
+  "path": "ru/ru_RU/denis/medium/MODEL_CARD"
+ },
+ {
+  "type": "file",
+  "oid": "e8ab2c702a0bddc7e583fa1c95104de2b2a9dc2f",
+  "size": 63221984,
+  "lfs": {
+   "oid": "879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841",
+   "size": 63221984,
+   "pointerSize": 133
+  },
+  "xetHash": "a75aaa81894398a3ae26c74745572e1a6d2e00d596170c321228cab03feff877",
+  "path": "ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx"
+ },
+ {
+  "type": "file",
+  "oid": "59da8d82e1416c9b53095278419c410ad2ed324b",
+  "size": 6196,
+  "path": "ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx.json"
+ },
+ {
+  "type": "file",
+  "oid": "ad369e966e486d5b3976936998d90fb48b3be3c7",
+  "size": 75250,
+  "lfs": {
+   "oid": "e41b492e408aa93958b19f6cbbdd28c5ae592f40861ba8d97d0d6e30432d5095",
+   "size": 75250,
+   "pointerSize": 130
+  },
+  "xetHash": "6cef9ba0432fc0572b223afd13155d316d739cbc5c2366621f7eb0498813f40e",
+  "path": "ru/ru_RU/denis/medium/samples/speaker_0.mp3"
+ }
+]

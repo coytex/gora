@@ -1,0 +1,53 @@
+# Gora server, universal compose for the desktop installer (design stage 0/2).
+# Nothing here is specific to one host: the installer writes the env file (image, ids, limits, data dir) and runs
+#   docker compose -p gora -f compose.yml --env-file gora-server.env up -d
+# The port is published on loopback only; the desktop reaches it through an SSH forward. The container gets no
+# docker.sock and no external networks.
+name: gora
+
+services:
+  server:
+    image: ${GORA_IMAGE}
+    container_name: gora-server
+    init: true
+    restart: unless-stopped
+    user: "${GORA_UID}:${GORA_GID}"
+    entrypoint:
+      - bash
+      - -c
+      - |
+        mkdir -p "$$HOME"
+        exec node --max-old-space-size=${GORA_NODE_HEAP_MB:-4096} /opt/gora/server.cjs --profile "$$GORA_PROFILE" --listen 0.0.0.0:4820 "$$@"
+      - --
+    ports:
+      - "127.0.0.1:4820:4820"
+    env_file:
+      - ${GORA_DATA_DIR:-/srv/gora}/secrets/gora-server.env
+    environment:
+      GORA_PROFILE: /srv/gora/profile
+      GORA_VAULT_STAGING_ROOT: /srv/gora/vault-staging
+      HOME: /srv/gora/profile/home
+      SHELL: /bin/bash
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ${GORA_DATA_DIR:-/srv/gora}/profile:/srv/gora/profile
+      - ${GORA_DATA_DIR:-/srv/gora}/files:/srv/gora/files
+      - ${GORA_DATA_DIR:-/srv/gora}/vault-staging:/srv/gora/vault-staging
+    mem_limit: ${GORA_MEM_LIMIT:-4g}
+    memswap_limit: ${GORA_MEMSWAP_LIMIT:-${GORA_MEM_LIMIT:-4g}}
+    pids_limit: 4096
+    ulimits:
+      core: 0
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4820/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"

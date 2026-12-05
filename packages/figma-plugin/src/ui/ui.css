@@ -1,0 +1,59 @@
+:root {
+  --bg: var(--figma-color-bg, #ffffff);
+  --bg2: var(--figma-color-bg-secondary, #f5f5f5);
+  --fg: var(--figma-color-text, #1a1a1a);
+  --fg2: var(--figma-color-text-secondary, #6b6b6b);
+  --line: var(--figma-color-border, #e3e3e3);
+  --accent: #0034ff;
+  --accent-fg: #ffffff;
+  --danger: var(--figma-color-text-danger, #d4351c);
+  --ok: var(--figma-color-text-success, #1a7f37);
+}
+html.figma-dark, html[data-theme="dark"] {
+  --bg: var(--figma-color-bg, #1e1e1e);
+  --bg2: var(--figma-color-bg-secondary, #2c2c2c);
+  --fg: var(--figma-color-text, #ffffff);
+  --fg2: var(--figma-color-text-secondary, #a8a8a8);
+  --line: var(--figma-color-border, #444444);
+  --accent: #5b7dff;
+  --accent-fg: #0b1230;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 12px/1.4 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+#app { display: flex; flex-direction: column; gap: 14px; padding: 14px; }
+header { display: flex; align-items: center; gap: 8px; min-width: 0; }
+h1 { font-size: 13px; font-weight: 600; margin: 0; white-space: nowrap; }
+.mark { width: 16px; height: 16px; border-radius: 4px; background: var(--accent); position: relative; flex: none; }
+.mark::after { content: ""; position: absolute; inset: 4px 3px 3px 4px; border-left: 2px solid var(--accent-fg); border-bottom: 2px solid var(--accent-fg); }
+.muted { color: var(--fg2); } .small { font-size: 11px; } .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.label { font-size: 11px; color: var(--fg2); margin-bottom: 6px; display: block; }
+section { display: flex; flex-direction: column; }
+.seg { display: flex; background: var(--bg2); border-radius: 6px; padding: 2px; gap: 2px; }
+.seg button { flex: 1; border: 0; background: transparent; color: var(--fg2); height: 24px; border-radius: 4px; font: inherit; cursor: pointer; }
+.seg button[aria-selected="true"] { background: var(--bg); color: var(--fg); box-shadow: 0 0 0 1px var(--line); }
+#scope-note { margin-top: 6px; min-height: 16px; }
+.counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.counts div { background: var(--bg2); border-radius: 6px; padding: 8px 6px; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.counts b { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.counts span { font-size: 10px; color: var(--fg2); }
+.counts.loading b { opacity: .4; }
+.check { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.check input { margin: 2px 0 0; accent-color: var(--accent); }
+.check span { display: flex; flex-direction: column; gap: 1px; }
+.check small { font-size: 11px; }
+input#code { height: 30px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 6px; padding: 0 10px; font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; margin-bottom: 6px; }
+input#code:focus, button:focus-visible, .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.actions { display: flex; gap: 8px; }
+.actions button { flex: 1; height: 32px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 600 12px inherit; font-family: inherit; cursor: pointer; }
+.actions button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.actions button:disabled { opacity: .45; cursor: default; }
+.bar { height: 4px; background: var(--bg2); border-radius: 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.link { border: 0; background: none; color: var(--fg2); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+.message { padding: 8px 10px; border-radius: 6px; background: var(--bg2); border-left: 3px solid var(--fg2); white-space: pre-wrap; }
+.message.err { border-left-color: var(--danger); } .message.ok { border-left-color: var(--ok); }
+[hidden] { display: none !important; }
+input#code::placeholder { letter-spacing: .08em; font-weight: 400; color: var(--fg2); opacity: .6; }
+.seg button:disabled, input:disabled { opacity: .5; cursor: default; }
+.check:has(input:disabled) { opacity: .5; cursor: default; }

@@ -1,0 +1,10 @@
+{
+  "name": "@acme/web",
+  "dependencies": {
+    "next": "15.1.0",
+    "react": "19.0.0",
+    "@acme/ui": "*",
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/postcss": "^4.1.0"
+  }
+}

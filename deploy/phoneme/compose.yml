@@ -1,0 +1,25 @@
+# Prepared for cs-deploy. Internal only: reachable from gora-server as http://gora-phoneme:8000.
+name: gora-phoneme
+services:
+  phoneme:
+    build: .
+    image: gora-phoneme:local
+    container_name: gora-phoneme
+    restart: unless-stopped
+    environment:
+      PHONEME_THREADS: "8"
+    volumes:
+      - /srv/gora/phoneme/hf-cache:/models
+    cpus: 8
+    mem_limit: 4g
+    pids_limit: 256
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [gora]
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+networks:
+  gora:
+    name: gora_gora
+    external: true

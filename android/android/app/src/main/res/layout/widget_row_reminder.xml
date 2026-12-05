@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/m_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/widget_row_bg"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:orientation="horizontal"
+    android:paddingStart="6dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/m_title"
+            style="@style/WidgetText.Row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:singleLine="false" />
+
+        <TextView
+            android:id="@+id/m_when"
+            style="@style/WidgetText.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/m_snooze"
+        style="@style/WidgetIconButton"
+        android:src="@drawable/widget_ic_snooze" />
+
+    <ImageView
+        android:id="@+id/m_done"
+        style="@style/WidgetIconButton"
+        android:src="@drawable/widget_ic_done" />
+</LinearLayout>

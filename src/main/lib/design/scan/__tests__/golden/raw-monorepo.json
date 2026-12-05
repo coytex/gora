@@ -1,0 +1,11 @@
+[
+  {
+    "file": "apps/web/src/app/billing/[invoiceId]/page.tsx",
+    "colors": 1,
+    "sizes": 0,
+    "spacing": 0,
+    "lines": [
+      2
+    ]
+  }
+]

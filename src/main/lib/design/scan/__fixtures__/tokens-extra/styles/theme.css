@@ -1,0 +1,34 @@
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --primary: 222.2 47.4% 11.2%;
+    --ring: var(--primary);
+    --radius: 0.5rem;
+    --tw-ring-offset: 0;
+    --radix-popper-x: 3px;
+    --long: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa;
+    --font-weight-bold: 700;
+    --text-lg: 18px;
+  }
+  .dark:root {
+    --background: 222.2 84% 4.9%;
+  }
+  [data-theme="light"] {
+    --surface: #fefefe;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --paper: #fafafa;
+  }
+}
+
+@theme inline {
+  --color-ring: var(--ring);
+  --font-mono: ui-monospace, "SF Mono", monospace;
+}
+
+.card {
+  --local: #123456;
+}

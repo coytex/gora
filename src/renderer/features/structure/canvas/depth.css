@@ -1,0 +1,76 @@
+/*
+ * Depth of the structure map: flat cards on a few planes. The canvas root (.gora-depth) carries the eased pointer as
+ * --depth-x / --depth-y (canvas px for a plane whose shift is 1); every node wrapper (.gora-plane) multiplies it by its
+ * own --plane-shift, so one variable write per frame moves a whole plane on the compositor. Shadows grow and soften
+ * toward the viewer: cool grey in the light theme, deep low-alpha black in the dark one. No glow, no colour.
+ */
+.gora-depth {
+  --depth-x: 0px;
+  --depth-y: 0px;
+}
+
+.gora-depth[data-depth="on"] {
+  --depth-ink: 38 50 72;
+  --shadow-outside: 0 1px 2px rgb(var(--depth-ink) / 0.05);
+  --shadow-data: 0 1px 2px rgb(var(--depth-ink) / 0.06), 0 3px 7px -1px rgb(var(--depth-ink) / 0.07);
+  --shadow-api: 0 1px 2px rgb(var(--depth-ink) / 0.06), 0 6px 14px -2px rgb(var(--depth-ink) / 0.1);
+  --shadow-client: 0 2px 3px rgb(var(--depth-ink) / 0.06), 0 12px 24px -4px rgb(var(--depth-ink) / 0.13);
+  --shadow-lift: 0 2px 4px rgb(var(--depth-ink) / 0.07), 0 18px 36px -6px rgb(var(--depth-ink) / 0.17);
+}
+.dark .gora-depth[data-depth="on"] {
+  --depth-ink: 0 0 0;
+  --shadow-outside: 0 1px 2px rgb(var(--depth-ink) / 0.24);
+  --shadow-data: 0 1px 2px rgb(var(--depth-ink) / 0.3), 0 3px 7px -1px rgb(var(--depth-ink) / 0.28);
+  --shadow-api: 0 1px 3px rgb(var(--depth-ink) / 0.32), 0 6px 14px -2px rgb(var(--depth-ink) / 0.36);
+  --shadow-client: 0 2px 4px rgb(var(--depth-ink) / 0.34), 0 12px 26px -4px rgb(var(--depth-ink) / 0.44);
+  --shadow-lift: 0 2px 5px rgb(var(--depth-ink) / 0.36), 0 18px 38px -6px rgb(var(--depth-ink) / 0.5);
+}
+
+.gora-depth[data-depth="on"] .gora-plane {
+  transform: translate3d(calc(var(--depth-x) * var(--plane-shift, 0)), calc(var(--depth-y) * var(--plane-shift, 0)), 0);
+}
+/* Promoted only while the planes may move; the floor never does */
+.gora-depth[data-depth="on"][data-depth-motion="full"] .gora-plane:not([data-plane="floor"]),
+.gora-depth[data-depth="on"][data-depth-motion="lite"] .gora-plane:not([data-plane="floor"]) {
+  will-change: transform;
+}
+
+.gora-plane[data-plane="outside"] { --plane-shadow: var(--shadow-outside); }
+.gora-plane[data-plane="data"] { --plane-shadow: var(--shadow-data); }
+.gora-plane[data-plane="api"] { --plane-shadow: var(--shadow-api); }
+.gora-plane[data-plane="client"] { --plane-shadow: var(--shadow-client); }
+.gora-plane[data-lift="true"] { --plane-shadow: var(--shadow-lift); }
+
+/* Atmosphere: what lies outside the system is a touch paler */
+.gora-depth[data-depth="on"] .gora-plane[data-plane="outside"] {
+  opacity: 0.9;
+  filter: saturate(0.75);
+}
+
+/* The ring of a selected card is a box-shadow too: keep it in front of the plane shadow */
+.gora-depth[data-depth="on"] .gora-depth-card {
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--plane-shadow, 0 0 #0000);
+  transition: opacity 150ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.gora-depth[data-depth="on"] .gora-plane[data-lift="true"] .gora-depth-card {
+  transform: scale(1.02);
+}
+/* What is off the looked-at path steps back, and still reads */
+.gora-graph .gora-dim { opacity: 0.55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gora-depth[data-depth="on"] .gora-plane { transform: none; will-change: auto; }
+  .gora-depth[data-depth="on"] .gora-depth-card { transition: none; }
+}
+
+/*
+ * Detail by scale (the map and the data view, see ZoomDetail): zoomed out, titles grow by --lod so they stay readable
+ * on screen, and from data-lod="far" on the small print that could not be read is not drawn at all.
+ */
+.gora-graph { --lod: 1; }
+.gora-graph .gora-lod-title { font-size: calc(var(--lod-base, 14px) * var(--lod, 1)); line-height: 1.2; }
+.gora-graph .gora-lod-head { font-size: calc(12px * min(var(--lod, 1), 1.84)); line-height: 1.2; }
+.gora-graph[data-lod="far"] .gora-lod-sub,
+.gora-graph[data-lod="far"] .gora-lod-aux { display: none; }
+/* An address that does not fit loses its start, not its end (the text itself stays left to right) */
+.gora-graph .gora-tail { direction: rtl; text-align: left; }

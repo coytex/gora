@@ -1,0 +1,9 @@
+[Unit]
+Description=Gora data backup (one copy in /srv/gora/backups/copy)
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/srv/gora/backup/backup.sh
+Nice=10
+IOSchedulingClass=idle

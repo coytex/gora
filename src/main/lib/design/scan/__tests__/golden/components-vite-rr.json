@@ -1,0 +1,24 @@
+[
+  {
+    "id": "component-1cw2s7k",
+    "name": "Badge",
+    "file": "src/components/ui/badge.tsx",
+    "line": 7,
+    "usedBy": 1,
+    "variants": [
+      "tone:neutral",
+      "tone:success",
+      "tone:danger"
+    ],
+    "props": [
+      "tone"
+    ]
+  },
+  {
+    "id": "component-69x9a6",
+    "name": "Sidebar",
+    "file": "src/components/layout/sidebar.tsx",
+    "line": 1,
+    "usedBy": 1
+  }
+]

@@ -1,0 +1,151 @@
+/* Collection pages (list + detail): the list column, its rows, and the detail scroll.
+   Selectors are scoped under .gora-settings so they win regardless of stylesheet order. */
+.gora-settings .settings-collection { display:flex; height:100%; min-height:0; min-width:0; overflow:hidden; }
+/* The list column is a filled tile; the detail sits on the bare panel. */
+.gora-settings .settings-collection-list { display:flex; flex-shrink:0; min-width:0; min-height:0; margin-bottom:16px; overflow:hidden; border-radius:16px; background:var(--set-fill-1); }
+.gora-settings .settings-collection-detail { display:flex; flex:1; flex-direction:column; min-width:0; min-height:0; overflow:hidden; }
+.gora-settings .settings-collection-detail-host { flex:1; min-height:0; min-width:0; overflow:hidden; }
+.gora-settings .settings-collection-scroll { height:100%; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-gutter:stable; }
+/* ── List column ── */
+.settings-collection-column { display:flex; flex-direction:column; height:100%; min-height:0; min-width:0; }
+.settings-collection-toolbar { display:flex; align-items:center; gap:4px; flex-shrink:0; padding:8px 8px 6px; }
+.settings-collection-search { display:flex; align-items:center; gap:8px; flex:1; min-width:0; height:28px; padding:0 8px; border-radius:9px; background:var(--set-fill-1); color:hsl(var(--muted-foreground)); }
+.settings-collection-search:focus-within { outline:2px solid hsl(var(--ring)/.6); }
+.settings-collection-search>svg { width:16px; height:16px; flex-shrink:0; }
+.gora-settings .settings-pane .settings-collection-search input,.settings-collection-search input { flex:1; min-width:0; height:auto; border-radius:0; background:transparent; outline:none; color:hsl(var(--foreground)); font-size:13px; user-select:text; }
+.settings-collection-search input::placeholder { color:hsl(var(--muted-foreground)); }
+.settings-collection-toolbar>button { flex-shrink:0; color:hsl(var(--muted-foreground)); }
+.settings-collection-toolbar>button:hover:not(:disabled) { color:hsl(var(--foreground)); }
+.settings-collection-toolbar>button svg { width:16px; height:16px; }
+.settings-collection-items { flex:1; min-height:0; overflow:auto; padding:0 8px 12px; outline:none; scrollbar-width:thin; }
+.settings-collection-items>*+* { margin-top:12px; }
+.settings-collection-group { display:flex; flex-direction:column; gap:0; }
+.settings-collection-group-title { padding:2px 8px 4px; margin:0; color:hsl(var(--muted-foreground)); font-size:12px; font-weight:500; line-height:16px; user-select:none; }
+.settings-collection-group-title+.settings-collection-group-title { margin-top:8px; }
+/* Rows: 32 px single line, 44 px with a subtitle. */
+.settings-collection-item { display:flex; align-items:center; gap:10px; width:100%; min-height:32px; padding:4px 12px; border-radius:12px; text-align:left; color:hsl(var(--text-secondary)); transition:background-color var(--duration) var(--ease-out),color var(--duration) var(--ease-out); }
+button.settings-collection-item { cursor:pointer; }
+button.settings-collection-item:hover { background:var(--set-fill-1); color:hsl(var(--foreground)); }
+.settings-collection-item[data-selected] { background:var(--set-fill-2); color:hsl(var(--foreground)); }
+.settings-collection-item[data-tone=error] { box-shadow:inset 2px 0 0 hsl(var(--negative)); }
+.settings-collection-item[data-muted] .settings-collection-item-title { color:hsl(var(--muted-foreground)); }
+.settings-collection-item-leading { display:flex; align-items:center; justify-content:center; flex-shrink:0; min-width:16px; min-height:16px; color:hsl(var(--muted-foreground)); font-size:12px; font-weight:500; }
+.settings-collection-item-leading>svg,.settings-collection-item-leading>img { width:16px; height:16px; }
+.settings-collection-item-copy { display:flex; flex-direction:column; flex:1; min-width:0; }
+.settings-collection-item-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; line-height:20px; }
+.settings-collection-item[data-selected] .settings-collection-item-title { font-weight:500; }
+.settings-collection-item-subtitle { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:hsl(var(--muted-foreground)); font-size:12px; line-height:16px; }
+.settings-collection-item-trailing { display:flex; align-items:center; gap:4px; flex-shrink:0; color:hsl(var(--muted-foreground)); font-size:12px; line-height:16px; }
+.settings-collection-item-trailing kbd { height:20px; min-width:20px; padding:0 4px; font-size:12px; }
+.settings-collection-footer { flex-shrink:0; padding:8px 12px 12px; }
+.settings-collection-footer .settings-row { padding:0; min-height:0; }
+/* ── Empty states: inline, left-aligned ── */
+.settings-collection-empty { display:flex; flex-direction:column; gap:4px; padding:8px; }
+.settings-collection-empty-title { margin:0; color:hsl(var(--foreground)); font-size:13px; line-height:20px; font-weight:500; }
+.settings-collection-empty-description { margin:0; max-width:520px; color:hsl(var(--muted-foreground)); font-size:12px; line-height:16px; }
+.settings-collection-empty-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.settings-collection-detail-body>.settings-collection-empty { padding:0; }
+/* ── Detail pane ── */
+.settings-collection-detail-body { display:flex; flex-direction:column; gap:32px; width:100%; max-width:760px; min-width:0; padding:24px 0 56px 32px; }
+.settings-collection-detail-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; min-height:28px; }
+.settings-collection-detail-heading { min-width:0; flex:1; }
+.settings-collection-detail-heading h2 { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0; color:hsl(var(--foreground)); font-size:15px; line-height:20px; font-weight:600; letter-spacing:-.01em; overflow-wrap:anywhere; }
+.settings-collection-detail-heading p { margin:4px 0 0; color:hsl(var(--muted-foreground)); font-size:13px; line-height:20px; overflow-wrap:anywhere; }
+.settings-collection-detail-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.settings-collection-badge { display:inline-flex; align-items:center; height:20px; padding:0 8px; border-radius:999px; background:var(--set-fill-2); color:hsl(var(--muted-foreground)); font-size:12px; font-weight:500; }
+.settings-collection-badge[data-tone=ok] { background:hsl(var(--positive)/.12); color:hsl(var(--positive)); }
+.gora-settings .settings-collection-back { display:none; align-items:center; gap:4px; align-self:flex-start; flex-shrink:0; height:28px; margin:0 0 8px; padding:0 10px 0 6px; border-radius:999px; color:hsl(var(--muted-foreground)); font-size:13px; font-weight:500; }
+.gora-settings .settings-collection-back:hover { background:hsl(var(--foreground)/.045); color:hsl(var(--foreground)); }
+.gora-settings .settings-collection-back svg { width:16px; height:16px; }
+/* Key/value content and monospace values inside detail groups. */
+.settings-collection-mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; overflow-wrap:anywhere; user-select:text; }
+.settings-collection-chips { display:flex; flex-wrap:wrap; gap:4px; }
+.settings-collection-chips>span { display:inline-flex; align-items:center; height:20px; padding:0 8px; border-radius:999px; background:var(--set-fill-2); color:hsl(var(--muted-foreground)); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+.settings-collection-chips>span[data-tone=error] { background:hsl(var(--negative)/.1); color:hsl(var(--negative)); }
+/* Links in a group: a row that navigates (plugin components). */
+.settings-group>button.settings-row,.settings-group>a.settings-row { width:100%; text-align:left; cursor:pointer; transition:background-color var(--duration) var(--ease-out); }
+.settings-group>button.settings-row:hover,.settings-group>a.settings-row:hover { background:var(--set-fill-1); }
+.settings-row-chevron { width:16px; height:16px; color:hsl(var(--muted-foreground)); }
+/* The hotkey recorder is a control in a row. */
+.settings-hotkey-recorder { display:inline-flex; align-items:center; justify-content:center; gap:4px; min-width:96px; height:28px; padding:0 8px; border-radius:10px; background:transparent; color:hsl(var(--muted-foreground)); font-size:13px; transition:background-color var(--duration) var(--ease-out); }
+.settings-hotkey-recorder:hover { background:var(--set-fill-2); }
+.settings-hotkey-recorder[data-recording] { background:var(--set-fill-2); outline:2px solid hsl(var(--ring)/.7); }
+.settings-hotkey-recorder[data-conflict] { background:hsl(var(--destructive)/.12); }
+.settings-hotkey-keys { display:inline-flex; align-items:center; gap:4px; }
+/* Stacked rows for wide fields keep the group padding. */
+.settings-collection-detail-body .settings-row-stacked .settings-row-control>textarea,.settings-collection-detail-body .settings-row-stacked .settings-row-control>div { width:100%; }
+.settings-collection-detail-body textarea { min-width:0; font-size:13px; }
+.settings-collection-detail-body .settings-card { overflow:hidden; }
+.settings-collection-detail-body .settings-card.settings-collection-preview { cursor:pointer; min-height:120px; transition:background-color var(--duration) var(--ease-out); }
+.settings-collection-detail-body .settings-card.settings-collection-preview:hover { background:var(--set-fill-2); }
+.settings-collection-command-list { display:flex; flex-direction:column; gap:8px; width:100%; }
+.settings-collection-command-list>div { display:flex; align-items:center; gap:8px; }
+.settings-collection-command-list input { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+.settings-collection-icon-button { position:relative; display:flex; align-items:center; justify-content:center; width:32px; height:32px; overflow:hidden; border-radius:10px; background:var(--set-fill-2); cursor:pointer; }
+.settings-collection-icon-button img { width:100%; height:100%; object-fit:cover; }
+.settings-collection-icon-button>svg { width:18px; height:18px; color:hsl(var(--muted-foreground)); }
+.settings-collection-icon-button>span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgb(0 0 0/.5); color:#fff; opacity:0; transition:opacity var(--duration) var(--ease-out); }
+.settings-collection-icon-button:hover:not(:disabled)>span { opacity:1; }
+.settings-collection-icon-button>span svg { width:16px; height:16px; }
+.settings-collection-icon-button:disabled { cursor:default; }
+/* Two-column field grid in the server form. */
+.settings-collection-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; }
+.settings-collection-grid .settings-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.settings-field-label { color:hsl(var(--foreground)); font-size:13px; line-height:20px; font-weight:500; }
+.settings-field-hint { color:hsl(var(--muted-foreground)); font-size:12px; line-height:16px; }
+.settings-collection-copy { display:flex; align-items:flex-start; gap:8px; padding:8px 10px; border-radius:12px; background:var(--set-fill-2); }
+.settings-collection-copy code { flex:1; min-width:0; font-size:12px; line-height:16px; overflow-wrap:anywhere; user-select:all; }
+@media (max-width:960px) {
+  .gora-settings .settings-collection-back { display:flex; }
+  .gora-settings .settings-collection-list>div { width:100%!important; max-width:100%!important; min-width:0!important; }
+  .gora-settings .settings-collection[data-collection-view=list]>.settings-collection-list { flex:1; border-right:0; }
+  .gora-settings .settings-collection[data-collection-view=list]>.settings-collection-detail { display:none; }
+  .gora-settings .settings-collection[data-collection-view=detail]>.settings-collection-list { display:none; }
+  .gora-settings .settings-collection[data-collection-view=detail]>.settings-collection-detail { display:flex; }
+  .settings-collection-toolbar { padding-left:var(--settings-gutter); padding-right:calc(var(--settings-gutter) - 4px); }
+  .settings-collection-items { padding-left:calc(var(--settings-gutter) - 8px); padding-right:calc(var(--settings-gutter) - 8px); }
+  .settings-collection-footer { padding-left:var(--settings-gutter); padding-right:var(--settings-gutter); }
+  .settings-collection-detail-body { padding-top:16px; }
+}
+@media (max-width:640px) {
+  .settings-collection-detail-header { flex-direction:column; gap:8px; }
+  .settings-collection-grid { grid-template-columns:minmax(0,1fr); }
+}
+/* Sub-captions inside a detail group (plugin component kinds). */
+.settings-collection-detail-body .settings-group>.settings-group-note { padding:8px 16px 4px; color:hsl(var(--foreground)); font-size:12px; font-weight:500; }
+.gora-settings .settings-collection-list>aside,.gora-settings .settings-collection-list>div { height:100%; min-height:0; }
+.settings-collection-footer .settings-row { flex-direction:column; align-items:stretch; gap:8px; }
+.settings-collection-footer .settings-row-control { max-width:none; justify-content:flex-start; }
+.settings-collection-footer .settings-row-control>[role=combobox],.settings-collection-footer .settings-row-control>button { width:100%; }
+.settings-collection-footer .settings-row-description { font-size:12px; }
+.settings-collection-clamp { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+
+/* Collection pages use the page column: the title, the list tile and the detail share its edges. */
+@media (max-width:960px) {
+  .gora-settings .settings-collection-detail-body { padding-left:0; }
+  .gora-settings .settings-collection-back { margin-left:-4px; }
+}
+
+.settings-collection-list-empty { padding:8px 10px; font-size:13px; color:hsl(var(--muted-foreground)); }
+
+/* ── Projects: a picker at the top of an ordinary page, the form on the full column ── */
+.settings-project-page { display:flex; flex-direction:column; gap:24px; min-width:0; }
+.settings-project-bar { display:flex; align-items:center; gap:8px; min-width:0; }
+.settings-project-picker { display:inline-flex; align-items:center; gap:8px; max-width:100%; height:32px; padding:0 10px 0 8px; border-radius:999px; background:var(--set-fill-2); color:hsl(var(--foreground)); font-size:13px; line-height:18px; transition:background-color var(--duration) var(--ease-out); }
+.settings-project-picker:hover:not(:disabled),.settings-project-picker[data-state=open] { background:var(--set-fill-3); }
+.settings-project-picker:focus-visible { outline:2px solid hsl(var(--ring)/.7); outline-offset:2px; }
+.settings-project-picker-label { color:hsl(var(--muted-foreground)); }
+.settings-project-picker-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500; }
+.settings-project-picker>svg:last-child { width:14px; height:14px; flex-shrink:0; color:hsl(var(--muted-foreground)); }
+/* The popover is portalled out of the settings root, so it brings its own fills. */
+.settings-project-popover[data-popover] { --set-fill-1:hsl(var(--foreground)/.05); --set-fill-2:hsl(var(--foreground)/.09); display:flex; flex-direction:column; width:320px; max-height:min(420px,calc(100vh - 32px)); padding:6px; overflow:hidden; border:0; border-radius:16px; background:hsl(var(--raised)); box-shadow:none; }
+.settings-project-popover .settings-collection-search { flex:none; height:32px; margin-bottom:4px; border-radius:10px; }
+.settings-project-popover-items { flex:1; min-height:0; overflow:auto; scrollbar-width:thin; }
+.settings-project-popover .settings-collection-item[data-active]:not([data-selected]) { background:var(--set-fill-1); color:hsl(var(--foreground)); }
+.settings-project-popover-footer { flex:none; margin-top:4px; }
+.settings-project-popover-footer .settings-collection-item-leading>svg { width:14px; height:14px; }
+/* The project form reuses the collection detail without its own scroll, padding or title. */
+.gora-settings .settings-project-page .settings-collection-scroll { height:auto; overflow:visible; scrollbar-gutter:auto; }
+.gora-settings .settings-project-page .settings-collection-detail-body { max-width:none; padding:0; gap:32px; }
+.gora-settings .settings-project-page .settings-collection-detail-header { display:none; }
+.gora-settings .settings-pane:has(.settings-project-page) .settings-form-body { padding-top:16px; }

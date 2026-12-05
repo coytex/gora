@@ -1,0 +1,84 @@
+# Dependencies (no trailing slash: also ignores a node_modules symlink in a worktree)
+node_modules
+
+# Build outputs
+dist/
+release/
+!scripts/release/
+release-*/
+out/
+server-dist/
+/index.js
+
+# IDE
+.idea/
+*.swp
+*.swo
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
+._*
+.AppleDouble
+
+# Lockfiles from other package managers (npm is the only package manager; package-lock.json is committed)
+bun.lock
+bun.lockb
+pnpm-lock.yaml
+yarn.lock
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# electron-vite temp files
+electron.vite.config.*.mjs
+
+# Claude binary (downloaded at build time)
+resources/bin/
+
+# Local tool output, evidence and scratch (never commit)
+.unlazy/
+.claude-out/
+.syntx-tmp/
+.debug/
+.claude/worktrees/
+.claude/settings.local.json
+resources/server-image/*.tar
+resources/server-image/*.tar.gz
+resources/server-image/*.tgz
+resources/server-image/*.part
+
+# local agent state
+.claude/
+
+# Append to .gitignore of the public repo
+# Agent harness and private working directories (never export these)
+.claude/*-harness/
+.claude/worktrees/
+.claude/settings.local.json
+.claude-out/
+.unlazy/
+private/
+# Enrolment and signing material
+.pairing/
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+id_ed25519*
+enroll_ed25519*
+# Local environment
+.env
+.env.*
+!.env.example
+deploy/server/.env
+# Local profiles and build output
+.local-profile/
+server-dist/

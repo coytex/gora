@@ -1,0 +1,58 @@
+Gora
+Copyright (C) 2026 Coytx & Dopnex
+
+Gora is licensed under the GNU Affero General Public License, version 3 only (SPDX: AGPL-3.0-only).
+The full text is in LICENSE. A commercial licence is available, see COMMERCIAL.md.
+
+Corresponding source: https://github.com/coytex/gora (the tag of the release you received).
+
+--------------------------------------------------------------------------------
+Upstream portions: 1Code, licensed under the Apache License 2.0
+--------------------------------------------------------------------------------
+
+Gora began from the 1Code project (https://github.com/21st-dev/1code), published by 21st.dev
+under the Apache License, Version 2.0. Portions of Gora's source code, mainly in the agent chat interface, UI
+components and Electron main-process plumbing, are derived from 1Code and remain available under the Apache
+License 2.0. The unmodified licence text is in LICENSES/Apache-2.0.txt.
+
+    Copyright (c) 21st.dev and the 1Code contributors
+
+Gora has modified these files. The modifications are recorded in the version control history of this repository and are described here as a statement of change, as required by section 4(b) of the
+Apache License 2.0: the files were renamed, restructured, extended with Gora's server, task and workspace features,
+and rebranded.
+
+Upstream contributors whose work is included: the contributors to 1Code (21st.dev).
+
+The Apache-2.0 licensed portions may be combined with Gora's AGPL-3.0-only code in one work, as allowed by both
+licences. Copies of the Apache-2.0 portions can be used under Apache-2.0 terms alone.
+
+--------------------------------------------------------------------------------
+Third-party components
+--------------------------------------------------------------------------------
+
+Each component below keeps its own licence. Complete, generated licence lists for the dependencies of a release are
+shipped inside the release artifacts (Settings, About, Licences) and can be regenerated from package-lock.json.
+
+- elkjs 0.9.3, Eclipse Public License 2.0, https://github.com/kieler/elkjs. Used unmodified, loaded as a separate
+  library. Source: https://github.com/kieler/elkjs
+- @img/sharp-libvips-* (libvips), LGPL-3.0-or-later, https://github.com/lovell/sharp-libvips. Dynamically linked
+  shared libraries; replaceable. Source: https://github.com/libvips/libvips
+- @openai/codex and codex-acp, Apache-2.0, https://github.com/openai/codex
+- Lucide icons, ISC, https://lucide.dev
+- PT Sans font, SIL Open Font License 1.1, https://fonts.google.com/specimen/PT+Sans
+- caniuse-lite (build-time data), Creative Commons Attribution 4.0, https://github.com/browserslist/caniuse-lite
+- jszip, used under the MIT option of its MIT-or-GPL-3.0 dual licence
+- Open Design (https://github.com/nexu-io/open-design, Apache-2.0): ideas and data formats only, no files copied
+- All other npm dependencies: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, BlueOak-1.0.0 or similar permissive
+  licences, as recorded in package-lock.json
+
+Not part of this repository and not redistributed by it:
+
+- Anthropic's Claude Code binary and the Claude Agent SDK are proprietary software of Anthropic PBC, used under
+  Anthropic's terms. The binary is downloaded by `npm run claude:download` on your machine; it is not included in
+  the source tree.
+- Model weights for optional local models and voice have their own licences. Check each model's licence before use.
+
+Trademarks: Claude, Anthropic, OpenAI, Codex, Cursor, JetBrains, Visual Studio Code and other product names belong to
+their owners and appear only to identify compatible software. Gora is not affiliated with or endorsed by them.
+

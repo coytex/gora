@@ -1,0 +1,4 @@
+/* The phone CSS entry: imported once by phone-entry. Areas add their own CSS files next to their register.tsx. */
+@import "./phone-tokens.css";
+@import "./phone-shell.css";
+@import "./phone-sheets.css";

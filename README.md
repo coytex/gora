@@ -1,0 +1,216 @@
+<p align="center">
+  <img src="docs/assets/golem-hero.png" alt="The Gora golem" width="288">
+</p>
+
+<h1 align="center">Gora</h1>
+<p align="center"><b>A whole AI team. In one app, on your server.</b></p>
+<p align="center"><i>Made in Armenia and Russia</i></p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: AGPL-3.0-only" src="https://img.shields.io/badge/license-AGPL--3.0--only-blue"></a>
+  <a href="COMMERCIAL.md"><img alt="Commercial licence available" src="https://img.shields.io/badge/commercial%20licence-available-green"></a>
+  <a href="https://github.com/coytex/gora/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/coytex/gora/actions/workflows/ci.yml/badge.svg"></a>
+</p>
+
+Gora is a desktop app (macOS, Windows, Linux), a headless server, a web client and an Android app for working with AI
+agents the way you work with a team. You give tasks to agents from several providers, they work in parallel in
+isolated copies of your projects, ask you questions when they need a decision, and hand back finished, reviewable
+work. The server runs on your own machine, so your code, files and credentials stay with you.
+
+![Gora desktop, light theme: the home screen](docs/assets/screenshot-hub-light.png)
+
+## Screenshots
+
+Screenshots are taken from a test profile with sample data (the interface is shown in Russian; Gora ships 12 languages).
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/screenshot-hub-light.png" alt="The main chat, light theme"></td>
+    <td width="50%"><img src="docs/assets/screenshot-hub-dark.png" alt="The main chat, dark theme, while an agent is answering"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Light theme: sidebar sections and the main chat</sub></td>
+    <td align="center"><sub>Dark theme: an answer streaming in, with a stop button</sub></td>
+  </tr>
+</table>
+
+## Features
+
+**Agents**
+- Several providers in one app: Claude Code, Codex, Cursor, OpenCode, Qwen, Kimi, custom ACP agents and any
+  OpenAI-compatible endpoint, including local models running on your own machine. Switch per chat or per turn.
+- Tasks that keep running when you close the window: a turn is re-attached, not repeated.
+- Each task can work in its own git worktree, so agents do not step on each other or on you.
+- Plan mode, sub-agents, MCP servers, skills, slash commands and personalities.
+- Agents ask questions in the chat and wait for your answer instead of guessing.
+- A task board that shows every task by status (draft, in progress, needs your answer, done) and archives finished ones.
+
+**Work with the result**
+- Diff previews, live tool execution, file viewer, integrated terminal, preview of running dev servers.
+- Review, apply or undo what an agent did.
+- Studio and design canvas for generated images, video and screens, with a Figma plugin.
+
+**Plugins**
+- Install plugins from a recommended list or from a link to an archive. A plugin can bundle skills and MCP servers
+  for your agents. The first recommended one is Juice, a design service.
+
+**Personal workspace**
+- Notes and diary, calendar, habits and goals, finance, boards, people, memory, reminders and automations.
+- An encrypted vault and a file disk backed by your server.
+- Voice: dictation and server-side speech.
+
+**Your server, your data**
+- One headless server holds profiles, files, runs and tokens. Desktop, web and Android are clients of it.
+- Scoped agent tokens and a `gora` command line tool for agents running on the server.
+- No telemetry and no hosted backend operated by anyone else. See [Privacy](#privacy).
+
+**Everywhere**
+- Desktop app, a web client that installs as an app on a phone or computer, and a native Android app.
+- Twelve interface languages: Russian, English, German, French, Spanish, Italian, Dutch, Polish, Portuguese,
+  Swedish, Czech and Ukrainian.
+
+## Quick start
+
+### Desktop
+
+Requires Node.js 22 or newer with npm, Python 3 (with `setuptools` on Python 3.12+) and a C/C++ toolchain for
+native modules. On macOS: Xcode Command Line Tools with the licence accepted (`sudo xcodebuild -license accept`).
+
+```bash
+git clone https://github.com/coytex/gora.git
+cd gora
+npm install                # rebuilds better-sqlite3 and node-pty for Electron, applies dependency patches
+npm run claude:download    # optional: Claude Code binary, only for Claude agent mode
+npm run dev
+```
+
+Prebuilt installers will be listed on the [releases page](https://github.com/coytex/gora/releases) once the first version is tagged; until then, build from source as above.
+
+### Server
+
+The server is a Docker image. Releases publish it to `ghcr.io/coytex/gora-server`; the desktop installer uses this
+image by default, and `GORA_SERVER_IMAGE` overrides it (another registry, or a locally built image). The image appears
+with the first tagged release; until then build it locally (see "With Docker Compose") and point `GORA_SERVER_IMAGE` at it.
+
+**From the desktop app (recommended).** The server installer connects to a Linux machine over SSH, checks it,
+installs Docker if needed, pulls the image and starts the server, showing every step. See
+[deploy/installer/README.md](deploy/installer/README.md).
+
+**With Docker Compose.** On a machine you control (a home server, a VPS, a spare Mac or Linux box):
+
+```bash
+git clone https://github.com/coytex/gora.git && cd gora
+docker build -f deploy/server/Dockerfile -t gora-server:local .
+# deploy/installer/compose.universal.yml reads GORA_IMAGE, GORA_UID, GORA_GID and GORA_DATA_DIR (default /srv/gora),
+# plus a secrets file at $GORA_DATA_DIR/secrets/gora-server.env (mode 0600) holding GORA_PAIR_INTERNAL_SECRET.
+mkdir -p ~/gora-data/{profile,files,vault-staging,secrets}
+echo "GORA_PAIR_INTERNAL_SECRET=$(openssl rand -hex 32)" > ~/gora-data/secrets/gora-server.env && chmod 600 ~/gora-data/secrets/gora-server.env
+GORA_IMAGE=gora-server:local GORA_UID=$(id -u) GORA_GID=$(id -g) GORA_DATA_DIR=$HOME/gora-data \
+  docker compose -p gora -f deploy/installer/compose.universal.yml up -d
+```
+
+The server listens on `127.0.0.1:4820`. Reach it from your computer over an SSH tunnel
+(`ssh -L 4820:127.0.0.1:4820 you@your-server.example.com`), a VPN such as WireGuard or Tailscale, or a reverse proxy
+with TLS. Do not expose port 4820 to the open internet without TLS and authentication in front.
+In the desktop app: Settings, Server, connect, and pair with the one-time code.
+
+### Android
+
+The Android app lives in this repository under [android/](android/). Build the debug APK:
+
+```bash
+cd android
+npm ci
+export JAVA_HOME=/path/to/jdk-17 ANDROID_HOME=/path/to/android-sdk
+eval "$(scripts/gen-enroll-key.sh)"     # your own enrolment key for a local build, git-ignored
+npm run build:apk                       # android/app/build/outputs/apk/debug/app-universal-debug.apk
+```
+
+Full requirements, pairing and the web preview are in [android/README.md](android/README.md). The app pairs with your
+server by scanning a QR code shown in the desktop app.
+
+### Web
+
+Build the web client with `npm run build:web:app`, then serve it with
+`GORA_WEB_SERVER=http://127.0.0.1:4820 npm run serve:web`. It proxies to your server, so the browser sees one origin.
+Over HTTPS it installs as an app (see [docs/web-pwa.md](docs/web-pwa.md)).
+
+## Self-hosting
+
+- **Where the data lives**: everything is in the server profile directory (a SQLite database, files, vault, run
+  logs). Back it up like any database. A backup script is in `deploy/backup/`.
+- **Agents' credentials**: each agent provider uses your own account or API key, kept on your server. Gora does not
+  proxy them through anyone else.
+- **Updates**: pull a new image or tag and recreate the container. The server drains running tasks before restarting.
+- **Local models and voice**: optional sidecars in `deploy/` (speech, local LLM). Model weights are not part of
+  this repository and have their own licences.
+- **Source offer (AGPL)**: if you run a modified server for other people, you must offer them your source. See
+  [Licence](#licence).
+
+## Architecture
+
+```
+   Desktop (Electron)      Web        Android (android/)
+          \                |                 /
+           +------ tRPC over an SSH tunnel / VPN / TLS ------+
+                              |
+                    Gora server (Node, SQLite)
+              profiles, files, runs, tokens, vault
+               /            |                 \
+        agent runtimes   git worktrees     optional sidecars
+   Claude Code, Codex,   (one per task)    (voice, local models)
+   ACP agents, OpenAI-
+   compatible endpoints
+```
+
+| Part | Path |
+|---|---|
+| Electron main process | `src/main` |
+| Preload bridge | `src/preload` |
+| React UI | `src/renderer` |
+| Headless server | `src/server` |
+| Shared types and logic | `src/shared` |
+| Web client | `src/web` |
+| Android app (React Native + native layer) | `android/` |
+| Command line tool for agents | `packages/gora-cli` |
+| Figma plugin | `packages/figma-plugin` |
+| Docker deploy files | `deploy/` |
+| DB schema and migrations | `src/main/lib/db/schema`, `drizzle/` |
+
+Contributors and coding agents: see [AGENTS.md](AGENTS.md).
+
+## Privacy
+
+Gora has no analytics and no remote error reporting. The app talks only to services you configure: the agent
+providers and model endpoints you add with your own keys (for example OpenRouter, Hugging Face, fal, Replicate,
+Groq, Moonshot, OpenAI, Anthropic), your own server, and, if you enable them, public CDNs for optional assets. All of
+these are opt-in. Errors stay in local logs.
+
+## Contributing
+
+Pull requests are welcome. Outside contributions require signing the [CLA](CLA.md) (a bot walks you through it).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). For security
+problems see [SECURITY.md](SECURITY.md).
+
+## Licence
+
+Gora is available under two licences:
+
+- **GNU AGPL-3.0-only** ([LICENSE](LICENSE)): free to use, study, modify and share. If you distribute Gora, or let
+  other people use a modified version over a network, you must make your source available under the AGPL.
+- **Commercial licence** ([COMMERCIAL.md](COMMERCIAL.md)): for proprietary modifications, embedding in a closed
+  product, or offering Gora as a service without sharing source. Contact
+  [partners@dopnex.com](mailto:partners@dopnex.com).
+
+Parts of Gora derive from the Apache-2.0 project 1Code by 21st.dev; their notices are kept in [NOTICE](NOTICE) and
+[LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt). Third-party components keep their own licences.
+
+"Gora" and the golem mascot are trademarks of Coytx & Dopnex and are not licensed under the AGPL.
+
+Gora is not affiliated with, endorsed by or sponsored by Anthropic, OpenAI, Moonshot AI, Cursor, JetBrains or any
+other company whose product it can connect to. Claude is a trademark of Anthropic. Codex and OpenAI are trademarks
+of OpenAI. All other names belong to their owners and are used only to identify compatible products.
+
+---
+
+<p align="center"><sub>Made in Armenia and Russia &middot; <a href="https://github.com/coytex/gora">github.com/coytex/gora</a> &middot; <a href="mailto:partners@dopnex.com">partners@dopnex.com</a></sub></p>

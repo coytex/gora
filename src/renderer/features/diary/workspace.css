@@ -1,0 +1,219 @@
+.diary-workspace { --diary-bg: transparent; --diary-nav: var(--gora-chrome-background, hsl(var(--background) / var(--glass-sidebar))); --diary-list: transparent; flex: 1; background: var(--diary-bg); font-size: 13px; }
+
+.diary-navigation { position: relative; width: 212px; min-width: 184px; flex-shrink: 0; display: flex; flex-direction: column; background: var(--diary-nav); border-right: 1px solid hsl(var(--border) / .3); }
+.diary-navigation-inner { display: flex; flex: 1; flex-direction: column; min-height: 0; height: 100%; }
+.diary-nav-header { flex-shrink: 0; padding: 0 8px; }
+.diary-nav-title { display: flex; align-items: center; justify-content: space-between; height: 40px; flex-shrink: 0; padding: 0 8px; font-size: 12px; font-weight: 600; -webkit-app-region: drag; }
+.diary-nav-title .gora-unfold-sidebar + span { flex: 1; min-width: 0; }
+.diary-nav-title button { -webkit-app-region: no-drag; color: hsl(var(--muted-foreground)); }
+.diary-nav-toolbar { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.diary-nav-create { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--radius-md); color: hsl(var(--text-secondary)); background: hsl(var(--foreground) / .065); }
+.diary-nav-create:hover, .diary-nav-create[data-state="open"] { color: hsl(var(--foreground)); background: hsl(var(--foreground) / .11); }
+.diary-library-nav { display: flex; flex-direction: column; gap: 4px; }
+.diary-library-nav .diary-nav-action { height: 32px; padding: 0 8px; border-radius: var(--radius-md); }
+.diary-nav-scroll { flex: 1; min-height: 0; overflow: auto; padding: 0 8px; }
+.diary-nav-action { display: flex; align-items: center; width: 100%; gap: 8px; padding: 8px 8px; border-radius: var(--radius-md); color: hsl(var(--text-secondary)); text-align: left; font-size: 12px; }
+.diary-nav-action:hover, .diary-space-row:hover { background: hsl(var(--foreground) / .045); color: hsl(var(--foreground)); }
+.diary-nav-action.is-active, .diary-space-row.is-active { background: hsl(var(--foreground) / .075); color: hsl(var(--foreground)); }
+.diary-search { display: flex; flex: 1; min-width: 0; height: 32px; align-items: center; gap: 8px; color: hsl(var(--muted-foreground)); padding: 0 8px; border-radius: var(--radius-md); background: hsl(var(--foreground) / .04); box-shadow: inset 0 0 0 1px hsl(var(--foreground) / .025); transition: background 160ms, box-shadow 160ms; }
+.diary-search > svg { flex-shrink: 0; }
+.diary-search button { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 24px; flex-shrink: 0; border-radius: var(--radius-sm); }
+.diary-search:focus-within { background: hsl(var(--background) / .8); box-shadow: 0 0 0 2px hsl(var(--ring) / .2); }
+.diary-search input { min-width: 0; width: 100%; background: transparent; outline: none; font-size: 12px; }
+.diary-search kbd { font: inherit; font-size: 12px; color: hsl(var(--muted-foreground)); }
+.diary-section-label { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px 4px 8px; font-size: 12px; font-weight: 500; color: hsl(var(--muted-foreground)); }
+.diary-space-row { display: flex; align-items: center; border-radius: var(--radius-md); color: hsl(var(--text-secondary)); }
+.diary-space-select { display: flex; gap: 8px; align-items: center; min-width: 0; flex: 1; padding: 8px 8px; text-align: left; font-size: 12px; }
+.diary-space-select span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.diary-space-select svg { flex-shrink: 0; }
+.diary-space-settings { padding: 4px; color: hsl(var(--muted-foreground)); }
+.diary-space-settings:hover { color: hsl(var(--foreground)); }
+.diary-folder-tree { margin: 4px 0 8px 4px; }
+.diary-subtle-action { margin-top: 8px; font-size: 12px; }
+.diary-nav-bottom { display: flex; align-items: center; gap: 4px; flex-shrink: 0; padding: 8px; }
+.diary-nav-bottom .diary-nav-action { flex: 1; min-width: 0; }
+.diary-nav-more { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: var(--radius-md); color: hsl(var(--muted-foreground)); }
+.diary-nav-more:hover, .diary-nav-more[data-state="open"] { background: hsl(var(--foreground) / .06); color: hsl(var(--foreground)); }
+.diary-file-actions { display: flex; padding: 4px; gap: 2px; color: hsl(var(--muted-foreground)); font-size: 12px; }
+.diary-file-actions button { display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--radius-md); }
+.diary-file-actions button:hover { background: hsl(var(--foreground) / .045); color: hsl(var(--foreground)); }
+.diary-pages { position: relative; display: flex; width: 248px; min-width: 212px; flex-shrink: 0; flex-direction: column; background: var(--diary-list); border-right: 1px solid hsl(var(--border) / .2); }
+.diary-pages-heading { display: flex; align-items: center; gap: 8px; justify-content: space-between; height: 36px; flex-shrink: 0; padding: 0 12px; font-size: 12px; font-weight: 500; color: hsl(var(--muted-foreground)); -webkit-app-region: drag; }
+.diary-pages-heading span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diary-pages-heading button { -webkit-app-region: no-drag; }
+.diary-page-list { flex: 1; min-height: 0; overflow: auto; padding: 0 8px 8px; }
+.diary-page-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; padding: 0 4px; margin-bottom: 4px; border-radius: var(--radius-md); text-align: left; color: hsl(var(--text-secondary)); transition: background 160ms, color 160ms; }
+.diary-page-row > svg { color: hsl(var(--muted-foreground)); flex-shrink: 0; }
+.diary-page-row > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.diary-page-row > small { width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-left: 20px; font-size: 12px; line-height: 1.6; color: hsl(var(--muted-foreground)); }
+.diary-page-row:hover { background: hsl(var(--foreground) / .045); }
+.diary-page-row.is-active { background: hsl(var(--foreground) / .09); color: hsl(var(--foreground)); }
+.diary-list-hint { padding: 20px 8px; font-size: 12px; color: hsl(var(--muted-foreground)); }
+.diary-page-star { color: hsl(var(--muted-foreground)); }
+.diary-pagination { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 12px; color: hsl(var(--muted-foreground)); }
+.diary-mobile-pages { display: none; }
+.diary-topbar { display: flex; align-items: center; gap: 8px; height: 36px; flex-shrink: 0; padding: 0 12px; color: hsl(var(--muted-foreground)); -webkit-app-region: drag; }
+.diary-topbar button { -webkit-app-region: no-drag; }
+.diary-tabs-bar { display: flex; flex: 1; align-items: center; min-width: 0; gap: 8px; }
+.diary-tabs { display: flex; flex: 1; min-width: 0; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.diary-tab { display: flex; flex-shrink: 0; align-items: center; gap: 8px; padding: 4px 4px 4px 8px; border-radius: var(--radius-md); max-width: 204px; min-height: 28px; font-size: 12px; -webkit-app-region: no-drag; transition: background 160ms, color 160ms; }
+.diary-tab:hover { background: hsl(var(--foreground) / .035); }
+.diary-tab.is-active { background: hsl(var(--foreground) / .075); color: hsl(var(--foreground)); }
+.diary-tabs-overflow { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 32px; height: 28px; padding: 0 4px; flex-shrink: 0; border-radius: var(--radius-md); font-size: 12px; font-variant-numeric: tabular-nums; }
+.diary-tabs-overflow:hover, .diary-tabs-overflow[data-state="open"] { background: hsl(var(--foreground) / .06); color: hsl(var(--foreground)); }
+.diary-tab-menu-label { min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
+.diary-tab svg { flex-shrink: 0; color: hsl(var(--muted-foreground)); }
+.diary-tab-title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.diary-topbar-actions { display: flex; flex-shrink: 0; gap: 4px; }
+.diary-topbar-actions button { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--radius-md); }
+.diary-topbar-actions button:hover, .diary-topbar-actions button[aria-pressed="true"] { background: hsl(var(--foreground) / .05); }
+.diary-document-bar { display: flex; height: 40px; min-height: 40px; flex-shrink: 0; align-items: center; gap: 4px; padding: 0 12px; border-bottom: 1px solid hsl(var(--foreground) / .08); color: hsl(var(--muted-foreground)); font-size: 12px; }
+.diary-document-bar .diary-breadcrumb { display: flex; align-items: center; min-height: 28px; margin-right: 4px; border-radius: var(--radius-sm); }
+.diary-document-bar .diary-breadcrumb > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diary-document-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: var(--radius-md); }
+.diary-document-icon-button:hover, .diary-document-icon-button[aria-pressed="true"], .diary-document-bar button[data-state="open"] { color: hsl(var(--foreground)); background: hsl(var(--foreground) / .055); }
+.diary-document-content { --diary-document-gutter: clamp(24px, 4cqi, 44px); width: 100%; margin: 0 auto; padding: 32px var(--diary-document-gutter) 56px; }
+.diary-document-content.is-readable { max-width: calc(760px + var(--diary-document-gutter) * 2); }
+.diary-document-title { width: 100%; margin: 0 0 24px; padding: 0 0 4px; border: none; border-radius: 2px; background: transparent; font-size: 28px; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; outline: none; }
+.diary-document-title:focus-visible:not([readonly]) { box-shadow: 0 1px 0 hsl(var(--ring) / .3); }
+.diary-document-title[readonly] { cursor: text; }
+.diary-document-title::placeholder { color: hsl(var(--muted-foreground)); }
+.diary-document-status { display: flex; align-items: center; flex-shrink: 0; gap: 16px; min-height: 28px; padding: 4px 16px; border-top: 1px solid hsl(var(--border) / .3); color: hsl(var(--muted-foreground)); font-size: 12px; line-height: 16px; }
+.diary-document-save-state { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.diary-document-save-state > span { width: 4px; height: 4px; flex-shrink: 0; border-radius: 50%; background: currentColor; opacity: .5; }
+.diary-document-save-state > span.is-pending { opacity: .85; }
+.diary-document-save-state.has-error { color: hsl(var(--destructive)); }
+.diary-document-word-count { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.diary-empty { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 128px; gap: 12px; color: hsl(var(--muted-foreground)); }
+.diary-empty > svg { width: 20px; height: 20px; margin-bottom: 8px; }
+.diary-empty h2 { font-size: 16px; font-weight: 500; color: hsl(var(--foreground)); }
+.diary-empty p { font-size: 13px; color: hsl(var(--text-secondary)); }
+.diary-empty button { display: flex; align-items: center; gap: 8px; margin-top: 8px; border: 1px solid hsl(var(--foreground) / .12); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 12px; }
+.diary-empty small { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: hsl(var(--muted-foreground)); }
+.diary-canvas { container-type: inline-size; container-name: diary-canvas; }
+.diary-body { display: flex; flex: 1; min-height: 0; min-width: 0; }
+.diary-editor-pane { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+/* The chat dock: a column on the right of the page, same surface as the page, one hairline between them. It never overlays the page. */
+.diary-ai-panel { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; flex-shrink: 0; margin: 0; border-radius: 0; overflow: hidden; background: hsl(var(--background)); border-left: 1px solid hsl(var(--foreground) / .1); box-shadow: none; }
+.diary-dock-resize { position: absolute; z-index: 30; left: -2px; top: 0; bottom: 0; width: 4px; cursor: col-resize; touch-action: none; outline: none; }
+.diary-dock-resize:hover, .diary-dock-resize:focus-visible { background: hsl(var(--foreground) / .12); }
+.diary-ai-inner { display: flex; flex: 1; flex-direction: column; min-height: 0; min-width: 0; padding: 0 8px 8px; }
+.dark .diary-ai-panel { background: hsl(var(--background)); }
+.diary-ai-panel .diary-ai-transcript { flex: 1; max-height: none; min-height: 0; padding-top: 16px; padding-bottom: 20px; border: 0; overscroll-behavior: contain; overflow-wrap: anywhere; }
+.diary-chat-header { display: flex; align-items: center; gap: 4px; height: 36px; min-height: 36px; flex-shrink: 0; padding: 0; border-bottom: 1px solid hsl(var(--foreground) / .08); }
+.diary-chat-title { min-width: 0; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; text-align: left; }
+button.diary-chat-title:hover { color: hsl(var(--foreground)); text-decoration: underline; text-decoration-color: hsl(var(--foreground) / .3); text-underline-offset: 3px; }
+.diary-chat-header h2 { font-size: 13px; }
+.diary-chat-heading { flex: 1; min-width: 0; padding: 0 4px; }
+.diary-chat-switcher { display: flex; align-items: center; gap: 4px; height: 24px; min-height: 0; max-width: 100%; min-width: 0; padding: 4px 4px; margin-left: -4px; border-radius: var(--radius-sm); text-align: left; font-size: 13px; font-weight: 500; color: hsl(var(--foreground)); }
+.diary-chat-switcher:hover, .diary-chat-switcher[data-state="open"] { background: hsl(var(--foreground) / .055); }
+.diary-chat-switcher > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diary-chat-switcher > svg { flex-shrink: 0; width: 12px; height: 12px; color: hsl(var(--muted-foreground)); }
+.diary-chat-context { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 12px; line-height: 16px; color: hsl(var(--muted-foreground)); }
+.diary-chat-context > svg { flex-shrink: 0; width: 12px; height: 12px; }
+.diary-chat-context > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diary-chat-history-popover { width: min(340px, calc(100vw - 32px)); max-height: min(520px, var(--radix-popover-content-available-height)); display: flex; flex-direction: column; padding: 8px; overflow: hidden; }
+.diary-chat-history-popover .diary-chat-list-view { overflow: hidden; }
+.diary-chat-history-popover .diary-chat-list { max-height: 320px; overscroll-behavior: contain; }
+.diary-chat-history-popover .diary-chat-filters { margin-top: 0; }
+.diary-chat-history-popover .diary-chat-icon-button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; height: 28px; padding: 0; border-radius: var(--radius-md); color: hsl(var(--muted-foreground)); }
+.diary-chat-row-meta { flex-shrink: 0; font-size: 11px; line-height: 16px; color: hsl(var(--muted-foreground)); }
+.diary-chat-transcript-wrap { position: relative; display: flex; flex: 1; min-height: 0; flex-direction: column; }
+.diary-chat-latest { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; border: 1px solid hsl(var(--border)); border-radius: var(--radius-xl); padding: 6px; background: hsl(var(--popover)); color: hsl(var(--popover-foreground)); box-shadow: 0 2px 8px hsl(0 0% 0% / .08); font-size: 12px; }
+.diary-chat-latest:hover { background: hsl(var(--accent)); }
+.diary-chat-toolbar { display: flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 0; flex-shrink: 0; }
+.diary-ai-panel .diary-chat-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; flex-shrink: 0; border-radius: var(--radius-md); color: hsl(var(--text-secondary)); }
+.diary-ai-panel .diary-chat-icon-button.is-small { width: 28px; height: 28px; border-radius: var(--radius-md); }
+.diary-chat-icon-button svg { width: 16px; height: 16px; stroke-width: 1.7; }
+.diary-chat-icon-button:hover { color: hsl(var(--foreground)); background: hsl(var(--foreground) / .055); }
+.diary-ai-panel .diary-chat-toolbar-action { height: 28px; padding: 0 8px; gap: 8px; flex-shrink: 0; border-radius: var(--radius-md); font-size: 12px; }
+.diary-chat-list-view { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.diary-chat-filters { display: flex; gap: 2px; flex-shrink: 0; margin: 0 0 6px; }
+.diary-chat-filters button { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 6px; font-size: 12px; color: hsl(var(--muted-foreground)); border-radius: var(--radius-md); }
+.diary-chat-filters button:hover { background: hsl(var(--foreground) / .055); }
+.diary-chat-filters button[aria-selected="true"] { color: hsl(var(--foreground)); background: hsl(var(--foreground) / .075); }
+.diary-chat-search { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; margin: 8px 0 6px; background: hsl(var(--foreground) / .035); border-radius: var(--radius-md); color: hsl(var(--muted-foreground)); }
+.diary-chat-search input { outline: none; min-width: 0; width: 100%; background: transparent; font-size: 12px; }
+.diary-chat-list { flex: 1; min-height: 0; overflow: auto; }
+.diary-chat-row { position: relative; display: flex; align-items: center; height: 32px; padding: 0 2px 0 0; border-radius: var(--radius-md); }
+.diary-chat-row:hover { background: hsl(var(--muted) / .5); }
+.diary-chat-row.is-selected, .diary-chat-row[aria-current="true"] { background: hsl(var(--foreground) / .065); }
+.diary-chat-open { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 32px; padding: 0 6px; text-align: left; }
+.diary-chat-row-menu { display: none; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: var(--radius-md); color: hsl(var(--muted-foreground)); }
+.diary-chat-row:hover .diary-chat-row-menu, .diary-chat-row:focus-within .diary-chat-row-menu, .diary-chat-row-menu[data-state="open"] { display: inline-flex; }
+.diary-chat-row-menu:hover { background: hsl(var(--foreground) / .075); color: hsl(var(--foreground)); }
+.diary-chat-row-space { flex-shrink: 0; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: hsl(var(--muted-foreground)); }
+.diary-chat-empty-text { padding: 12px 8px; font-size: 13px; line-height: 1.5; color: hsl(var(--muted-foreground)); }
+.diary-chat-row-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 1.5; }
+.diary-chat-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin: auto 12px; padding: 32px 0; text-align: center; color: hsl(var(--muted-foreground)); }
+.diary-chat-empty h3 { font-size: 14px; font-weight: 500; color: hsl(var(--foreground)); }
+.diary-chat-empty p { max-width: 272px; font-size: 12px; line-height: 1.6; }
+.diary-chat-readonly { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; padding: 12px 4px; border-top: 1px solid hsl(var(--border)); font-size: 12px; color: hsl(var(--muted-foreground)); }
+/* A narrow canvas gives the whole width to one of the two; the dock stays open either way. */
+.diary-body[data-dock="full"] > .diary-editor-pane { display: none; }
+.diary-body[data-dock="page"] > .diary-ai-panel { display: none; }
+.diary-body[data-dock="full"] > .diary-ai-panel { border-left: 0; }
+.diary-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 4px; min-height: 22px; }
+.diary-chip { display: inline-flex; align-items: center; gap: 4px; height: 22px; max-width: 100%; padding: 0 6px; border-radius: var(--radius-md); background: hsl(var(--foreground) / .05); font-size: 11px; color: hsl(var(--muted-foreground)); }
+.diary-chip.is-button { padding: 0; background: transparent; }
+.diary-chip.is-button:hover > .diary-chip { background: hsl(var(--foreground) / .09); }
+.diary-chip .diary-chip-x { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 4px; }
+.diary-chip .diary-chip-x:hover { background: hsl(var(--foreground) / .1); color: hsl(var(--foreground)); }
+.diary-agent-chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; max-width: 120px; padding: 0 6px; border-radius: var(--radius-md); font-size: 12px; color: hsl(var(--muted-foreground)); }
+.diary-agent-chip:hover:not(:disabled) { background: hsl(var(--foreground) / .06); color: hsl(var(--foreground)); }
+.diary-dock-dot { position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--primary)); }
+.diary-topbar-actions button { position: relative; }
+.diary-ai-panel .diary-composer { border-radius: var(--radius-lg); background: hsl(var(--input-background)); border-color: hsl(var(--border)); box-shadow: none; transition: border-color 180ms, box-shadow 180ms; }
+.dark .diary-ai-panel .diary-composer { background: hsl(var(--input-background)); }
+.diary-ai-panel .diary-composer:focus-within { border-color: hsl(var(--foreground) / .22); box-shadow: 0 0 0 3px hsl(var(--foreground) / .025); }
+.diary-workspace button:disabled { opacity: .35; }
+.diary-workspace .cm-editor { font-size: 14px; }
+.diary-workspace .cm-content { line-height: 1.75; }
+.diary-workspace .cm-line { padding-left: 0; }
+.diary-workspace select { cursor: pointer; }
+.diary-workspace button, .diary-workspace input, .diary-workspace textarea, .diary-workspace select { -webkit-app-region: no-drag; }
+@media (max-width: 1100px) { .diary-navigation { width: 172px; }.diary-pages { width: 180px; }.diary-document-content { --diary-document-gutter: 32px; } }
+@media (max-width: 850px) { .diary-pages { display: none; }.diary-mobile-pages { display: block; margin-top: 20px; }.diary-document-content { padding-top: 28px; }.diary-document-bar > span { display: none; } }
+@media (max-width: 600px) { .diary-navigation { position: absolute; inset: 0 auto 0 0; z-index: 25; width: 212px; box-shadow: 10px 0 30px #0002; }.diary-document-title { font-size: 28px; }.diary-document-content { --diary-document-gutter: 22px; padding-top: 24px; padding-bottom: 48px; }.diary-document-bar { padding: 0 8px; } }
+
+.diary-panel-resize { position: absolute; z-index: 30; right: 0; top: 36px; bottom: 0; width: 4px; cursor: col-resize; touch-action: none; outline: none; }
+.diary-panel-resize:hover, .diary-panel-resize:focus-visible { background: hsl(var(--foreground) / .1); }
+
+.diary-navigation, .diary-pages, .diary-topbar, .diary-document-bar { user-select: none; }
+
+.diary-page-open { display: flex; min-width: 0; flex: 1; align-items: center; gap: 8px; padding: 8px 4px; text-align: left; }
+.diary-page-open > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diary-page-open svg { flex-shrink: 0; color: hsl(var(--muted-foreground)); }
+/* Row menus appear on hover, keyboard focus and on the active row, so names keep their width */
+.diary-row-menu { display: flex; align-items: center; justify-content: center; width: 24px; height: 28px; flex-shrink: 0; border-radius: var(--radius-sm); color: hsl(var(--muted-foreground)); opacity: 0; }
+.group:hover .diary-row-menu, .group:focus-within .diary-row-menu, .group.is-active .diary-row-menu { opacity: 1; }
+.diary-row-menu:hover, .diary-row-menu[data-state="open"] { opacity: 1; background: hsl(var(--foreground) / .07); }
+.diary-folder-row { display: flex; align-items: center; min-height: 32px; border-radius: var(--radius-md); color: hsl(var(--text-secondary)); }
+.diary-folder-row:hover { background: hsl(var(--foreground) / .04); }
+.diary-folder-row.is-active { background: hsl(var(--foreground) / .08); color: hsl(var(--foreground)); }
+.diary-folder-chevron { display: flex; align-items: center; padding: 4px 0; width: 16px; flex-shrink: 0; }
+.diary-folder-select { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; text-align: left; padding: 4px 0; font-size: 12px; }
+.diary-folder-select svg { flex-shrink: 0; }
+.diary-folder-select span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diary-breadcrumb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.diary-breadcrumb:hover { color: hsl(var(--foreground)); }
+.diary-select { display: block; width: 100%; margin-top: 8px; border: 1px solid hsl(var(--border)); border-radius: var(--radius-sm); padding: 8px; background: hsl(var(--background)); font-size: 13px; }
+.diary-workspace [draggable="true"] { cursor: grab; }
+.diary-workspace [draggable="true"]:active { cursor: grabbing; }
+.diary-nav-action svg, .diary-space-select svg { color: hsl(var(--muted-foreground)); }
+.diary-space-row.is-active .diary-space-select svg, .diary-folder-row.is-active .diary-folder-select svg { color: hsl(var(--foreground)); }
+
+.diary-nav-action, .diary-space-row, .diary-folder-row, .diary-chat-row,
+.diary-workspace button { transition: background-color 160ms ease-out, color 160ms ease-out, opacity 160ms ease-out, box-shadow 160ms ease-out; }
+.diary-nav-title button, .diary-pages-heading button, .diary-section-label button { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--radius-md); flex-shrink: 0; }
+.diary-nav-title button:hover, .diary-pages-heading button:hover, .diary-section-label button:hover { background: hsl(var(--foreground) / .06); color: hsl(var(--foreground)); }
+.diary-chat-icon-button:active, .diary-topbar-actions button:active { background: hsl(var(--foreground) / .1); }
+.diary-navigation svg, .diary-pages svg, .diary-topbar svg { stroke-width: 1.65; }
+.diary-folder-children { min-height: 0; }
+.diary-comments-pane { min-height: 0; max-width: 40%; flex-shrink: 0; overflow: auto; }
+@container diary-canvas (max-width: 900px) {
+  .diary-comments-pane { position: absolute; z-index: 25; inset: 40px 0 0 auto; max-width: 90%; border-radius: var(--radius-xl); overflow: hidden; box-shadow: 0 8px 32px #0002; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diary-workspace *, .gora-document-rail button, .gora-titlebar-button { transition-duration: 0s !important; }
+}

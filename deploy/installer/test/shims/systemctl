@@ -1,0 +1,8 @@
+#!/bin/bash
+echo "systemctl $*" >> /var/log/shim-systemctl.log
+case "$1 $2" in
+  "reload ssh"|"reload sshd") kill -HUP "$(cat /run/sshd.pid)" 2>/dev/null; exit 0;;
+  "is-enabled sleep.target") echo enabled; exit 0;;
+  "is-active "*) echo active; exit 0;;
+esac
+exit 0

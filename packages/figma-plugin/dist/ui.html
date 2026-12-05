@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Gora Export</title>
+<style>
+:root {
+  --bg: var(--figma-color-bg, #ffffff);
+  --bg2: var(--figma-color-bg-secondary, #f5f5f5);
+  --fg: var(--figma-color-text, #1a1a1a);
+  --fg2: var(--figma-color-text-secondary, #6b6b6b);
+  --line: var(--figma-color-border, #e3e3e3);
+  --accent: #0034ff;
+  --accent-fg: #ffffff;
+  --danger: var(--figma-color-text-danger, #d4351c);
+  --ok: var(--figma-color-text-success, #1a7f37);
+}
+html.figma-dark, html[data-theme="dark"] {
+  --bg: var(--figma-color-bg, #1e1e1e);
+  --bg2: var(--figma-color-bg-secondary, #2c2c2c);
+  --fg: var(--figma-color-text, #ffffff);
+  --fg2: var(--figma-color-text-secondary, #a8a8a8);
+  --line: var(--figma-color-border, #444444);
+  --accent: #5b7dff;
+  --accent-fg: #0b1230;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 12px/1.4 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+#app { display: flex; flex-direction: column; gap: 14px; padding: 14px; }
+header { display: flex; align-items: center; gap: 8px; min-width: 0; }
+h1 { font-size: 13px; font-weight: 600; margin: 0; white-space: nowrap; }
+.mark { width: 16px; height: 16px; border-radius: 4px; background: var(--accent); position: relative; flex: none; }
+.mark::after { content: ""; position: absolute; inset: 4px 3px 3px 4px; border-left: 2px solid var(--accent-fg); border-bottom: 2px solid var(--accent-fg); }
+.muted { color: var(--fg2); } .small { font-size: 11px; } .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.label { font-size: 11px; color: var(--fg2); margin-bottom: 6px; display: block; }
+section { display: flex; flex-direction: column; }
+.seg { display: flex; background: var(--bg2); border-radius: 6px; padding: 2px; gap: 2px; }
+.seg button { flex: 1; border: 0; background: transparent; color: var(--fg2); height: 24px; border-radius: 4px; font: inherit; cursor: pointer; }
+.seg button[aria-selected="true"] { background: var(--bg); color: var(--fg); box-shadow: 0 0 0 1px var(--line); }
+#scope-note { margin-top: 6px; min-height: 16px; }
+.counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.counts div { background: var(--bg2); border-radius: 6px; padding: 8px 6px; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.counts b { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.counts span { font-size: 10px; color: var(--fg2); }
+.counts.loading b { opacity: .4; }
+.check { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.check input { margin: 2px 0 0; accent-color: var(--accent); }
+input#code { height: 30px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 6px; padding: 0 10px; font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+input#code:focus, button:focus-visible, .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.actions { display: flex; gap: 8px; }
+.actions button { flex: 1; height: 32px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 600 12px inherit; font-family: inherit; cursor: pointer; }
+.actions button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.actions button:disabled { opacity: .45; cursor: default; }
+.bar { height: 4px; background: var(--bg2); border-radius: 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.link { border: 0; background: none; color: var(--fg2); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+.message { padding: 8px 10px; border-radius: 6px; background: var(--bg2); border-left: 3px solid var(--fg2); white-space: pre-wrap; }
+.message.err { border-left-color: var(--danger); } .message.ok { border-left-color: var(--ok); }
+[hidden] { display: none !important; }
+input#code::placeholder { text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+</style>
+</head>
+<body>
+<main id="app">
+  <header>
+    <span class="mark" aria-hidden="true"></span>
+    <h1>Gora Export</h1>
+    <span id="file" class="muted ellipsis"></span>
+  </header>
+
+  <section>
+    <div class="label">Что выгрузить</div>
+    <div class="seg" role="tablist" id="scope">
+      <button role="tab" data-scope="selection">Выделение</button>
+      <button role="tab" data-scope="page">Страница</button>
+      <button role="tab" data-scope="all">Все страницы</button>
+    </div>
+    <div id="scope-note" class="muted small"></div>
+  </section>
+
+  <section class="counts" id="counts">
+    <div><b id="c-frames">0</b><span>кадров</span></div>
+    <div><b id="c-components">0</b><span>компонентов</span></div>
+    <div><b id="c-images">0</b><span>картинок</span></div>
+    <div><b id="c-variables">0</b><span>переменных</span></div>
+  </section>
+
+  <label class="check"><input type="checkbox" id="renders"> <span>Приложить PNG каждого кадра <i class="muted">для сверки, файл больше</i></span></label>
+
+  <section>
+    <label class="label" for="code">Код из Gora</label>
+    <input id="code" maxlength="9" autocomplete="off" spellcheck="false" placeholder="например K7M2-Q9PX">
+    <div class="muted small">Gora, вкладка «Схема», значок «Импорт из Figma», «Через плагин».</div>
+  </section>
+
+  <div class="actions">
+    <button id="send" class="primary">Отправить в Gora</button>
+    <button id="save">Сохранить файл</button>
+  </div>
+
+  <div id="progress" hidden>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="row"><span id="phase" class="small"></span><button id="stop" class="link">Остановить</button></div>
+  </div>
+  <div id="message" class="message" hidden role="status"></div>
+</main>
+<script>
+"use strict";
+(() => {
+  // src/protocol.ts
+  var GORA_PORTS = [47821, 47822, 47823];
+  var RECEIVER_BASE = "/gora-figma/v1";
+  var CODE_HEADER = "x-gora-code";
+  var LIMITS = {
+    maxNodes: 15e4,
+    maxPathBytesPerNode: 4e5,
+    maxImageBytes: 24 * 1024 * 1024,
+    maxImagesTotalBytes: 120 * 1024 * 1024,
+    maxRenders: 60,
+    maxRenderSide: 6e3,
+    maxRendersTotalBytes: 60 * 1024 * 1024,
+    maxUsedComponents: 400,
+    /** A node count between two yields to Figma. */
+    yieldEvery: 250,
+    /** JSON text sent from the code half to the UI half in one message. */
+    chunkChars: 2e6
+  };
+  var B64_MARK = "__GORA_B64__";
+
+  // src/bundle.ts
+  function toBase64(bytes) {
+    let out = "";
+    const step = 3 * 8192;
+    for (let i = 0; i < bytes.length; i += step) {
+      let bin = "";
+      const end = Math.min(i + step, bytes.length);
+      for (let j = i; j < end; j++) bin += String.fromCharCode(bytes[j]);
+      out += btoa(bin);
+    }
+    return out;
+  }
+  var MARK = new RegExp(`"${B64_MARK}([^"]*)"`, "g");
+  function assembleParts(docJson, blobs) {
+    const parts = [];
+    let last = 0;
+    for (const m of docJson.matchAll(MARK)) {
+      const at = m.index;
+      parts.push(docJson.slice(last, at));
+      const bytes = blobs.get(m[1]);
+      parts.push(`"${bytes ? toBase64(bytes) : ""}"`);
+      last = at + m[0].length;
+    }
+    parts.push(docJson.slice(last));
+    return parts;
+  }
+  function fileNameFor(name, now = /* @__PURE__ */ new Date()) {
+    const safe = name.replace(/[^\p{L}\p{N}._-]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "figma";
+    return `${safe}-${now.toISOString().slice(0, 16).replace(/[-:T]/g, "")}.gora-figma.json`;
+  }
+
+  // src/ui/ui.ts
+  var $ = (id) => document.getElementById(id);
+  var post = (m) => parent.postMessage({ pluginMessage: m }, "*");
+  var PHASES = { count: "\u0421\u0447\u0438\u0442\u0430\u044E", variables: "\u0427\u0438\u0442\u0430\u044E \u043F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0435", nodes: "\u0427\u0438\u0442\u0430\u044E \u0441\u043B\u043E\u0438", components: "\u0411\u0435\u0440\u0443 \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B", styles: "\u0411\u0435\u0440\u0443 \u0441\u0442\u0438\u043B\u0438", images: "\u0414\u043E\u0441\u0442\u0430\u044E \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438", renders: "\u0420\u0438\u0441\u0443\u044E \u043A\u0430\u0434\u0440\u044B \u0432 PNG", pack: "\u0421\u043E\u0431\u0438\u0440\u0430\u044E \u0444\u0430\u0439\u043B" };
+  var ui = { scope: "page", delivery: "send", busy: false, doc: [], blobs: /* @__PURE__ */ new Map(), name: "figma", selection: [], page: "" };
+  var plural = (n, one, few, many) => {
+    const m = n % 100, d = n % 10;
+    return m > 10 && m < 15 ? many : d === 1 ? one : d >= 2 && d <= 4 ? few : many;
+  };
+  var mb = (n) => n / 1048576 >= 10 ? Math.round(n / 1048576) : Math.round(n / 104857.6) / 10;
+  function message(text, kind = "") {
+    const el = $("message");
+    el.hidden = !text;
+    el.textContent = text;
+    el.className = `message ${kind}`;
+  }
+  function setBusy(busy) {
+    ui.busy = busy;
+    $("send").disabled = busy;
+    $("save").disabled = busy;
+    $("progress").hidden = !busy;
+    if (busy) $("bar").style.width = "3%";
+  }
+  function showScope() {
+    for (const b of document.querySelectorAll("#scope button")) b.setAttribute("aria-selected", String(b.dataset.scope === ui.scope));
+    const note = ui.scope === "selection" ? ui.selection.length ? `\u0412\u044B\u0434\u0435\u043B\u0435\u043D\u043E: ${ui.selection.join(", ")}` : "\u041D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0432\u044B\u0434\u0435\u043B\u0435\u043D\u043E: \u0432\u044B\u0434\u0435\u043B\u0438\u0442\u0435 \u043A\u0430\u0434\u0440\u044B \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435" : ui.scope === "page" ? `\u0421\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \xAB${ui.page}\xBB` : "\u0412\u0441\u0435 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0444\u0430\u0439\u043B\u0430. \u0412 \u0431\u043E\u043B\u044C\u0448\u043E\u043C \u0444\u0430\u0439\u043B\u0435 \u044D\u0442\u043E \u0434\u043E\u043B\u044C\u0448\u0435";
+    $("scope-note").textContent = note;
+  }
+  function showCounts(c) {
+    $("counts").classList.toggle("loading", !c);
+    if (!c) return;
+    $("c-frames").textContent = String(c.frames);
+    $("c-components").textContent = String(c.components);
+    $("c-images").textContent = String(c.images);
+    $("c-variables").textContent = String(c.variables);
+    if (c.truncated) message("\u0412 \u0432\u044B\u0433\u0440\u0443\u0437\u043A\u0435 \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u043C\u043D\u043E\u0433\u043E \u0441\u043B\u043E\u0451\u0432: \u0447\u0430\u0441\u0442\u044C \u043D\u0435 \u0432\u043E\u0439\u0434\u0451\u0442. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043C\u0435\u043D\u044C\u0448\u0435.", "err");
+  }
+  function chooseScope(scope) {
+    ui.scope = scope;
+    showScope();
+    showCounts(null);
+    post({ type: "count", scope });
+  }
+  function start(delivery) {
+    if (ui.busy) return;
+    if (delivery === "send" && !/^[A-Z0-9]{4}-?[A-Z0-9]{4}$/.test(code())) {
+      message("\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043A\u043E\u0434 \u0438\u0437 Gora: \u0432\u043E\u0441\u0435\u043C\u044C \u0437\u043D\u0430\u043A\u043E\u0432, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 K7M2-Q9PX.", "err");
+      $("code").focus();
+      return;
+    }
+    if (ui.scope === "selection" && !ui.selection.length) {
+      message("\u0412\u044B\u0434\u0435\u043B\u0438\u0442\u0435 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u043A\u0430\u0434\u0440\u044B, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u043D\u0443\u0436\u043D\u043E \u0432\u044B\u0433\u0440\u0443\u0437\u0438\u0442\u044C, \u0438\u043B\u0438 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \xAB\u0421\u0442\u0440\u0430\u043D\u0438\u0446\u0430\xBB.", "err");
+      return;
+    }
+    message("");
+    ui.delivery = delivery;
+    setBusy(true);
+    post({ type: "export", options: { scope: ui.scope, renders: $("renders").checked }, delivery });
+  }
+  var code = () => $("code").value.trim().toUpperCase();
+  async function ping(port) {
+    for (const host of ["127.0.0.1", "localhost"]) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 1500);
+      try {
+        const r = await fetch(`http://${host}:${port}${RECEIVER_BASE}/ping`, { signal: ctl.signal });
+        if (r.ok && (await r.json()).app === "gora") return `http://${host}:${port}`;
+      } catch {
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    return null;
+  }
+  async function deliverToGora(parts, summary) {
+    var _a;
+    let base = null;
+    for (const port of GORA_PORTS) {
+      base = await ping(port);
+      if (base) break;
+    }
+    if (!base) throw new Error("Gora \u043D\u0435 \u043E\u0442\u0432\u0435\u0447\u0430\u0435\u0442. \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 Gora, \u043D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u0418\u043C\u043F\u043E\u0440\u0442 \u0438\u0437 Figma\xBB, \xAB\u0427\u0435\u0440\u0435\u0437 \u043F\u043B\u0430\u0433\u0438\u043D\xBB \u0438 \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435.");
+    const body = new Blob(parts, { type: "application/json" });
+    $("phase").textContent = `\u041E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u044E \u0432 Gora, ${mb(body.size)} \u041C\u0411`;
+    let r;
+    try {
+      r = await fetch(`${base}${RECEIVER_BASE}/upload`, { method: "POST", headers: { "content-type": "application/json", [CODE_HEADER]: code().replace("-", "") }, body });
+    } catch {
+      throw new Error("\u0421\u0432\u044F\u0437\u044C \u0441 Gora \u043E\u0431\u043E\u0440\u0432\u0430\u043B\u0430\u0441\u044C. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435, \u0447\u0442\u043E \u043E\u043A\u043D\u043E \u0441 \u043A\u043E\u0434\u043E\u043C \u0432 Gora \u0435\u0449\u0451 \u043E\u0442\u043A\u0440\u044B\u0442\u043E.");
+    }
+    if (r.status === 401 || r.status === 403) throw new Error("\u041A\u043E\u0434 \u043D\u0435 \u043F\u043E\u0434\u043E\u0448\u0451\u043B \u0438\u043B\u0438 \u0443\u0436\u0435 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D. \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \xAB\u0427\u0435\u0440\u0435\u0437 \u043F\u043B\u0430\u0433\u0438\u043D\xBB \u0432 Gora \u0437\u0430\u043D\u043E\u0432\u043E \u0438 \u0432\u043E\u0437\u044C\u043C\u0438\u0442\u0435 \u043D\u043E\u0432\u044B\u0439 \u043A\u043E\u0434.");
+    if (r.status === 413) throw new Error(`\u0424\u0430\u0439\u043B \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u043E\u0439 \u0434\u043B\u044F Gora (${mb(body.size)} \u041C\u0411). \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043C\u0435\u043D\u044C\u0448\u0435 \u043A\u0430\u0434\u0440\u043E\u0432 \u0438\u043B\u0438 \u0443\u0431\u0435\u0440\u0438\u0442\u0435 PNG.`);
+    if (!r.ok) {
+      let why = "";
+      try {
+        why = (_a = (await r.json()).error) != null ? _a : "";
+      } catch {
+      }
+      throw new Error(`Gora \u043D\u0435 \u043F\u0440\u0438\u043D\u044F\u043B\u0430 \u0444\u0430\u0439\u043B${why ? `: ${why}` : "."}`);
+    }
+    const f = summary.counts.frames;
+    message(`\u0413\u043E\u0442\u043E\u0432\u043E. Gora \u043F\u043E\u043B\u0443\u0447\u0438\u043B\u0430 ${f} ${plural(f, "\u043A\u0430\u0434\u0440", "\u043A\u0430\u0434\u0440\u0430", "\u043A\u0430\u0434\u0440\u043E\u0432")} \u0438 ${summary.images} ${plural(summary.images, "\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0443", "\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438", "\u043A\u0430\u0440\u0442\u0438\u043D\u043E\u043A")}. \u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u0439\u0442\u0435 \u0432 Gora.`, "ok");
+  }
+  function download(parts, name) {
+    const url = URL.createObjectURL(new Blob(parts, { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileNameFor(name);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 6e4);
+  }
+  async function finish(summary) {
+    try {
+      const parts = assembleParts(ui.doc.join(""), ui.blobs);
+      if (ui.delivery === "file") {
+        download(parts, ui.name);
+        const size = parts.reduce((n, p) => n + p.length, 0);
+        message(`\u0424\u0430\u0439\u043B \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D (${mb(size)} \u041C\u0411). \u041F\u043E\u043B\u043E\u0436\u0438\u0442\u0435 \u0435\u0433\u043E \u0432 \xAB\u0424\u0430\u0439\u043B\u044B\xBB Gora \u0438 \u043E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \xAB\u0418\u043C\u043F\u043E\u0440\u0442 \u0438\u0437 \u0444\u0430\u0439\u043B\u0430\xBB.`, "ok");
+      } else await deliverToGora(parts, summary);
+      if (summary.warnings.length) message(`${$("message").textContent}
+
+\u0417\u0430\u043C\u0435\u0447\u0430\u043D\u0438\u044F (${summary.warnings.length}): ${summary.warnings.slice(0, 3).join("; ")}`, "ok");
+    } catch (e) {
+      message(e instanceof Error ? e.message : "\u041D\u0435 \u043F\u043E\u043B\u0443\u0447\u0438\u043B\u043E\u0441\u044C \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C.", "err");
+    } finally {
+      ui.doc = [];
+      ui.blobs = /* @__PURE__ */ new Map();
+      setBusy(false);
+    }
+  }
+  window.onmessage = (event) => {
+    var _a;
+    const m = (_a = event.data) == null ? void 0 : _a.pluginMessage;
+    if (!m) return;
+    switch (m.type) {
+      case "init":
+        $("file").textContent = m.fileName;
+        break;
+      case "selection":
+        ui.selection = m.names;
+        ui.page = m.page;
+        showScope();
+        break;
+      case "counts":
+        if (m.scope === ui.scope) showCounts(m.counts);
+        break;
+      case "progress": {
+        $("phase").textContent = `${PHASES[m.phase]}${m.total ? `: ${m.done} \u0438\u0437 ${m.total}` : m.done ? `: ${m.done}` : ""}`;
+        const order = ["variables", "nodes", "components", "styles", "images", "renders", "pack"];
+        const base = order.indexOf(m.phase) / order.length * 100;
+        $("bar").style.width = `${Math.min(97, Math.max(3, base + (m.total ? m.done / m.total * (100 / order.length) : 0)))}%`;
+        break;
+      }
+      case "result-begin":
+        ui.doc = [];
+        ui.blobs = /* @__PURE__ */ new Map();
+        ui.name = m.name;
+        break;
+      case "result-doc":
+        ui.doc.push(m.json);
+        break;
+      case "result-blob":
+        ui.blobs.set(m.key, m.bytes);
+        break;
+      case "result-end":
+        void finish(m.summary);
+        break;
+      case "error":
+        setBusy(false);
+        message(m.message, "err");
+        break;
+    }
+  };
+  for (const b of document.querySelectorAll("#scope button")) b.onclick = () => chooseScope(b.dataset.scope);
+  $("send").onclick = () => start("send");
+  $("save").onclick = () => start("file");
+  $("stop").onclick = () => {
+    post({ type: "cancel" });
+    setBusy(false);
+    message("\u041E\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043E.");
+  };
+  showScope();
+  showCounts(null);
+  post({ type: "ready" });
+})();
+
+</script>
+</body>
+</html>

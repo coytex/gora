@@ -1,0 +1,2227 @@
+[
+  {
+    "id": "auto-auth",
+    "name": "Auth",
+    "summary": "",
+    "source": "auto",
+    "described": false,
+    "status": "found",
+    "ownerStatus": "attention",
+    "hidden": false,
+    "stepCount": 13,
+    "counts": {
+      "ok": 0,
+      "planned": 0,
+      "attention": 13
+    },
+    "headline": "13 требуют внимания",
+    "actors": [
+      {
+        "id": "client",
+        "kind": "client",
+        "label": "Клиент"
+      },
+      {
+        "id": "api",
+        "kind": "api",
+        "label": "API"
+      },
+      {
+        "id": "db",
+        "kind": "db",
+        "label": "БД"
+      }
+    ],
+    "items": [
+      {
+        "t": "msg",
+        "id": "sdba9c1c3ea50fdec",
+        "from": "client",
+        "to": "api",
+        "kind": "request",
+        "label": "POST /api/v1/auth/login",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/login",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s9eb30b1a5dc1c139",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "perIp",
+        "confidence": "inexact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/login",
+          "stepId": "sc68d0448555838fd"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s9fb30cadd7d5f6ce",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "perCredential",
+        "confidence": "inexact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/login",
+          "stepId": "s4919e2ace058ddb5"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s9cb307f451ea2c63",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/login",
+          "stepId": "s519d4d0939ee1fac"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s9db30987cbfe61f8",
+        "from": "api",
+        "to": "db",
+        "kind": "db",
+        "label": "SELECT users",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/login",
+          "stepId": "s9345174376db71a6"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s9ab304ce7570eae5",
+        "from": "db",
+        "to": "api",
+        "kind": "return",
+        "label": "",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/login",
+          "stepId": "s9345174376db71a6"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s9bb30661ef85207a",
+        "from": "api",
+        "to": "client",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/login",
+          "stepId": "s0a0dc450be2d2de3"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s772db10d30c42942",
+        "from": "client",
+        "to": "api",
+        "kind": "request",
+        "label": "POST /api/v1/auth/refresh",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/refresh",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s9bdcdf2610257649",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "perIp",
+        "confidence": "inexact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/refresh",
+          "stepId": "s3e821d926ae14a9b"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s9cdce0b98a39abde",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/refresh",
+          "stepId": "sf0c021af8117f83e"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "sa5dceee4ec9eb7c7",
+        "from": "api",
+        "to": "client",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/refresh",
+          "stepId": "s907b9712669e2659"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s420344365f3c891b",
+        "from": "client",
+        "to": "api",
+        "kind": "request",
+        "label": "POST /api/v1/auth/logout",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/logout",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "sb3b592283959a805",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/logout",
+          "stepId": "sbef4583641db852d"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "seec15ae0b9ef3f9f",
+        "from": "api",
+        "to": "client",
+        "kind": "respond",
+        "label": "204",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/auth/logout",
+          "stepId": "s4a87ad957a72e068"
+        },
+        "dashed": true
+      }
+    ],
+    "endpoints": [
+      {
+        "key": "endpoint:POST /api/v1/auth/login",
+        "label": "POST /api/v1/auth/login",
+        "status": "found",
+        "resolved": true
+      },
+      {
+        "key": "endpoint:POST /api/v1/auth/refresh",
+        "label": "POST /api/v1/auth/refresh",
+        "status": "found",
+        "resolved": true
+      },
+      {
+        "key": "endpoint:POST /api/v1/auth/logout",
+        "label": "POST /api/v1/auth/logout",
+        "status": "found",
+        "resolved": true
+      }
+    ]
+  },
+  {
+    "id": "auto-health",
+    "name": "Health",
+    "summary": "",
+    "source": "auto",
+    "described": false,
+    "status": "found",
+    "ownerStatus": "attention",
+    "hidden": false,
+    "stepCount": 4,
+    "counts": {
+      "ok": 0,
+      "planned": 0,
+      "attention": 4
+    },
+    "headline": "4 требуют внимания",
+    "actors": [
+      {
+        "id": "client",
+        "kind": "client",
+        "label": "Клиент"
+      },
+      {
+        "id": "api",
+        "kind": "api",
+        "label": "API"
+      }
+    ],
+    "items": [
+      {
+        "t": "msg",
+        "id": "s814f4e8869dfe2a3",
+        "from": "client",
+        "to": "api",
+        "kind": "request",
+        "label": "GET /health",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /health",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s0a3a6a851bdb34ea",
+        "from": "api",
+        "to": "client",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /health",
+          "stepId": "s0a67eccb7db88f4c"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s03e12b07fd18846e",
+        "from": "client",
+        "to": "api",
+        "kind": "request",
+        "label": "GET /api/v1/health",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/health",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "se8afed819d13c2b0",
+        "from": "api",
+        "to": "client",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/health",
+          "stepId": "sa87131c4b5ef44bd"
+        },
+        "dashed": true
+      }
+    ],
+    "endpoints": [
+      {
+        "key": "endpoint:GET /health",
+        "label": "GET /health",
+        "status": "found",
+        "resolved": true
+      },
+      {
+        "key": "endpoint:GET /api/v1/health",
+        "label": "GET /api/v1/health",
+        "status": "found",
+        "resolved": true
+      }
+    ]
+  },
+  {
+    "id": "auto-me",
+    "name": "Me",
+    "summary": "",
+    "source": "auto",
+    "described": false,
+    "status": "found",
+    "ownerStatus": "attention",
+    "hidden": false,
+    "stepCount": 3,
+    "counts": {
+      "ok": 0,
+      "planned": 0,
+      "attention": 3
+    },
+    "headline": "3 требуют внимания",
+    "actors": [
+      {
+        "id": "app:web",
+        "kind": "client",
+        "label": "@shop/web",
+        "ref": "app:web"
+      },
+      {
+        "id": "api",
+        "kind": "api",
+        "label": "API"
+      }
+    ],
+    "items": [
+      {
+        "t": "msg",
+        "id": "s1971a98fbebea6c6",
+        "from": "app:web",
+        "to": "api",
+        "kind": "request",
+        "label": "GET /api/v1/me",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/me",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "sd5af96d694afb173",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/me",
+          "stepId": "scc68258b7c0834ee"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "sd6af98690ec3e708",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "sd3af93b0a0874649",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:GET /api/v1/me",
+              "stepId": "scc68258b7c0834ee"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "sd4af95431a9b7bde",
+        "from": "api",
+        "to": "app:web",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/me",
+          "stepId": "s2700611c9d3ea05d"
+        },
+        "dashed": true
+      }
+    ],
+    "endpoints": [
+      {
+        "key": "endpoint:GET /api/v1/me",
+        "label": "GET /api/v1/me",
+        "status": "found",
+        "resolved": true
+      }
+    ]
+  },
+  {
+    "id": "auto-orders",
+    "name": "Orders",
+    "summary": "",
+    "source": "auto",
+    "described": false,
+    "status": "in_work",
+    "ownerStatus": "planned",
+    "hidden": false,
+    "stepCount": 31,
+    "counts": {
+      "ok": 13,
+      "planned": 1,
+      "attention": 17
+    },
+    "headline": "17 требуют внимания",
+    "actors": [
+      {
+        "id": "app:web",
+        "kind": "client",
+        "label": "@shop/web",
+        "ref": "app:web"
+      },
+      {
+        "id": "api",
+        "kind": "api",
+        "label": "API"
+      },
+      {
+        "id": "db",
+        "kind": "db",
+        "label": "БД"
+      },
+      {
+        "id": "ext:service:api-payments-example",
+        "kind": "external",
+        "label": "api.payments.example",
+        "ref": "service:api-payments-example"
+      }
+    ],
+    "items": [
+      {
+        "t": "msg",
+        "id": "s1a0beddf2fe3dbde",
+        "from": "app:web",
+        "to": "api",
+        "kind": "request",
+        "label": "GET /api/v1/orders",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/orders",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s960dbd669682064b",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/orders",
+          "stepId": "s618c6310a8ea10c1"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "s970dbef910963be0",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "s940dba40a2599b21",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:GET /api/v1/orders",
+              "stepId": "s618c6310a8ea10c1"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "s950dbbd31c6dd0b6",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/orders",
+          "stepId": "s6e665300b87539e5"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s9a0dc3b2ae312ff7",
+        "from": "api",
+        "to": "db",
+        "kind": "db",
+        "label": "SELECT orders",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/orders",
+          "stepId": "s2c5784dd75a70c90"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s9b0dc5452845658c",
+        "from": "db",
+        "to": "api",
+        "kind": "return",
+        "label": "",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/orders",
+          "stepId": "s2c5784dd75a70c90"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s980dc08cba08c4cd",
+        "from": "api",
+        "to": "app:web",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/orders",
+          "stepId": "sc75170f7d5513e02"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s2e4e691a7df92eb1",
+        "from": "app:web",
+        "to": "api",
+        "kind": "request",
+        "label": "GET /api/v1/orders/{id}",
+        "confidence": "exact",
+        "status": "ok",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/orders/{}",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s8536119e80535a3d",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "ok",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/orders/{}",
+          "stepId": "s02e1ced78f872520"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "s803609bf063f24a8",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "s7f36082c8c2aef13",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "ok",
+            "ref": {
+              "flowKey": "endpoint:GET /api/v1/orders/{}",
+              "stepId": "s02e1ced78f872520"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "sce22fc1c3bd9b119",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "ok",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/orders/{}",
+          "stepId": "s2fbe859f1993a2c0"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "scf22fdafb5ede6ae",
+        "from": "api",
+        "to": "db",
+        "kind": "db",
+        "label": "SELECT orders",
+        "confidence": "exact",
+        "status": "ok",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/orders/{}",
+          "stepId": "s7aace151b6b2c37a"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "sd022ff4230021c43",
+        "from": "db",
+        "to": "api",
+        "kind": "return",
+        "label": "",
+        "confidence": "exact",
+        "status": "ok",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/orders/{}",
+          "stepId": "s7aace151b6b2c37a"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "sd12300d5aa1651d8",
+        "from": "api",
+        "to": "app:web",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "ok",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/orders/{}",
+          "stepId": "secef3b908855a36f"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s4399eccf3c30aa80",
+        "from": "app:web",
+        "to": "api",
+        "kind": "request",
+        "label": "POST /api/v1/orders",
+        "confidence": "exact",
+        "status": "ok",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s78319da7c759aca2",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "ok",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders",
+          "stepId": "s7ce32ab289a042f1"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "s77319c144d45770d",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "s7a31a0cdbb8217cc",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "ok",
+            "ref": {
+              "flowKey": "endpoint:POST /api/v1/orders",
+              "stepId": "s7ce32ab289a042f1"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "s79319f3a416de237",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "ok",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders",
+          "stepId": "s8e7a424eb258457f"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "se629fc0c6c030331",
+        "kind": "tx",
+        "cond": "транзакция",
+        "items": [
+          {
+            "t": "msg",
+            "id": "s6c318ac3df08d64e",
+            "from": "api",
+            "to": "db",
+            "kind": "db",
+            "label": "SELECT products",
+            "confidence": "exact",
+            "status": "ok",
+            "ref": {
+              "flowKey": "endpoint:POST /api/v1/orders",
+              "stepId": "sceff3974782f220d"
+            }
+          },
+          {
+            "t": "msg",
+            "id": "s6b31893064f4a0b9",
+            "from": "db",
+            "to": "api",
+            "kind": "return",
+            "label": "",
+            "confidence": "exact",
+            "status": "ok",
+            "ref": {
+              "flowKey": "endpoint:POST /api/v1/orders",
+              "stepId": "sceff3974782f220d"
+            },
+            "dashed": true
+          },
+          {
+            "t": "msg",
+            "id": "se229f5c083b22cdd",
+            "from": "api",
+            "to": "db",
+            "kind": "db",
+            "label": "INSERT orders",
+            "confidence": "exact",
+            "status": "ok",
+            "ref": {
+              "flowKey": "endpoint:POST /api/v1/orders",
+              "stepId": "s9fe3c69e6111f413"
+            }
+          },
+          {
+            "t": "msg",
+            "id": "se329f753fdc66272",
+            "from": "db",
+            "to": "api",
+            "kind": "return",
+            "label": "",
+            "confidence": "exact",
+            "status": "ok",
+            "ref": {
+              "flowKey": "endpoint:POST /api/v1/orders",
+              "stepId": "s9fe3c69e6111f413"
+            },
+            "dashed": true
+          },
+          {
+            "t": "msg",
+            "id": "se429f8e677da9807",
+            "from": "api",
+            "to": "db",
+            "kind": "db",
+            "label": "INSERT order_items",
+            "confidence": "exact",
+            "status": "ok",
+            "ref": {
+              "flowKey": "endpoint:POST /api/v1/orders",
+              "stepId": "s1c95d87b307c08b6"
+            }
+          },
+          {
+            "t": "msg",
+            "id": "se529fa79f1eecd9c",
+            "from": "db",
+            "to": "api",
+            "kind": "return",
+            "label": "",
+            "confidence": "exact",
+            "status": "ok",
+            "ref": {
+              "flowKey": "endpoint:POST /api/v1/orders",
+              "stepId": "s1c95d87b307c08b6"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "se729fd9fe61738c6",
+        "from": "api",
+        "to": "ext:service:api-payments-example",
+        "kind": "external",
+        "label": "POST api.payments.example",
+        "confidence": "exact",
+        "status": "ok",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders",
+          "stepId": "sa8e830d13a45996e"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "se829ff32602b6e5b",
+        "from": "ext:service:api-payments-example",
+        "to": "api",
+        "kind": "return",
+        "label": "",
+        "confidence": "exact",
+        "status": "ok",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders",
+          "stepId": "sa8e830d13a45996e"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "se92a00c5da3fa3f0",
+        "from": "api",
+        "to": "app:web",
+        "kind": "respond",
+        "label": "201 / 200",
+        "confidence": "exact",
+        "status": "ok",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders",
+          "stepId": "s7b7517d4263bb9cb"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s47b93c1bc2808d20",
+        "from": "app:web",
+        "to": "api",
+        "kind": "request",
+        "label": "POST /api/v1/orders/{id}/status",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/status",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s6dec1c1c195c88d5",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/status",
+          "stepId": "sb21592fe32b49311"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "s6eec1daf9370be6a",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "s7bee70bdbe05df64",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:POST /api/v1/orders/{}/status",
+              "stepId": "sb21592fe32b49311"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "s7aee6f2a43f1a9cf",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/status",
+          "stepId": "sdb29dbe2d408089f"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s79ee6d97c9dd743a",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/status",
+          "stepId": "s178de4e10c1d1b3e"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s78ee6c044fc93ea5",
+        "from": "api",
+        "to": "db",
+        "kind": "db",
+        "label": "UPDATE orders",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/status",
+          "stepId": "s68cc040497947e61"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s77ee6a71a656b5b8",
+        "from": "db",
+        "to": "api",
+        "kind": "return",
+        "label": "",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/status",
+          "stepId": "s68cc040497947e61"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s76ee68de2c428023",
+        "from": "api",
+        "to": "app:web",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/status",
+          "stepId": "s58adc3a50a558512"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "sf0e9cc89dfed5370",
+        "from": "app:web",
+        "to": "api",
+        "kind": "request",
+        "label": "POST /api/v1/orders/{id}/reserve",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/reserve",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s9c0b69c5a750d4de",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/reserve",
+          "stepId": "s80c147b257f7959b"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "s9b0b68322d3c9f49",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "s9e0b6ceb83ca165c",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:POST /api/v1/orders/{}/reserve",
+              "stepId": "s80c147b257f7959b"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "s9d0b6b5809b5e0c7",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "staffOnly",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/reserve",
+          "stepId": "s8703a339ab4ab63e"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "s1c0e71dcbf9bfbbb",
+        "kind": "alt",
+        "cond": "forbidden",
+        "items": [
+          {
+            "t": "msg",
+            "id": "s1d0e736f39b03150",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:POST /api/v1/orders/{}/reserve",
+              "stepId": "s8703a339ab4ab63e"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "s1e0e7502cb739091",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/reserve",
+          "stepId": "sf87d15f7ad26d9e6"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s1f0e76954587c626",
+        "from": "api",
+        "to": "db",
+        "kind": "db",
+        "label": "UPDATE orders",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/reserve",
+          "stepId": "s97fb5362b9c2afdf"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s180e6b90d74b2567",
+        "from": "db",
+        "to": "api",
+        "kind": "return",
+        "label": "",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/reserve",
+          "stepId": "s97fb5362b9c2afdf"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s190e6d23515f5afc",
+        "from": "api",
+        "to": "app:web",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/reserve",
+          "stepId": "sfdb49c917fa17ed4"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "se2083fe36ba469d8",
+        "from": "app:web",
+        "to": "api",
+        "kind": "request",
+        "label": "POST /api/v1/orders/{}/cancel",
+        "confidence": "exact",
+        "status": "planned",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/orders/{}/cancel",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s9b48981272ccc359",
+        "from": "api",
+        "to": "app:web",
+        "kind": "return",
+        "label": "",
+        "confidence": "exact",
+        "status": "planned",
+        "dashed": true
+      }
+    ],
+    "endpoints": [
+      {
+        "key": "endpoint:GET /api/v1/orders",
+        "label": "GET /api/v1/orders",
+        "status": "found",
+        "resolved": true
+      },
+      {
+        "key": "endpoint:GET /api/v1/orders/{}",
+        "label": "GET /api/v1/orders/{id}",
+        "status": "live",
+        "resolved": true
+      },
+      {
+        "key": "endpoint:POST /api/v1/orders",
+        "label": "POST /api/v1/orders",
+        "status": "live",
+        "resolved": true
+      },
+      {
+        "key": "endpoint:POST /api/v1/orders/{}/status",
+        "label": "POST /api/v1/orders/{id}/status",
+        "status": "found",
+        "resolved": true
+      },
+      {
+        "key": "endpoint:POST /api/v1/orders/{}/reserve",
+        "label": "POST /api/v1/orders/{id}/reserve",
+        "status": "found",
+        "resolved": true
+      },
+      {
+        "key": "endpoint:POST /api/v1/orders/{}/cancel",
+        "label": "POST /api/v1/orders/{}/cancel",
+        "status": "draft",
+        "resolved": true
+      }
+    ]
+  },
+  {
+    "id": "auto-products",
+    "name": "Products",
+    "summary": "",
+    "source": "auto",
+    "described": false,
+    "status": "found",
+    "ownerStatus": "attention",
+    "hidden": false,
+    "stepCount": 28,
+    "counts": {
+      "ok": 0,
+      "planned": 0,
+      "attention": 28
+    },
+    "headline": "28 требуют внимания",
+    "actors": [
+      {
+        "id": "app:web",
+        "kind": "client",
+        "label": "@shop/web",
+        "ref": "app:web"
+      },
+      {
+        "id": "api",
+        "kind": "api",
+        "label": "API"
+      },
+      {
+        "id": "db",
+        "kind": "db",
+        "label": "БД"
+      }
+    ],
+    "items": [
+      {
+        "t": "msg",
+        "id": "sb60e0cc7c6162c2e",
+        "from": "app:web",
+        "to": "api",
+        "kind": "request",
+        "label": "GET /api/v1/products",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/products",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s2c0d932e92b33e5b",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/products",
+          "stepId": "s3a3807e9cb991e94"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "s2d0d94c10cc773f0",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "s2a0d90089e8ad331",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:GET /api/v1/products",
+              "stepId": "s3a3807e9cb991e94"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "s2b0d919b189f08c6",
+        "from": "api",
+        "to": "db",
+        "kind": "db",
+        "label": "SELECT products",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/products",
+          "stepId": "sa4bcd127161ee032"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s300d997aaa626807",
+        "from": "db",
+        "to": "api",
+        "kind": "return",
+        "label": "",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/products",
+          "stepId": "sa4bcd127161ee032"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s310d9b0d24769d9c",
+        "from": "api",
+        "to": "app:web",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/products",
+          "stepId": "s2eeed61259547aab"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "sf7781a6250ad6d61",
+        "from": "app:web",
+        "to": "api",
+        "kind": "request",
+        "label": "GET /api/v1/products/{id}",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/products/{}",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s2fb373f9622b0e02",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/products/{}",
+          "stepId": "s53fb6858bf32ba2b"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "s2eb37266e816d86d",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "s39b383b76e02a2d8",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:GET /api/v1/products/{}",
+              "stepId": "s53fb6858bf32ba2b"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "s38b38224f3ee6d43",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/products/{}",
+          "stepId": "s9da1e444bc839bf3"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s668256f45faa9c89",
+        "from": "api",
+        "to": "db",
+        "kind": "db",
+        "label": "SELECT products",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/products/{}",
+          "stepId": "s10f400fe50fe0147"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s67825887d9bed21e",
+        "from": "db",
+        "to": "api",
+        "kind": "return",
+        "label": "",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/products/{}",
+          "stepId": "s10f400fe50fe0147"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s68825a1a53d307b3",
+        "from": "api",
+        "to": "app:web",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/products/{}",
+          "stepId": "s638edf0f245fa124"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "sd960789460709633",
+        "from": "app:web",
+        "to": "api",
+        "kind": "request",
+        "label": "PATCH /api/v1/products/{id}",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:PATCH /api/v1/products/{}",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "sd780ad2787a807f2",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:PATCH /api/v1/products/{}",
+          "stepId": "sd3f01df2a359eb65"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "sd480a86eea0d13db",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "sd580aa0164214970",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:PATCH /api/v1/products/{}",
+              "stepId": "sd3f01df2a359eb65"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "sd280a548f5e4a8b1",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "staffOnly",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:PATCH /api/v1/products/{}",
+          "stepId": "se3dcd779e287db08"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "sd380a6db6ff8de46",
+        "kind": "alt",
+        "cond": "forbidden",
+        "items": [
+          {
+            "t": "msg",
+            "id": "sd080a222311a90df",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:PATCH /api/v1/products/{}",
+              "stepId": "se3dcd779e287db08"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "sd180a3b5ab2ec674",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:PATCH /api/v1/products/{}",
+          "stepId": "se36e8753d0f2d56c"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "sd27e66b1b63f235c",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:PATCH /api/v1/products/{}",
+          "stepId": "s20343d8e259bba4b"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "sd17e651e3c2aedc7",
+        "from": "api",
+        "to": "db",
+        "kind": "db",
+        "label": "UPDATE products",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:PATCH /api/v1/products/{}",
+          "stepId": "sdde89798e5a9aa11"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "sd07e638bc216b832",
+        "from": "db",
+        "to": "api",
+        "kind": "return",
+        "label": "",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:PATCH /api/v1/products/{}",
+          "stepId": "sdde89798e5a9aa11"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "scf7e61f84802829d",
+        "from": "api",
+        "to": "app:web",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:PATCH /api/v1/products/{}",
+          "stepId": "s81f0d851977cdfee"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s47c5fb19a11987f4",
+        "from": "app:web",
+        "to": "api",
+        "kind": "request",
+        "label": "DELETE /api/v1/products/{id}",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:DELETE /api/v1/products/{}",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s174e81ee620165f5",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:DELETE /api/v1/products/{}",
+          "stepId": "s6cc6b96f51e83c7e"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "s184e8381dc159b8a",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "s154e7ec85629d11f",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:DELETE /api/v1/products/{}",
+              "stepId": "s6cc6b96f51e83c7e"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "s164e805bd03e06b4",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "adminOnly",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:DELETE /api/v1/products/{}",
+          "stepId": "s574336e32a219938"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "s134e7ba21af3e8f1",
+        "kind": "alt",
+        "cond": "forbidden",
+        "items": [
+          {
+            "t": "msg",
+            "id": "s144e7d3595081e86",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:DELETE /api/v1/products/{}",
+              "stepId": "s574336e32a219938"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "s8151676356c5ce50",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:DELETE /api/v1/products/{}",
+          "stepId": "s58af2ed80679f025"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s805165d0dcb198bb",
+        "from": "api",
+        "to": "db",
+        "kind": "db",
+        "label": "DELETE products",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:DELETE /api/v1/products/{}",
+          "stepId": "saa920013c6ea520c"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s83516a89629d6326",
+        "from": "db",
+        "to": "api",
+        "kind": "return",
+        "label": "",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:DELETE /api/v1/products/{}",
+          "stepId": "saa920013c6ea520c"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "s825168f6e8892d91",
+        "from": "api",
+        "to": "app:web",
+        "kind": "respond",
+        "label": "204",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:DELETE /api/v1/products/{}",
+          "stepId": "sedfe2a44626d4261"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "sb3bffc91a7f3dc06",
+        "from": "app:web",
+        "to": "api",
+        "kind": "request",
+        "label": "POST /api/v1/products",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/products",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "scd08e017dab4990e",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/products",
+          "stepId": "s8d9b299b05744bc4"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "scc08de8460a06379",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "scf08e33dcedd0438",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:POST /api/v1/products",
+              "stepId": "s8d9b299b05744bc4"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "sce08e1aa54c8cea3",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "staffOnly",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/products",
+          "stepId": "s909153165e9665d3"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "sc108cd33c3056f62",
+        "kind": "alt",
+        "cond": "forbidden",
+        "items": [
+          {
+            "t": "msg",
+            "id": "sc008cba048f139cd",
+            "from": "api",
+            "to": "app:web",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:POST /api/v1/products",
+              "stepId": "s909153165e9665d3"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "scf0b21d43de0dce5",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/products",
+          "stepId": "sce4284158e311a74"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "sd00b2367b7f5127a",
+        "from": "api",
+        "to": "db",
+        "kind": "db",
+        "label": "INSERT products",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/products",
+          "stepId": "s56bac61f202c21b2"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "sd10b24fa3209480f",
+        "from": "db",
+        "to": "api",
+        "kind": "return",
+        "label": "",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/products",
+          "stepId": "s56bac61f202c21b2"
+        },
+        "dashed": true
+      },
+      {
+        "t": "msg",
+        "id": "sd20b268dac1d7da4",
+        "from": "api",
+        "to": "app:web",
+        "kind": "respond",
+        "label": "201",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:POST /api/v1/products",
+          "stepId": "s81e699174bc1b878"
+        },
+        "dashed": true
+      }
+    ],
+    "endpoints": [
+      {
+        "key": "endpoint:GET /api/v1/products",
+        "label": "GET /api/v1/products",
+        "status": "found",
+        "resolved": true
+      },
+      {
+        "key": "endpoint:GET /api/v1/products/{}",
+        "label": "GET /api/v1/products/{id}",
+        "status": "found",
+        "resolved": true
+      },
+      {
+        "key": "endpoint:PATCH /api/v1/products/{}",
+        "label": "PATCH /api/v1/products/{id}",
+        "status": "found",
+        "resolved": true
+      },
+      {
+        "key": "endpoint:DELETE /api/v1/products/{}",
+        "label": "DELETE /api/v1/products/{id}",
+        "status": "found",
+        "resolved": true
+      },
+      {
+        "key": "endpoint:POST /api/v1/products",
+        "label": "POST /api/v1/products",
+        "status": "found",
+        "resolved": true
+      }
+    ]
+  },
+  {
+    "id": "auto-settings",
+    "name": "Settings",
+    "summary": "",
+    "source": "auto",
+    "described": false,
+    "status": "found",
+    "ownerStatus": "attention",
+    "hidden": false,
+    "stepCount": 4,
+    "counts": {
+      "ok": 0,
+      "planned": 0,
+      "attention": 4
+    },
+    "headline": "4 требуют внимания",
+    "actors": [
+      {
+        "id": "client",
+        "kind": "client",
+        "label": "Клиент"
+      },
+      {
+        "id": "api",
+        "kind": "api",
+        "label": "API"
+      }
+    ],
+    "items": [
+      {
+        "t": "msg",
+        "id": "sebf5e0c6ac0e1c7f",
+        "from": "client",
+        "to": "api",
+        "kind": "request",
+        "label": "PUT /api/v1/settings/theme",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:PUT /api/v1/settings/theme",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "sa2d952f38d70f276",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:PUT /api/v1/settings/theme",
+          "stepId": "s6c58ee0d969084fc"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "sa1d95160135cbce1",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "sa4d9561981995da0",
+            "from": "api",
+            "to": "client",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:PUT /api/v1/settings/theme",
+              "stepId": "s6c58ee0d969084fc"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "sa3d954860785280b",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:PUT /api/v1/settings/theme",
+          "stepId": "s010597cb15c0e66c"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "sa6d9593fa5201c22",
+        "from": "api",
+        "to": "client",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:PUT /api/v1/settings/theme",
+          "stepId": "sfb87c2be1a606623"
+        },
+        "dashed": true
+      }
+    ],
+    "endpoints": [
+      {
+        "key": "endpoint:PUT /api/v1/settings/theme",
+        "label": "PUT /api/v1/settings/theme",
+        "status": "found",
+        "resolved": true
+      }
+    ]
+  },
+  {
+    "id": "auto-widgets",
+    "name": "Widgets",
+    "summary": "",
+    "source": "auto",
+    "described": false,
+    "status": "found",
+    "ownerStatus": "attention",
+    "hidden": false,
+    "stepCount": 4,
+    "counts": {
+      "ok": 0,
+      "planned": 0,
+      "attention": 4
+    },
+    "headline": "4 требуют внимания",
+    "actors": [
+      {
+        "id": "client",
+        "kind": "client",
+        "label": "Клиент"
+      },
+      {
+        "id": "api",
+        "kind": "api",
+        "label": "API"
+      }
+    ],
+    "items": [
+      {
+        "t": "msg",
+        "id": "sbe7b33d2498e7ce1",
+        "from": "client",
+        "to": "api",
+        "kind": "request",
+        "label": "GET /api/v1/widgets/{id}",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/widgets/{}",
+          "stepId": ""
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s4f8f9ccf7b213300",
+        "from": "api",
+        "to": "api",
+        "kind": "middleware",
+        "label": "authenticate",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/widgets/{}",
+          "stepId": "s92809f7b6daf4fda"
+        }
+      },
+      {
+        "t": "frag",
+        "id": "s4e8f9b3c010cfd6b",
+        "kind": "alt",
+        "cond": "unauthorized",
+        "items": [
+          {
+            "t": "msg",
+            "id": "s518f9ff586f8c7d6",
+            "from": "api",
+            "to": "client",
+            "kind": "return",
+            "label": "error",
+            "confidence": "exact",
+            "status": "attention",
+            "ref": {
+              "flowKey": "endpoint:GET /api/v1/widgets/{}",
+              "stepId": "s92809f7b6daf4fda"
+            },
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "t": "msg",
+        "id": "s508f9e620ce49241",
+        "from": "api",
+        "to": "api",
+        "kind": "input",
+        "label": "проверка",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/widgets/{}",
+          "stepId": "s3104af23995617f8"
+        }
+      },
+      {
+        "t": "msg",
+        "id": "s4b8f968392d05cac",
+        "from": "api",
+        "to": "client",
+        "kind": "respond",
+        "label": "200",
+        "confidence": "exact",
+        "status": "attention",
+        "ref": {
+          "flowKey": "endpoint:GET /api/v1/widgets/{}",
+          "stepId": "s471ec04c78379eb1"
+        },
+        "dashed": true
+      }
+    ],
+    "endpoints": [
+      {
+        "key": "endpoint:GET /api/v1/widgets/{}",
+        "label": "GET /api/v1/widgets/{id}",
+        "status": "found",
+        "resolved": true
+      }
+    ]
+  }
+]

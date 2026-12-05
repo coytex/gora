@@ -1,0 +1,110 @@
+/*
+ * Responsive shell. Everything here hangs on <html data-viewport="tablet|phone"> (viewport.ts), so a window of 1024px or more is
+ * not touched by a single rule. The renderer's components are not redrawn: only their containers change (the sidebar becomes a
+ * rail or a drawer, the surface goes edge to edge, panels become sheets) and a few touch fixes are added.
+ */
+.gora-sidebar-slot { display: contents; }
+
+/* ---------------------------------------------------------------- tablet 768-1023: the 72px rail, the drawer over the content */
+html[data-viewport="tablet"] .gora-sidebar-slot { display: block; position: relative; flex: none; width: 72px; }
+html[data-viewport="tablet"] .gora-sidebar-slot > .gora-main-sidebar { position: absolute; left: 0; top: 0; bottom: 0; z-index: 50; }
+html[data-viewport="tablet"] .gora-sidebar-slot > .gora-main-sidebar:not([data-folded]) { box-shadow: 0 16px 48px hsl(0 0% 0% / .22); }
+html[data-viewport="tablet"] .gora-m-backdrop[data-open] { display: block; position: fixed; inset: 0; z-index: 45; background: hsl(0 0% 0% / .28); }
+
+/* ---------------------------------------------------------------- phone: full-bleed content (the shell itself: ./phone/) */
+html[data-viewport="phone"] body { overscroll-behavior: none; }
+html[data-viewport="phone"] #root { height: var(--gora-vvh, 100dvh); }
+html[data-viewport="phone"] [data-dashboard-surface] { padding: 0; gap: 0; }
+html[data-viewport="phone"] [data-dashboard-surface] > .gora-main-surface { border-radius: 0; padding-top: env(safe-area-inset-top); }
+html[data-viewport="phone"] .gora-statusbar { display: none; }
+html[data-viewport="phone"] .gora-stage-drag { display: none; }
+/* Back/Forward arrows: the system Back does that on a phone */
+html[data-viewport="phone"] .gora-nav-button { display: none; }
+
+@keyframes gora-m-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------------------------------------------------------------- touch: no hover, no right click */
+@media (hover: none) {
+  html:not([data-viewport="desktop"]) [class*="group-hover:opacity-100"], html:not([data-viewport="desktop"]) [class*="group-hover/"][class*="opacity-100"] { opacity: 1 !important; }
+  html:not([data-viewport="desktop"]) .gora-sb-pmenu { opacity: 1 !important; }
+}
+@media (hover: none) {
+  /* a tap would show the tooltip of a button and leave it there */
+  html:not([data-viewport="desktop"]) [data-tooltip="true"] { display: none !important; }
+}
+
+/* ---------------------------------------------------------------- phone: screens that have two columns on desktop */
+/* Рабочие проекты: the project list over the chats of the picked project */
+html[data-viewport="phone"] .gora-wp-split { flex-direction: column; gap: 12px; padding: 4px 12px calc(12px + env(safe-area-inset-bottom)) 14px; overflow-y: auto; }
+html[data-viewport="phone"] .gora-wp-list { width: 100%; max-height: 52%; flex: 0 1 auto; }
+html[data-viewport="phone"] .gora-wp-detail { max-width: none; flex: 1 1 auto; min-height: 0; border-top: 1px solid hsl(var(--foreground) / .08); padding-top: 10px; }
+/* Календарь: the month on top (days show as dots), the picked day's entries under it */
+html[data-viewport="phone"] .gora-cal-body { flex-direction: column; overflow-y: auto; }
+html[data-viewport="phone"] .gora-cal-month { flex: none; padding: 8px 8px 4px; }
+html[data-viewport="phone"] .gora-cal-month > div:last-child { min-height: 288px; height: 288px; }
+html[data-viewport="phone"] .gora-cal-month > div:last-child > [role="button"] { padding: 2px; align-items: center; }
+html[data-viewport="phone"] .gora-cal-month > div:last-child > [role="button"] > div { flex-direction: row; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 2px; padding-top: 2px; }
+html[data-viewport="phone"] .gora-cal-month > div:last-child > [role="button"] > div > div { height: 8px; width: 8px; padding: 0; border-radius: 9999px; }
+html[data-viewport="phone"] .gora-cal-month > div:last-child > [role="button"] > div > div > span:not(:first-child),
+html[data-viewport="phone"] .gora-cal-month > div:last-child > [role="button"] > div > div:not(:has(> span)) { display: none; }
+html[data-viewport="phone"] .gora-cal-day { width: 100%; flex: 1 0 auto; border-left: 0; border-top: 1px solid hsl(var(--foreground) / .08); }
+/* Контакты: the list over the dossier */
+html[data-viewport="phone"] .people-scope > div:has(> .people-aside) { flex-direction: column; overflow-y: auto; }
+html[data-viewport="phone"] .people-aside { width: 100% !important; max-height: 46%; flex: none; border-right: 0; border-bottom: 1px solid hsl(var(--foreground) / .08); }
+/* Файлы: the folder tree is a drawer inside the page (toggled by its button), the list drops the date and kind columns */
+html[data-viewport="phone"] .files-body { position: relative; }
+html[data-viewport="phone"] .files-side { position: absolute; z-index: 6; inset: 0 auto 0 0; width: min(80%, 300px); background: hsl(var(--panel)); box-shadow: 8px 0 32px hsl(0 0% 0% / .16); }
+html[data-viewport="phone"] .files-row:not(.is-trash) { grid-template-columns: 20px minmax(0, 1fr) 4.5rem; gap: 8px; min-height: 44px; }
+html[data-viewport="phone"] .files-row:not(.is-trash) > :nth-child(3), html[data-viewport="phone"] .files-row:not(.is-trash) > :nth-child(4) { display: none; }
+html[data-viewport="phone"] .files-scroll { padding: 0 4px 24px; }
+html[data-viewport="phone"] .files-preview { position: fixed; z-index: 62; left: 0; right: 0; bottom: 0; width: auto; max-height: 78dvh; border-left: 0; border-radius: 20px 20px 0 0; background: hsl(var(--panel)); box-shadow: 0 -8px 40px hsl(0 0% 0% / .25); padding-bottom: env(safe-area-inset-bottom); }
+/* Пространства: the page tree floats over the document; it needs a body of its own */
+html[data-viewport="phone"] .diary-navigation { background: hsl(var(--panel)) !important; }
+
+/* ---------------------------------------------------------------- phone: dialogs are bottom sheets */
+html[data-viewport="phone"] [role="dialog"][data-canvas-dialog], html[data-viewport="phone"] [role="alertdialog"][data-canvas-dialog] {
+  left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; width: 100% !important; max-width: 100% !important;
+  max-height: 92dvh !important; transform: none !important; border-width: 1px 0 0; border-radius: 20px 20px 0 0 !important;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); overflow-y: auto; animation: gora-m-up 220ms var(--ease-out, ease-out);
+}
+
+/* ---------------------------------------------------------------- touch targets (the look stays, the hit area grows) */
+@media (pointer: coarse) {
+  html[data-viewport="phone"] .gora-sb-row, html[data-viewport="phone"] .gora-sb-chat { min-height: 44px; }
+  html[data-viewport="phone"] .dash-header-btn, html[data-viewport="phone"] .files-icon-btn { min-width: 36px; min-height: 36px; }
+  html[data-viewport="phone"] .dash-header { height: 48px; }
+}
+
+/* ---------------------------------------------------------------- phone: compact page headers */
+html[data-viewport="phone"] .dash-header { gap: 8px; padding: 0 12px; }
+html[data-viewport="phone"] .dash-header-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-viewport="phone"] .dash-header-actions { flex-shrink: 0; gap: 6px; }
+html[data-viewport="phone"] .dash-header-search { flex: 1 1 64px; min-width: 0; width: auto !important; }
+html[data-viewport="phone"] .files-root .dash-header { overflow: hidden; }
+
+/* ---------------------------------------------------------------- Files: the tablet list keeps the name (no Тип / Изменён), the phone toolbar fits */
+html[data-viewport="tablet"] .files-row:not(.is-trash) { grid-template-columns: 20px minmax(160px, 1fr) 5.5rem; }
+html[data-viewport="tablet"] .files-row:not(.is-trash) > :nth-child(3), html[data-viewport="tablet"] .files-row:not(.is-trash) > :nth-child(4) { display: none; }
+html[data-viewport="phone"] .files-upload-btn { font-size: 0; gap: 2px; min-width: 44px; justify-content: center; padding-inline: 8px; }
+
+/* ---------------------------------------------------------------- phone: a settings row with a switch keeps text left, switch right */
+html[data-viewport="phone"] .settings-row:is(:has(> button[role="switch"]), :has(> .settings-row-control > button[role="switch"])) { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+html[data-viewport="phone"] .settings-row:has(> button[role="switch"]) > button[role="switch"], html[data-viewport="phone"] .settings-row-control:has(> button[role="switch"]) { flex-shrink: 0; }
+html[data-viewport="phone"] .settings-row label:has(button[role="switch"]) { padding-left: 4px; }
+
+/* ---------------------------------------------------------------- touch: every control gets a 44x44 hit area; the look stays.
+   An invisible ::after grows the target (Tailwind buttons that are positioned or clip their content, and the shell's own
+   positioned buttons, are left alone). */
+@media (pointer: coarse) {
+  html:is([data-viewport="phone"], [data-viewport="tablet"]) .hub-welcome-suggestion { min-height: 44px; }
+  html[data-viewport="phone"] .files-crumb { height: 44px; }
+}
+
+/* ---------------------------------------------------------------- phone: Settings → Браузеры → «Просят доступ»: code and device on top, role / terminal / ✓ / ✕ on one line, ✓ ✕ 44px */
+html[data-viewport="phone"] .gora-req-row { flex-flow: column nowrap; align-items: stretch; gap: 4px; }
+html[data-viewport="phone"] .gora-req-info { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+html[data-viewport="phone"] .gora-req-controls { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; min-width: 0; }
+html[data-viewport="phone"] .gora-req-controls > [role="combobox"] { flex: 1 1 0; min-width: 0; width: auto; }
+html[data-viewport="phone"] .gora-req-controls > [role="combobox"] > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-viewport="phone"] .gora-req-controls > label { flex: none; white-space: nowrap; }
+html[data-viewport="phone"] .gora-req-controls > button:not([role="combobox"]) { flex: none; width: 44px; height: 44px; }

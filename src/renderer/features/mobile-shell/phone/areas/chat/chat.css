@@ -1,0 +1,87 @@
+/*
+ * The phone chat (mockups 03, 04, 05, 13, 18). Everything hangs on html[data-viewport="phone"] (viewport.ts), so tablet and desktop
+ * render exactly as before. Components: phone-composer.tsx, phone-model-sheet.tsx, phone-message-gestures.tsx, hub-title.tsx.
+ */
+
+/* ---------- Composer: one big card, «+», model pill, mic, send ---------- */
+html[data-viewport="phone"] .gora-pc { gap: 6px; padding: 12px 12px 10px; border-radius: 26px; border: 1px solid hsl(var(--phone-line)); background: hsl(var(--phone-card)); box-shadow: 0 1px 2px hsl(0 0% 0% / .04); margin-bottom: var(--phone-safe-bottom, 0px); }
+html[data-viewport="phone"][data-keyboard] .gora-pc { margin-bottom: 0; }
+html[data-viewport="phone"] .gora-pc [contenteditable] { font-size: var(--phone-chat-text, 17px); line-height: 24px; min-height: 28px; padding: 2px 4px; }
+/* the actions row: «+» and the pill on the left, mic and send on the right */
+html[data-viewport="phone"] .gora-pc > :last-child { align-items: center; gap: 8px; }
+html[data-viewport="phone"] .gora-pc > :last-child > :first-child { gap: 8px; align-items: center; }
+html[data-viewport="phone"] .gora-pc > :last-child > :last-child { gap: 4px; align-items: center; }
+.gora-pc-round, .gora-pc-mic { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9999px; color: hsl(var(--foreground)); -webkit-tap-highlight-color: transparent; }
+.gora-pc-round { border: 1px solid hsl(var(--phone-line)); }
+.gora-pc-mic { color: hsl(var(--text-secondary)); }
+.gora-pc-mic[data-recording] { color: hsl(var(--negative, 358 75% 59%)); }
+.gora-pc-mic:disabled { opacity: .5; }
+.gora-pc-pillwrap { position: relative; display: flex; min-width: 0; flex: 0 1 auto; }
+.gora-pc-pill { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; height: 40px; padding: 0 12px 0 16px; border-radius: 9999px; border: 1px solid hsl(var(--phone-line)); font-size: 15px; font-weight: 500; color: hsl(var(--foreground)); -webkit-tap-highlight-color: transparent; }
+.gora-pc-pill > svg { flex: none; color: hsl(var(--muted-foreground)); }
+.gora-pc-pill:disabled { opacity: .5; }
+.gora-pc-pill-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the desktop selector stays mounted so its popover («Все модели и настройки») has an anchor, but is never seen or touched */
+.gora-pc-legacy { position: absolute; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+html[data-viewport="phone"] .gora-pc-send { width: 44px !important; height: 44px !important; border-radius: 9999px !important; background: hsl(var(--primary)) !important; color: #fff !important; box-shadow: none !important; }
+html[data-viewport="phone"] .gora-pc-send:disabled { background: hsl(var(--phone-soft)) !important; color: hsl(var(--muted-foreground)) !important; opacity: 1; }
+html[data-viewport="phone"] .gora-pc-send svg { width: 20px; height: 20px; }
+
+/* ---------- Model sheet (13) and the small sheets of the chat ---------- */
+.gora-seg { display: flex; gap: 2px; margin: 0 8px 8px; padding: 4px; border-radius: 14px; background: hsl(var(--phone-soft)); }
+.gora-seg[data-scroll] { overflow-x: auto; scrollbar-width: none; }
+.gora-seg-item { white-space: nowrap; flex: 1 1 0; min-width: max-content; min-height: 40px; padding: 0 12px; border-radius: 11px; font-size: 15px; font-weight: 500; color: hsl(var(--muted-foreground)); -webkit-tap-highlight-color: transparent; }
+.gora-seg-item[data-on] { background: hsl(var(--phone-card)); color: hsl(var(--foreground)); font-weight: 600; box-shadow: 0 1px 3px hsl(0 0% 0% / .12); }
+.gora-seg-item:disabled { opacity: .45; }
+.gora-pm-hint { margin: 0 20px 8px; font-size: var(--phone-meta-text, 13px); color: hsl(var(--muted-foreground)); }
+.gora-pm-legend { padding: 8px 20px 6px; font-size: var(--phone-meta-text, 13px); color: hsl(var(--muted-foreground)); }
+.gora-pm-rows .gora-ps-row { min-height: 60px; }
+.gora-pm-rows .gora-ps-row[data-selected] { color: inherit; }
+.gora-pm-name { display: block; font-size: 17px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.gora-pm-detail { display: block; font-size: var(--phone-meta-text, 13px); font-weight: 400; color: hsl(var(--muted-foreground)); overflow: hidden; text-overflow: ellipsis; }
+.gora-radio { flex: none; width: 24px; height: 24px; border-radius: 9999px; border: 1.5px solid hsl(var(--phone-line)); }
+.gora-radio-on { border: 7px solid hsl(var(--primary)); background: #fff; }
+.gora-pm-select { padding: 4px 12px 16px; font-size: var(--phone-chat-text, 17px); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+
+/* ---------- Hub chat title row (03): ✕ · Gora mark · «Gora» over the personality · «…» ---------- */
+.gora-hubtitle { display: flex; flex: none; align-items: center; gap: 8px; min-height: 56px; padding: calc(4px + var(--phone-safe-top, 0px)) 4px 4px; }
+.gora-hubtitle-btn { display: grid; flex: none; place-items: center; width: var(--phone-target, 44px); height: var(--phone-target, 44px); border-radius: 12px; color: hsl(var(--foreground)); -webkit-tap-highlight-color: transparent; }
+.gora-hubtitle-logo { display: grid; flex: none; place-items: center; width: 36px; height: 36px; overflow: hidden; }
+.gora-hubtitle-logo .golem-anim { margin: 0; }
+.gora-hubtitle-main { display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; min-height: var(--phone-target, 44px); text-align: left; }
+.gora-hubtitle-name { font-size: 17px; font-weight: 700; line-height: 20px; }
+.gora-hubtitle-sub { display: flex; align-items: center; gap: 2px; max-width: 100%; font-size: var(--phone-meta-text, 13px); line-height: 16px; color: hsl(var(--muted-foreground)); }
+.gora-hubtitle-sub > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gora-hubtitle-sub > svg { flex: none; }
+
+/* ---------- Messages: 17px text, owner bubble on the right, actions under the last answer only, no hover-only controls ---------- */
+html[data-viewport="phone"] [data-chat-container] [data-assistant-message-id] :is(p, li, blockquote) { font-size: var(--phone-chat-text, 17px); line-height: 1.55; }
+html[data-viewport="phone"] [data-chat-container] [data-assistant-message-id] :is(h1, h2) { font-size: 21px; line-height: 1.3; }
+html[data-viewport="phone"] [data-chat-container] [data-assistant-message-id] h3 { font-size: 18px; line-height: 1.35; }
+html[data-viewport="phone"] [data-chat-container] [data-assistant-message-id] :is(h4, h5, h6) { font-size: 17px; }
+html[data-viewport="phone"] [data-chat-container] [data-assistant-message-id] :is(pre, code) { font-size: 14px; }
+html[data-viewport="phone"] [data-chat-container] [data-user-message-id] [data-part-type="text"] { font-size: var(--phone-chat-text, 17px); line-height: 1.45; padding: 10px 14px; border-radius: 20px 20px 6px 20px; }
+html[data-viewport="phone"] [data-chat-container] [data-user-bubble] { justify-content: flex-end !important; }
+html[data-viewport="phone"] [data-chat-container] [data-user-bubble] > div { max-width: 88%; }
+html[data-viewport="phone"] [data-chat-container] [data-hover-tools] { display: none !important; }
+html[data-viewport="phone"] [data-chat-container] [data-message-actions] { display: none; }
+html[data-viewport="phone"] [data-chat-container] [data-last-group] [data-assistant-message-id]:not(:has(~ [data-assistant-message-id])) [data-message-actions] { display: flex; height: 44px; margin-top: 0; opacity: 1 !important; }
+html[data-viewport="phone"] [data-chat-container] [data-message-actions] button { width: 44px !important; height: 44px !important; min-width: 44px; }
+/* a long press opens the actions sheet (phone-message-gestures), not the browser's own selection */
+html[data-viewport="phone"] [data-chat-container] :is([data-user-message-id], [data-assistant-message-id]),
+html[data-viewport="phone"] [data-chat-container] :is([data-user-message-id], [data-assistant-message-id]) * { -webkit-touch-callout: none; -webkit-user-select: none !important; user-select: none !important; }
+html[data-viewport="phone"] [data-chat-container] :is([data-user-message-id], [data-assistant-message-id]) :is(pre, pre *, code, a) { -webkit-user-select: text !important; user-select: text !important; }
+
+/* tool runs: «N шагов» and the rows inside are touch-sized */
+html[data-viewport="phone"] [data-chat-container] [data-collapsible-steps] > div:first-child { min-height: 44px; padding: 0 8px; font-size: 14px; }
+html[data-viewport="phone"] [data-chat-container] [data-collapsible-steps] > div:first-child > div { font-size: 14px; }
+html[data-viewport="phone"] [data-chat-container] [data-tool-row] { height: auto; min-height: 40px; font-size: var(--phone-meta-text, 13px); }
+html[data-viewport="phone"] [data-chat-container] [data-user-message-id] [data-part-type="text"] { max-height: 180px; }
+
+/* the actions under the last answer: 22px icons in full ink (a quiet grey was too faint to find) */
+html[data-viewport="phone"] [data-chat-container] [data-message-actions] button { color: hsl(var(--foreground) / .72); }
+html[data-viewport="phone"] [data-chat-container] [data-message-actions] button svg { width: 22px; height: 22px; }
+
+/* side margins like the mockup: 16px for the messages, 12px for the composer card (the desktop wrappers have 8px) */
+html[data-viewport="phone"] .px-2.max-w-2xl.mx-auto.\-mb-4 { padding-left: 16px; padding-right: 16px; }
+html[data-viewport="phone"] .px-2.max-w-2xl.mx-auto:not(.\-mb-4), html[data-viewport="phone"] .max-w-2xl.mx-auto.px-2:not(.\-mb-4) { padding-left: 12px; padding-right: 12px; }

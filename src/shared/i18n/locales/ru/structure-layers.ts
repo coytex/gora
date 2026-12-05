@@ -1,0 +1,35 @@
+/** Strings of the layer switch of the Схема tab (server / interface / links), its stage bar and empty states. Used as `structure.layers.*`. */
+export const structureLayers = {
+  layers: {
+    label: "Слои схемы",
+    server: "Сервер",
+    interface: "Интерфейс",
+    links: "Связи",
+    mode: { brand: "Бренд", screens: "Экраны", layout: "Вёрстка", list: "Список", links: "Связи" },
+    askPrompt: "Опиши интерфейс этого проекта: найди в коде клиентское приложение и его экраны, запиши бренд, экраны и сценарии в .gora/design через инструмент design и не утверждай их сам.",
+    modeLabel: "Виды слоя",
+    stage: {
+      label: "Этапы интерфейса",
+      brand: "Бренд",
+      screens: "Экраны",
+      layout: "Вёрстка",
+      approved: "утверждён",
+      proposed: "на утверждении",
+      changed: "изменён",
+      progress: "{built}/{total}",
+    },
+    empty: {
+      interfaceTitle: "Интерфейса пока нет",
+      interfaceHint: "Он появится, когда в коде найдётся клиентское приложение или оркестратор создаст файлы дизайна в .gora/design. Можно попросить агента описать интерфейс.",
+      linksTitle: "Связей пока нет",
+      linksHint: "Связи появятся, когда экраны будут привязаны к запросам сервера: экран, запрос, данные.",
+      askAgent: "Попросить описать интерфейс",
+    },
+    info: {
+      title: "Слои схемы",
+      server: "Сервер: запросы, таблицы, сервисы и процессы бэкенда.",
+      interface: "Интерфейс: бренд, экраны и вёрстка клиентского приложения.",
+      links: "Связи: какой экран вызывает какой запрос и какие данные он затрагивает.",
+    },
+  },
+}

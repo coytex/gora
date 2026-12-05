@@ -1,0 +1,100 @@
+import type { Messages } from "../../index"
+import type { studioAudio as source } from "../ru/studioAudio"
+
+export const studioAudio: Messages<typeof source> = {
+  freeLocal: "Free · local",
+  optional: "optional",
+  minutes: "{count} min",
+  megabytes: "{n} MB",
+  eta: {
+    seconds: "≈ {count} s",
+    minutes: "≈ {count} min",
+  },
+  badge: {
+    slow: "slow",
+    personalOnly: "personal use only",
+  },
+  engine: {
+    absent: "Models are not installed.",
+    installing: "Models are still installing.",
+    error: "The engine did not start.",
+    offline: "The engine is not responding.",
+    unavailable: "Local models are not available here.",
+    unavailableMac: "Local models do not work on this Mac yet",
+    open: "Local models",
+  },
+  priceDependsOnText: "{price}, the total depends on the text length.",
+  priceDependsOnRecording: "{price}, the total depends on the recording length.",
+  params: {
+    instrumental: "no vocals",
+    diarize: "by speaker",
+  },
+  prompt: {
+    speech: "Text to read aloud",
+    speechPlaceholder: "Paste the text to be spoken",
+    music: "What kind of music",
+    musicPlaceholder: "Genre, mood, instruments, tempo",
+    sfx: "What sound",
+    sfxPlaceholder: "For example: footsteps on gravel, distant thunder",
+  },
+  counter: "{count} of {max} characters",
+  parts: { one: "Will be split into {count} part", other: "Will be split into {count} parts" },
+  voice: {
+    label: "Voice",
+    rest: "Other",
+  },
+  language: {
+    label: "Language",
+    byVoice: "By voice",
+    auto: "Detect automatically",
+  },
+  speed: "Speed",
+  format: "File format",
+  formatConvert: "This model cannot make this format itself: Gora converts the file on the server",
+  instructions: {
+    label: "How to speak",
+    placeholder: "Style, mood, tone",
+    speechPlaceholder: "For example: calm, like a news anchor",
+  },
+  instrumental: "No vocals",
+  lyrics: {
+    label: "Lyrics",
+    placeholder: "Words by verse. Without them the model writes its own",
+  },
+  timestamps: {
+    label: "Times in the text",
+    none: "None",
+    segments: "By phrase",
+    words: "By word",
+  },
+  diarize: "Split by speaker",
+  context: {
+    label: "Hint for the model",
+    placeholder: "What the recording is about, names and terms, so they come out right",
+  },
+  transcribe: {
+    submit: "Transcribe",
+  },
+  upload: {
+    label: "Recording",
+    max: "up to {max} MB",
+    drop: "Drop or choose audio or video",
+    sending: "Uploading to the server…",
+    checking: "Checking the recording…",
+    cancel: "Cancel upload",
+    ready: "Recording uploaded",
+    replace: "Replace",
+    remove: "Remove recording",
+    preview: "Listen to the recording",
+    fromVideo: "sound from a video",
+    wrongType: "mp3, wav, m4a, ogg, flac, mp4, mov and webm work",
+    tooLarge: "The file is over {max} MB",
+    noPath: "Could not find the file on this computer",
+    unavailable: "Uploading recordings is not available here yet",
+    failed: "The recording did not upload",
+  },
+  blocker: {
+    needsAudio: "Add the recording to transcribe.",
+    inputTooLong: "The recording is longer than {hours} h. Shorten it.",
+  },
+}

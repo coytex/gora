@@ -1,0 +1,1 @@
+{ "name": "@mono/api", "private": true, "dependencies": { "hono": "^4.0.0", "drizzle-orm": "^0.30.0", "bullmq": "^5.0.0" } }

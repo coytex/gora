@@ -1,0 +1,50 @@
+/*
+ * The window frame. The stage is the window (--stage); the main sidebar, the work surface and the right dock are islands
+ * on it (--panel, radius 24, 8px from the window edge and from each other). No strokes, no shadows on the frame.
+ * Only the layout moves to these colours: buttons, bubbles and the content inside a panel keep theirs.
+ */
+[data-dashboard-titlebar] { --gora-chrome-background: hsl(var(--panel)); }
+[data-dashboard-surface] { background: hsl(var(--stage)); padding: 8px; gap: 8px; }
+/* Windows and Linux have their own title bar above the stage: no extra gap under it */
+/* Inside the work surface the page colour is the panel colour, so anything painted with bg-background blends in */
+[data-dashboard-surface] > .gora-main-surface { --background: var(--panel); --tl-background: var(--panel); margin: 0; border: 0; border-radius: var(--radius-panel); background: hsl(var(--panel)); }
+[data-dashboard-surface] .diary-navigation { background: transparent; }
+.dark [data-dashboard-surface] .diary-navigation { background: hsl(var(--card)); }
+/* The top 8px of the stage is part of the window's drag area (macOS draws its own window buttons) */
+.gora-stage-drag { position: absolute; left: 0; right: 0; top: 0; height: 8px; z-index: 4; -webkit-app-region: drag; }
+
+/*
+ * macOS: the native traffic lights are hidden; the app draws its own three window controls at the top of the main sidebar
+ * (window-chrome.tsx), left-aligned with the rows. The row holds three 16x20 buttons (48px) and fits the folded 72px sidebar.
+ */
+.gora-window-bar { display: flex; align-items: center; height: 20px; padding: 0 var(--pad, 16px); margin-bottom: 8px; -webkit-app-region: drag; }
+.gora-window-controls { display: flex; width: 48px; height: 20px; -webkit-app-region: no-drag; }
+.gora-window-controls button { position: relative; display: flex; align-items: center; justify-content: center; width: 16px; height: 20px; padding: 0; border-radius: 0; background: none; -webkit-app-region: no-drag; }
+.gora-window-controls button:hover { background: none; }
+.gora-window-dot { position: relative; display: flex; align-items: center; justify-content: center; width: 10px; height: 10px; border-radius: 9999px; background: hsl(var(--foreground) / .18); color: rgb(0 0 0 / .55); transition: filter 80ms; }
+.gora-window-controls[data-focused] button:nth-child(1) .gora-window-dot { background: #ff5f57; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .12); }
+.gora-window-controls[data-focused] button:nth-child(2) .gora-window-dot { background: #febc2e; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .12); }
+.gora-window-controls[data-focused] button:nth-child(3) .gora-window-dot { background: #28c840; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .12); }
+.gora-window-dot svg { width: 6px; height: 6px; opacity: 0; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.gora-window-controls:hover .gora-window-dot svg { opacity: 1; }
+.gora-window-controls button:active .gora-window-dot { filter: brightness(.82); }
+/* Headers are part of the window's drag area; their controls are not */
+[data-mac-lights] .gora-drag-region { -webkit-app-region: drag; }
+.gora-drag-region :is(button, a, input, textarea, select, label, [role], [tabindex], [contenteditable], [data-no-drag], [data-state]) { -webkit-app-region: no-drag; }
+.gora-nav-button { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: var(--radius-md); color: hsl(var(--muted-foreground)); -webkit-app-region: no-drag; transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out); }
+.gora-nav-button svg { width: 16px; height: 16px; }
+.gora-nav-button:not(:disabled):hover { color: hsl(var(--foreground)); background: hsl(var(--foreground) / .05); }
+.gora-nav-button:not(:disabled):active { color: hsl(var(--foreground)); background: hsl(var(--foreground) / .08); }
+.gora-nav-button:disabled { opacity: .25; }
+.gora-main-sidebar .gora-update-indicator { color: hsl(var(--foreground)); }
+
+/*
+ * Chromium builds the drag region from the boxes of every element that declares one, in document order, visible or not.
+ * So a layer that is mounted but not on screen contributes none (`initial`, not no-drag: a no-drag box later in the document
+ * would cut a hole in the visible layer's headers), and the right dock, its peek, menus and popovers are never draggable.
+ * The peek and overlay hosts span the whole row and must not be no-drag, they would cut the chat header too.
+ */
+/* `initial`, not `none` and not no-drag: in Chromium an explicit `none` computes as no-drag, and a no-drag box later in the document cuts a hole in the visible layer's headers */
+[data-layer-inactive], [data-layer-inactive] * { -webkit-app-region: initial !important; }
+[data-right-dock], [data-dock-frame], [data-dock-peek], [data-dock-rail],
+[data-radix-popper-content-wrapper], [role="menu"], [role="dialog"], [role="alertdialog"], [data-sonner-toast] { -webkit-app-region: no-drag; }

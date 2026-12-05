@@ -1,0 +1,471 @@
+import type { AgentProviderId } from "../../../shared/provider-policy"
+import { createHash, randomUUID } from "node:crypto"
+import type { ManagedSubagentSelection, LegacySubagentSnapshot } from "../../../shared/subagent-selection"
+import type { ManagedSubagentSelectionInput } from "../subagents/selection"
+import type { TaskToolInput } from "../agent-mcp/builtin-servers"
+import type { ManagedSubagentToolContext } from "../subagents/managed-tools"
+import { getRunRegistry, hashRunRequest, type RunRegistry } from "../runs/registry"
+import { MAX_CHILDREN_GLOBAL, MAX_CHILDREN_PER_PARENT } from "../subagents/limits"
+import { childrenOnSlot, liveChildCount, tryAcquireChildSlot, whenChildSlotFreed } from "../subagents/child-slots"
+import { engineSlotCap, loadEngineHeadroom, type EngineHeadroom } from "./concurrency"
+import { slotKeyOf } from "./slot-key"
+import { TASK_UPDATE_PREFIX } from "./brief"
+import { ChildResultCollector, formatChildResult } from "./child-result"
+import { getProjectChat } from "./repository"
+
+/** The run registry's reason for cancelling a run that the owner's next message replaced. */
+const SUPERSEDED_REASON = "Superseded by a newer message"
+import { createHeadlessContext } from "../trpc"
+
+type SelectionResolver = (input: ManagedSubagentSelectionInput) => Promise<ManagedSubagentSelection>
+const resolveSelection: SelectionResolver = async input =>
+  (await import("../subagents/selection")).resolveManagedSubagentSelection(input)
+let selectionResolver = resolveSelection
+/** Fake catalogue boundary for temporary-profile integration tests only. */
+export function setManagedSubagentResolverForTests(resolver: SelectionResolver | null) {
+  selectionResolver = resolver ?? resolveSelection
+}
+
+const childGates = new Map<string, Promise<void>>()
+/** Children of a parent that wait for a place right now (not merely in line behind a call that is starting). */
+const waitingChildren = new Map<string, number>()
+
+/** A child that cannot start now and whose caller cannot wait. `startWithinChildLimitOrQueue` turns it into a queued child. */
+/** A Task whose `subagent_type` names a system agent: the agent and the selection it defaults (what the Task names wins). Refused when the parent chat may not use agents. */
+export async function systemAgentSelection<T extends { provider?: string; model?: string; effort?: string }>(
+  type: string,
+  parentChatId: string,
+  named: T,
+  cwd?: string,
+): Promise<{ agent: import("../../../shared/gora-agents").GoraAgentView | null; explicit: T }> {
+  const { resolveSubagentAgent, applyAgentDefaults } = await import("../gora-agents/delegation")
+  const found = resolveSubagentAgent(type, parentChatId)
+  if (!found) return { agent: null, explicit: named }
+  if ("error" in found) {
+    // Agents are off here, but the owner's own file/plugin agent type may carry the same name: it keeps working as before.
+    const fileTypes = cwd ? await import("../subagents/agent-types").then(({ configuredAgentTypes }) => configuredAgentTypes(cwd)).catch(() => []) : []
+    if (fileTypes.some((fileType: { name: string }) => fileType.name.toLowerCase() === type.trim().toLowerCase())) return { agent: null, explicit: named }
+    throw new Error(found.error)
+  }
+  return { agent: found.agent, explicit: applyAgentDefaults(named, found.agent) }
+}
+
+export class SubagentLimitError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = "SubagentLimitError"
+  }
+}
+
+/** How long a waiting Task looks at the engine and server counts again when nothing was released. */
+const CHILD_WAIT_RECHECK_MS = 5_000
+
+/** Child places of an engine now: its own cap (a local server: one; a subscription engine: cut by its usage window). */
+async function childEngineCap(provider: string): Promise<number> {
+  const headroom = await loadEngineHeadroom([provider]).catch(() => new Map<string, EngineHeadroom>())
+  return engineSlotCap(provider, MAX_CHILDREN_GLOBAL, headroom.get(provider) ?? null).cap
+}
+
+/**
+ * Start a child only while the parent has fewer than `max` live children and,
+ * when `options.engine` is given, while the child's engine and the server as a
+ * whole have a free child place (child-slots.ts: a local model's server runs
+ * one request at a time; MAX_CHILDREN_GLOBAL bounds all parents together; an
+ * engine near its usage limit gets fewer). A call that may wait (Claude's
+ * blocking Task) queues for a free place, first come first served; one that
+ * cannot (an ACP parent gets its answer at once) is refused with what to do.
+ * Checking the counts and starting happen with no await between them, so
+ * parallel calls cannot overshoot a limit.
+ */
+export async function startWithinChildLimit<T>(
+  registry: Pick<RunRegistry, "listChildren" | "whenFinished">,
+  parentRunId: string,
+  options: {
+    max?: number
+    mayWait: boolean
+    signal?: AbortSignal
+    assertParent: () => void
+    engine?: { provider: string; key: string }
+    /** The run id of what `start` returned, so the engine place is released when that child ends. */
+    childId?: (started: Awaited<T>) => string | undefined
+    globalMax?: number
+  },
+  start: () => T,
+): Promise<T> {
+  const max = options.max ?? MAX_CHILDREN_PER_PARENT
+  const globalMax = options.globalMax ?? MAX_CHILDREN_GLOBAL
+  const previous = childGates.get(parentRunId) ?? Promise.resolve()
+  let release!: () => void
+  const mine = new Promise<void>(resolve => { release = resolve })
+  const chain = previous.then(() => mine)
+  childGates.set(parentRunId, chain)
+  // One abort listener for the whole wait, removed when the wait ends.
+  let onAbort: (() => void) | null = null
+  const aborted = new Promise<never>((_, reject) => {
+    if (options.signal?.aborted) { reject(new Error("Subagent cancelled")); return }
+    onAbort = () => reject(new Error("Subagent cancelled"))
+    options.signal?.addEventListener("abort", onAbort, { once: true })
+  })
+  aborted.catch(() => {})
+  try {
+    await previous
+    for (;;) {
+      options.assertParent()
+      const engineCap = options.engine ? await childEngineCap(options.engine.provider) : Number.POSITIVE_INFINITY
+      options.assertParent()
+      if (options.engine && engineCap === 0) {
+        throw new Error(`${options.engine.provider} takes no new subagents now (usage limit reached). Choose another provider for this Task (see subagent_catalog).`)
+      }
+      const live = registry.listChildren(parentRunId).filter(child => child.status === "accepted" || child.status === "running")
+      let why: string | null = null
+      if (live.length >= max) {
+        why = `this execution already runs ${live.length} children and ${max} is the most at once`
+      } else if (!options.engine) {
+        return start()
+      } else {
+        const lease = tryAcquireChildSlot(options.engine.key, engineCap, globalMax)
+        if (lease) {
+          let started: T
+          try {
+            started = start()
+          } catch (error) {
+            lease()
+            throw error
+          }
+          void Promise.resolve(started).then(
+            value => {
+              const id = options.childId?.(value as Awaited<T>)
+              if (id) registry.whenFinished(id).then(lease, lease)
+              else lease()
+            },
+            () => lease(),
+          )
+          return started
+        }
+        why = liveChildCount() >= globalMax
+          ? `${liveChildCount()} subagents already run on this server and ${globalMax} is the most at once`
+          : `${options.engine.provider} already runs ${childrenOnSlot(options.engine.key)} of its ${engineCap} subagent places`
+      }
+      if (!options.mayWait) {
+        throw new SubagentLimitError(
+          `Subagent limit: ${why}. ` +
+          "Wait for some to finish (subagent_status), then start this one again with the same idempotencyKey; the others keep running.",
+        )
+      }
+      waitingChildren.set(parentRunId, (waitingChildren.get(parentRunId) ?? 0) + 1)
+      try {
+        await Promise.race([...live.map(child => registry.whenFinished(child.id)), whenChildSlotFreed(CHILD_WAIT_RECHECK_MS), aborted])
+      } finally {
+        const left = (waitingChildren.get(parentRunId) ?? 1) - 1
+        if (left > 0) waitingChildren.set(parentRunId, left)
+        else waitingChildren.delete(parentRunId)
+      }
+    }
+  } finally {
+    if (onAbort) options.signal?.removeEventListener("abort", onAbort)
+    release()
+    if (childGates.get(parentRunId) === chain) childGates.delete(parentRunId)
+  }
+}
+
+/**
+ * `startWithinChildLimit` for a caller that gets its answer at once (an ACP or
+ * Codex parent: {runId, status} while the child keeps running). When the child
+ * does not fit now it is queued instead of refused: it starts, in order, as
+ * soon as a place frees, and the caller is told so. A queued child outlives
+ * its parent's normal end; only a cancelled parent drops it.
+ */
+export async function startWithinChildLimitOrQueue<T>(
+  registry: Parameters<typeof startWithinChildLimit>[0],
+  parentRunId: string,
+  options: Parameters<typeof startWithinChildLimit<T>>[2],
+  start: () => T,
+  onQueueFailed: (error: unknown) => void = error => console.warn("[subagents] queued child did not start:", error instanceof Error ? error.message : error),
+): Promise<{ started: Awaited<T> } | { queued: true; reason: string }> {
+  const queue = (reason: string) => {
+    const queuedOptions = { ...options, mayWait: true, assertParent: () => { if (options.signal?.aborted) throw new Error("Subagent cancelled") } }
+    void startWithinChildLimit<T>(registry, parentRunId, queuedOptions, start).catch(onQueueFailed)
+    return { queued: true as const, reason }
+  }
+  // Children of this parent already wait for a place: this one takes its turn behind them, and the caller is told at once.
+  if (!options.mayWait && (waitingChildren.get(parentRunId) ?? 0) > 0) return queue("other children of this execution are already waiting for a place")
+  try {
+    return { started: await startWithinChildLimit<T>(registry, parentRunId, options, start) as Awaited<T> }
+  } catch (error) {
+    if (!(error instanceof SubagentLimitError) || options.mayWait) throw error
+    return queue(error.message.replace(/^Subagent limit: /, "").replace(/\. Wait for some.*$/, ""))
+  }
+}
+
+/**
+ * The parent turn is ending because the owner sent a newer message to the project's main chat (the run registry's
+ * supersede), not because they pressed stop: its children are not killed with it. Only a project chat's turn:
+ * a task's redirect continues in one session and its children belong to it.
+ */
+export function detachesFromParent(
+  registry: Pick<ReturnType<typeof getRunRegistry>, "cancelReasonOf">,
+  context: Pick<ManagedSubagentToolContext, "parent">,
+  isProjectChat: (chatId: string) => boolean = (chatId) => Boolean(getProjectChat(chatId)),
+): boolean {
+  try {
+    if (registry.cancelReasonOf(context.parent.runId) !== SUPERSEDED_REASON) return false
+    return isProjectChat(context.parent.chatId)
+  } catch {
+    return false
+  }
+}
+
+/** A child that outlived its parent turn tells the project's main agent how it ended (the parent's Task call is gone). */
+function announceDetachedChild(registry: ReturnType<typeof getRunRegistry>, context: ManagedSubagentToolContext, childId: string, description: string | undefined): void {
+  void registry.whenFinished(childId).then(async (record) => {
+    const { projectTaskRunner } = await import("./runner")
+    const how = record.status === "completed" ? "finished" : record.status === "cancelled" ? "was stopped" : "failed"
+    // i18n-ignore: text for the main agent
+    const text = `${TASK_UPDATE_PREFIX} [Subagent] "${description ?? "subagent"}" (${childId}) was started in a turn that the owner's next message replaced; it kept running and ${how}${record.errorText ? `: ${record.errorText}` : ""}. ` +
+      "Its answer is in subagent_status {runId}; take it from there if the work still matters."
+    projectTaskRunner.notifyOrchestrator(context.parent.chatId, text, { decision: true, kind: "task_update" })
+  }).catch((error) => console.warn("[subagents] detached child report failed:", error instanceof Error ? error.message : error))
+}
+
+/** Replays an accepted invocation before reading mutable policy or discovery. */
+export async function runManagedSubagentToText(task: TaskToolInput, context: ManagedSubagentToolContext): Promise<string> {
+  const key = task.idempotencyKey
+  if (!key || !key.trim() || key.length > 200) throw new Error("Task requires a non-blank idempotencyKey (1–200 characters)")
+  const registry = getRunRegistry()
+  const assertParent = () => {
+    if (context.signal?.aborted) throw new Error("Subagent cancelled")
+    const parent = registry.get(context.parent.runId)
+    if (!parent || parent.chatId !== context.parent.chatId || parent.subChatId !== context.parent.subChatId) throw new Error("Task parent execution is unavailable")
+    if (!["accepted", "running"].includes(parent.status)) throw new Error("Subagent cancelled: parent execution is no longer active")
+  }
+  assertParent()
+  const clientMessageId = `task:${createHash("sha256").update(JSON.stringify([context.parent.runId, key])).digest("hex")}`
+  // `wait` only decides how this call follows the child, so a retry that
+  // changes it joins the same accepted child.
+  const requested = {
+    subagent_type: task.subagent_type, description: task.description, prompt: task.prompt,
+    provider: task.provider ?? null, model: task.model ?? null,
+    ...(task.effort !== undefined ? { effort: task.effort } : {}),
+    ...(task.taskKind !== undefined ? { taskKind: task.taskKind } : {}),
+    ...(task.requires?.length ? { requires: task.requires } : {}),
+    cwd: context.cwd, mode: context.mode ?? "agent", parentRunId: context.parent.runId,
+  }
+  const requestHash = hashRunRequest(requested)
+  const previous = registry.findByClientMessageId(context.parent.subChatId, clientMessageId)
+  if (previous && previous.requestHash !== requestHash) throw new Error(`Task ${key} was already submitted with a different payload`)
+  let runId = previous?.id
+  // When the default provider could not take the child, the line that says what ran instead.
+  let movedNote: string | undefined
+  if (!runId) {
+    const acceptedParent = registry.getInput(context.parent.runId)
+    const legacySubagentSelection = acceptedParent?.legacySubagentSelection as LegacySubagentSnapshot | undefined
+    // A system agent named as the type: its engine, model and effort are the defaults, what the Task names itself wins.
+    const named = {
+      ...(task.provider !== undefined ? { provider: task.provider } : {}),
+      ...(task.model !== undefined ? { model: task.model } : {}),
+      ...(task.effort !== undefined ? { effort: task.effort } : {}),
+    }
+    // A file or plugin agent type (the owner's, a project's): its model is a soft preference and its read-only flag decides the child's mode.
+    const { agent: systemAgent, explicit } = await systemAgentSelection(task.subagent_type, context.parent.chatId, named, context.cwd)
+    const agentTypes = await import("../subagents/agent-types")
+    const definition = systemAgent ? null : await agentTypes.agentDefinition(task.subagent_type, context.cwd).catch(() => null)
+    const projectId = await import("../subagents/routing-store").then(({ projectIdOfChat }) => projectIdOfChat(context.parent.chatId)).catch(() => null)
+    const readonly = Boolean(systemAgent?.tools.readonly || definition?.readonly)
+    // A Task of the Hub's own turn: the Mac's remembered default (the legacy snapshot, Claude/Opus unless changed) is not a choice of
+    // this turn. Settings → Модели → «Новые задачи» if the owner set one, else the engine the Hub runs on; the saved subagent
+    // default (policy) still outranks both, and an engine at its usage limit is replaced by the gate below with a visible note.
+    const hubParent = await hubTaskParent(context)
+    const selection = await selectionResolver({
+      taskKind: task.taskKind,
+      requires: [...(task.requires ?? []), ...(readonly && !task.requires?.includes("readonly") ? ["readonly" as const] : [])],
+      subagentType: task.subagent_type,
+      preferredModel: definition?.model,
+      projectId,
+      explicit,
+      legacySnapshot: hubParent ? undefined : legacySubagentSelection,
+      // A helper follows the engine, model and level its parent runs on (the task's current engine when the owner or the
+      // orchestrator switched it); the saved subagent default only applies when the parent has no usable engine.
+      inheritParent: !hubParent,
+      parent: hubParent ?? await parentEngineOf(context, acceptedParent?.effort),
+      signal: context.signal,
+    })
+    assertParent()
+    movedNote = [selection.fallbackNote, selection.effortNote].filter(Boolean).join(" ") || undefined
+    const instructions = systemAgent
+      ? await import("../gora-agents/prompt").then(({ buildAgentBlock }) => buildAgentBlock(systemAgent, { cwd: context.cwd })).catch(() => null)
+      : definition ? agentTypes.agentBrief(definition) : null
+    const { startSubagentRun } = await import("../trpc/routers/subagents")
+    assertParent()
+    const placed = await startWithinChildLimitOrQueue(registry, context.parent.runId, {
+      mayWait: task.wait !== false, signal: context.signal, assertParent,
+      engine: { provider: selection.provider, key: slotKeyOf(selection.provider) },
+      childId: value => ("runId" in value ? value.runId : value.id),
+    }, () => registry.findByClientMessageId(context.parent.subChatId, clientMessageId) ?? startSubagentRun({
+      runId: randomUUID(), clientMessageId, requestHash, requestedSelection: requested, selection, taskKey: key,
+      legacySubagentSelection,
+      provider: selection.provider, model: selection.model,
+      ...(selection.effort ? { effort: selection.effort } : {}),
+      // A configured agent type (the owner's, a project's or a plugin's) brings its own instructions to a child of any engine.
+      prompt: `You are the "${task.subagent_type}" subagent.${instructions ? `\n\n${instructions}` : ""}\n\nTask: ${task.description}\n\n${task.prompt}`,
+      // A read-only agent (a system agent, the built-in explore, an owner's reviewer) runs in plan mode: it cannot change files whatever its engine.
+      cwd: context.cwd, mode: readonly ? "plan" : context.mode ?? "agent", agentName: task.subagent_type,
+    }, { ...context.parent, parentRunId: context.parent.runId }))
+    if ("queued" in placed) {
+      return JSON.stringify({
+        status: "queued", idempotencyKey: key,
+        reason: placed.reason,
+        ...(movedNote ? { note: movedNote } : {}),
+        hint: "No place is free now, so this child is queued and starts by itself, in order, when one frees. Do not resubmit it. It appears in subagent_status once it starts.",
+      })
+    }
+    const started = placed.started
+    runId = "runId" in started ? started.runId : started.id
+  }
+  if (task.wait === false) {
+    // A background child outlives this call and its parent's normal end, and it stops with a stopped parent, as a
+    // waited-for child does; a parent that was only replaced by the owner's next message does not take it along.
+    const childId = runId
+    const signal = context.signal
+    if (signal) {
+      const onAbort = () => {
+        if (detachesFromParent(registry, context)) { announceDetachedChild(registry, context, childId, task.description); return }
+        registry.cancel(childId, "Parent Task cancelled")
+      }
+      signal.addEventListener("abort", onAbort, { once: true })
+      registry.whenFinished(childId).then(() => signal.removeEventListener("abort", onAbort), () => {})
+    }
+    return JSON.stringify({ runId: childId, status: "running", hint: "poll subagent_status", ...(movedNote ? { note: movedNote } : {}) })
+  }
+  return new Promise<string>((resolve, reject) => {
+    const collected = new ChildResultCollector()
+    let settled = false
+    let attachment: { detach(): void } | undefined
+    const finish = (error?: Error) => {
+      if (settled) return
+      settled = true
+      context.signal?.removeEventListener("abort", onAbort)
+      attachment?.detach()
+      const text = formatChildResult(collected, runId!)
+      if (error) reject(error); else resolve(movedNote ? `[${movedNote}]\n\n${text}` : text)
+    }
+    const onAbort = () => {
+      // The owner's next message replaced the parent's turn: the child goes on and reports to the main agent when it ends.
+      if (detachesFromParent(registry, context)) announceDetachedChild(registry, context, runId!, task.description)
+      else registry.cancel(runId!, "Parent Task cancelled")
+      finish(new Error("Subagent cancelled"))
+    }
+    if (context.signal?.aborted) { onAbort(); return }
+    context.signal?.addEventListener("abort", onAbort, { once: true })
+    try {
+      attachment = registry.attach(runId!, 0, {
+        next: event => {
+          if (event.type === "event") collected.push(event.event as { type?: string; delta?: string })
+        },
+        complete: () => {
+          const record = registry.get(runId!)
+          finish(record?.status === "completed" ? undefined : new Error(record?.errorText || `Subagent ${record?.status ?? "failed"}`))
+        },
+      })
+      if (settled) attachment.detach()
+    } catch (error) { finish(error instanceof Error ? error : new Error(String(error))) }
+  })
+}
+
+/**
+ * Run a subagent on any provider through the shared subagents orchestrator
+ * (so it shows up in the subagent activity registry) and return its final
+ * text. Used by the `Task` tool for cross-provider fan-out.
+ *
+ * With `parent` (the chat turn whose Task tool is spawning the subagent) the
+ * attempt is a durable child run recorded under that turn (S12 lineage:
+ * `runs.parent_run_id`); the bridge owns it, so aborting `signal` cancels it.
+ */
+export async function runSubagentToText(input: {
+  provider: AgentProviderId
+  model?: string
+  prompt: string
+  cwd: string
+  agentName?: string
+  mode?: "plan" | "agent"
+  signal?: AbortSignal
+  parent?: { runId: string; subChatId: string; chatId: string }
+}): Promise<string> {
+  const { subagentsRouter } = await import("../trpc/routers/subagents")
+  const observable = (await subagentsRouter
+    .createCaller(createHeadlessContext("subagent-bridge"))
+    .run({
+      runId: crypto.randomUUID(),
+      provider: input.provider,
+      ...(input.model ? { model: input.model } : {}),
+      prompt: input.prompt,
+      cwd: input.cwd,
+      ...(input.agentName ? { agentName: input.agentName } : {}),
+      mode: input.mode ?? "agent",
+      ...(input.parent
+        ? {
+            subChatId: input.parent.subChatId,
+            chatId: input.parent.chatId,
+            parentRunId: input.parent.runId,
+          }
+        : {}),
+    })) as unknown as {
+    subscribe(observer: {
+      next(chunk: any): void
+      error(error: unknown): void
+      complete(): void
+    }): { unsubscribe(): void }
+  }
+
+  return new Promise<string>((resolve, reject) => {
+    let text = ""
+    let errorMessage: string | null = null
+    const subscription = observable.subscribe({
+      next: (chunk) => {
+        if (chunk?.type === "text-delta" && typeof chunk.text === "string") text += chunk.text
+        if (chunk?.type === "error") errorMessage = String(chunk.message ?? "Subagent failed")
+      },
+      error: (error) => reject(error instanceof Error ? error : new Error(String(error))),
+      complete: () => {
+        input.signal?.removeEventListener("abort", onAbort)
+        if (errorMessage && !text) reject(new Error(errorMessage))
+        else resolve(text)
+      },
+    })
+    const onAbort = () => {
+      subscription.unsubscribe()
+      reject(new Error("Subagent cancelled"))
+    }
+    if (input.signal?.aborted) onAbort()
+    else input.signal?.addEventListener("abort", onAbort, { once: true })
+  })
+}
+
+/**
+ * The engine the parent of a Task runs on now: the task row's own engine when the parent is a project task (the owner or the
+ * orchestrator can have switched it since the run started: helpers spawned after that follow it), else the run's own.
+ */
+export async function parentEngineOf(context: { parent: { chatId: string }; provider: string; model?: string | null }, runEffort?: unknown): Promise<{ provider: string; model?: string; effort?: string }> {
+  const effortOf = (value: unknown) => (typeof value === "string" && value.trim() ? { effort: value.trim() } : {})
+  try {
+    const [{ eq }, db] = await Promise.all([import("drizzle-orm"), import("../db")])
+    const row = db.getDatabase().select({ provider: db.projectTasks.provider, model: db.projectTasks.model, effort: db.projectTasks.effort })
+      .from(db.projectTasks).where(eq(db.projectTasks.taskChatId, context.parent.chatId)).get()
+    // The row's level when it has one; else the run's own, but only while the row's engine is the one that run is on.
+    if (row?.provider) return { provider: row.provider, ...(row.model ? { model: row.model } : {}), ...(effortOf(row.effort).effort ? effortOf(row.effort) : row.provider === context.provider ? effortOf(runEffort) : {}) }
+  } catch { /* not a task chat, or no database: the run's own engine */ }
+  return { provider: context.provider, ...(context.model ? { model: context.model } : {}), ...effortOf(runEffort) }
+}
+
+/** The engine a Task started from the Hub's turn inherits (null: not a Hub turn, the usual order applies). */
+export async function hubTaskParent(context: { parent: { chatId: string }; provider: string; model?: string | null }): Promise<{ provider: string; model?: string } | null> {
+  try {
+    const { isHubChat } = await import("../life/mcp-server")
+    if (!isHubChat(context.parent.chatId)) return null
+    const { readModelsConfig, resolvePurpose } = await import("../models/config")
+    if (readModelsConfig().purposes.tasks) {
+      const configured = await resolvePurpose("tasks")
+      if (configured) return { provider: configured.provider, ...(configured.modelId ? { model: configured.modelId } : {}) }
+    }
+  } catch { /* the parent's own engine is the fallback */ }
+  return { provider: context.provider, ...(context.model ? { model: context.model } : {}) }
+}
